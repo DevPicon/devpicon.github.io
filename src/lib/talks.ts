@@ -3,6 +3,7 @@ import resourceCatalog from '@/data/talk-resources.json';
 import type { Locale } from '@/i18n';
 
 export interface TalkAppearance {
+  groupId?: string;
   id: string;
   title: string;
   titleLanguage: 'es' | 'en' | 'pt';
@@ -45,6 +46,17 @@ export function sortTalks(appearances: readonly TalkAppearance[]): TalkAppearanc
 
 export const talks = sortTalks(archive as TalkAppearance[]);
 export const talkYears = Array.from(new Set(talks.map((talk) => talk.date.slice(0, 4))));
+
+export function talkGroupsForYear(year: string): TalkAppearance[][] {
+  const groups = new Map<string, TalkAppearance[]>();
+  for (const talk of talks.filter((appearance) => appearance.date.startsWith(year))) {
+    const key = talk.groupId ?? talk.id;
+    const group = groups.get(key);
+    if (group) group.push(talk);
+    else groups.set(key, [talk]);
+  }
+  return Array.from(groups.values());
+}
 
 export function talkDate(date: string, locale: Locale): string {
   const [year, month, day] = date.split('-');

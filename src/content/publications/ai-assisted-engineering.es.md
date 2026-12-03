@@ -25,6 +25,8 @@ Prefiero darles a las decisiones duraderas un lugar pequeño y revisable. Un `PR
 - Las expectativas de calidad y los comandos para verificarlas.
 - Enlaces a decisiones más detalladas cuando necesiten más espacio.
 
+En la charla [De la idea al prototipo móvil: Construyendo apps con ayuda de la IA](https://picon.dev/es/talks/#de-la-idea-al-prototipo-movil) muestro cómo aplicar la guía de proyecto al construir un prototipo móvil con IA.
+
 El nombre del archivo no tiene ningún poder especial. Un agente no necesariamente lo cargará de forma automática. Lo conectaría mediante las instrucciones de proyecto que admita la herramienta o lo incluiría explícitamente en la tarea; después comprobaría cómo lo interpretó el agente.
 
 Para cada incremento, proporcionaría los archivos pertinentes y pediría una explicación breve del cambio previsto, las restricciones y los casos de aceptación. Una paráfrasis permite detectar temprano un malentendido; la implementación todavía debe demostrar que cumple lo solicitado.

@@ -13,7 +13,7 @@ describe('Event-linked talks archive', () => {
       render(<TalksPage params={{ locale }} />);
       expect(screen.getByRole('heading', { level: 1, name: locale === 'es' ? 'Charlas' : 'Talks' })).toBeInTheDocument();
       headings.push(screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent!));
-      expect(headings.at(-1)).toEqual(talks.map((talk) => talk.title));
+      expect(headings.at(-1)).toEqual(talks.filter((talk, index) => !talk.groupId || talks.findIndex((entry) => entry.groupId === talk.groupId && entry.date.slice(0, 4) === talk.date.slice(0, 4)) === index).map((talk) => talk.title));
       expect(screen.getAllByLabelText(locale === 'es' ? /Idioma del material: Español/ : /Material language: Spanish/).length).toBeGreaterThan(0);
       expect(screen.getByLabelText(locale === 'es' ? 'Idioma del material: Portugués' : 'Material language: Portuguese')).toBeInTheDocument();
       cleanup();
