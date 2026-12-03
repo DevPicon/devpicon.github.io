@@ -25,6 +25,8 @@ My preference is to give durable decisions a small, reviewable home. A `PROJECT_
 - Quality expectations and the commands used to check them.
 - Links to deeper decisions when those decisions need more space.
 
+In my talk [De la idea al prototipo móvil: Construyendo apps con ayuda de la IA](https://picon.dev/en/talks/#de-la-idea-al-prototipo-movil), I show how to apply a project guide when building a mobile prototype with AI.
+
 The filename has no special power. An agent will not necessarily load it automatically. I would connect it through the tool's supported project instructions or explicitly include it in the task, then check the agent's interpretation.
 
 For each increment, I would supply the relevant files and ask for a brief account of the intended change, constraints, and acceptance cases. A paraphrase is an early opportunity to catch misunderstanding; the implementation still has to demonstrate compliance.
