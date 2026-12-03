@@ -12,13 +12,28 @@ describe('Event-linked talks archive', () => {
     for (const locale of ['es', 'en']) {
       render(<TalksPage params={{ locale }} />);
       expect(screen.getByRole('heading', { level: 1, name: locale === 'es' ? 'Charlas' : 'Talks' })).toBeInTheDocument();
-      headings.push(screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent!));
-      expect(headings.at(-1)).toEqual(talks.filter((talk, index) => !talk.groupId || talks.findIndex((entry) => entry.groupId === talk.groupId && entry.date.slice(0, 4) === talk.date.slice(0, 4)) === index).map((talk) => talk.title));
+      headings.push(screen.getAllByRole('heading', { level: 4 }).map((heading) => heading.textContent!));
+      expect(headings.at(-1)).toEqual(talks.filter((talk, index) => !talk.groupId || talks.findIndex((entry) => entry.groupId === talk.groupId && entry.date.slice(0, 7) === talk.date.slice(0, 7)) === index).map((talk) => talk.title));
       expect(screen.getAllByLabelText(locale === 'es' ? /Idioma del material: Español/ : /Material language: Spanish/).length).toBeGreaterThan(0);
       expect(screen.getByLabelText(locale === 'es' ? 'Idioma del material: Portugués' : 'Material language: Portuguese')).toBeInTheDocument();
       cleanup();
     }
     expect(headings[0]).toEqual(headings[1]);
+  });
+
+  it('groups the two prototype sessions under November with their own dates and links', () => {
+    render(<TalksPage params={{ locale: 'es' }} />);
+    const heading = screen.getByRole('heading', { name: /^De la idea al prototipo móvil/ });
+    const month = heading.closest('section')!;
+    expect(within(month).getByRole('heading', { level: 3 })).toHaveTextContent(/noviembre/i);
+    const mexico = document.getElementById('devfest-sureste-mexico-2026-prototipos-ia')!;
+    const chile = document.getElementById('devfest-santiago-2026-prototipos-ia')!;
+    expect(month).toContainElement(mexico);
+    expect(month).toContainElement(chile);
+    expect(mexico.querySelector('time')).toHaveAttribute('datetime', '2026-11-13');
+    expect(chile.querySelector('time')).toHaveAttribute('datetime', '2026-11-07');
+    expect(within(mexico).getByRole('link', { name: 'Grabación' })).toHaveAttribute('href', 'https://www.youtube.com/watch?v=FJ6sUPtL-cY&t=13s');
+    expect(within(chile).queryByRole('link', { name: 'Grabación' })).toBeNull();
   });
 
   it('shows the owner-confirmed virtual Nerdearla appearance and its organizer recording', () => {

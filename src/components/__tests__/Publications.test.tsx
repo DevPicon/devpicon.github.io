@@ -24,9 +24,10 @@ describe('Bilingual publications', () => {
     expect(screen.getByRole('link', { name: locale === 'es' ? 'Read in English' : 'Leer en español' })).toHaveAttribute('href', `/${other}/publications/ai-assisted-engineering/`);
     const externalLinks = screen.getAllByRole('link').filter((link) => {
       const href = link.getAttribute('href');
-      return href?.startsWith('https://') && !href.startsWith('https://dev.to/');
+      return href?.startsWith('https://') && !href.startsWith('https://dev.to/') && !href.startsWith('https://picon.dev/');
     });
     expect(externalLinks).toHaveLength(6);
+    expect(screen.getByRole('link', { name: /^De la idea al prototipo móvil/ })).toHaveAttribute('href', `https://picon.dev/${locale}/talks/#de-la-idea-al-prototipo-movil`);
     expect(screen.getByText(locale === 'es' ? /el ejemplo móvil es hipotético/i : /the mobile example is hypothetical/i)).toBeInTheDocument();
     expect(screen.getByText('PROJECT_GUIDE.md')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: locale === 'es' ? 'Comentar en DEV Community ↗' : 'Discuss on DEV Community ↗' })).toHaveAttribute('href', 'https://dev.to/devpicon/ai-can-write-more-of-the-code-we-still-have-to-engineer-the-system-3e7#comments');
@@ -34,7 +35,7 @@ describe('Bilingual publications', () => {
 
   it('keeps source references identical across translations', () => {
     const publication = getPublication('ai-assisted-engineering')!;
-    const links = (locale: 'es' | 'en') => readPublication(publication, locale).match(/https:\/\/[^)]+/g);
+    const links = (locale: 'es' | 'en') => readPublication(publication, locale).match(/https:\/\/(?!picon\.dev\/)[^)]+/g);
     expect(links('es')).toEqual(links('en'));
   });
 
