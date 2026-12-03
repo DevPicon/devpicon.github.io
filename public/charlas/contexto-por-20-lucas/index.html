@@ -1,0 +1,749 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ingeniería de contexto por 20 lucas</title>
+<style>
+/* Concepto: escenario fijo 1920x1080 escalado a la ventana. Verde profundo + crema + lima (identidad de Armando).
+   Capítulos reales de la charla en la barra superior y el pie. Motivo: celdas que se encienden = evidencia elegida. */
+:root{--bg:#0f2019;--card:#163027;--card2:#1c3b30;--ln:#2b4a3f;--fg:#f4f1e8;--mu:#a3b9ac;--ac:#bfea7b;--now:#bfea7b;--se:#7cc4f5;--ke:#f2c14e;--dr:#f28b82;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--fg);font-family:Arial,"Helvetica Neue",Helvetica,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;overflow:hidden;background:var(--bg);color:var(--fg)}
+#stage.lt{--bg:#f7f4ee;--card:#ffffff;--card2:#ebe5d6;--ln:#d9d6cc;--fg:#14251f;--mu:#55635b;--ac:#14251f}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.s{position:absolute;inset:0;padding:78px 120px 150px;display:none;flex-direction:column;gap:30px}
+.s.a{display:flex}
+h1{margin:0;font-weight:800;font-size:116px;line-height:1.02;letter-spacing:-.03em}
+h2{margin:0;font-weight:800;font-size:60px;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;max-width:1600px}
+p{margin:0;font-size:32px;line-height:1.38}
+b{font-weight:700}
+.sm{font-size:24px}.mu{color:var(--mu)}.ac{color:var(--ac)}
+.ask{font-size:46px;font-weight:800;color:var(--ac);letter-spacing:-.01em}
+.f{opacity:0;transform:translateY(16px);transition:opacity .5s var(--d,0s),transform .5s var(--d,0s);pointer-events:none}
+.f.on{opacity:1;transform:none;pointer-events:auto}
+.fo{opacity:0;transition:opacity .6s var(--d,0s)}.fo.on{opacity:1}
+.src{position:absolute;left:120px;right:120px;bottom:92px;font-size:19px;line-height:1.3;color:var(--mu)}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:24px 30px}
+.card b{display:block;margin-bottom:8px;color:var(--ac);font-size:34px}
+.card span{font-size:27px;color:var(--mu);line-height:1.35}
+.card.hi{border:2px solid var(--ac);background:var(--card2)}
+/* barra de capítulos y pie */
+#pg{position:absolute;left:0;right:0;top:0;display:flex;gap:6px;z-index:4}
+#pg i{height:8px;background:var(--ln);position:relative;overflow:hidden;display:block}
+#pg b{position:absolute;inset:0;background:var(--ac);transform-origin:left;transform:scaleX(0);transition:transform .4s}
+#ft{position:absolute;left:120px;right:120px;bottom:30px;display:flex;justify-content:space-between;align-items:center;font-size:20px;color:var(--mu);border-top:1px solid var(--ln);padding-top:12px;z-index:3}
+.pip{width:10px;height:10px;border-radius:50%;background:var(--ln);display:inline-block;margin-right:7px}.pip.on{background:var(--ac)}
+.nav{position:fixed;right:12px;top:14px;display:flex;gap:6px;z-index:9;opacity:.35;transition:opacity .2s}.nav:hover{opacity:1}
+.nav button{background:#163027;color:#f4f1e8;border:1px solid #2b4a3f;border-radius:8px;padding:5px 11px;cursor:pointer;font-size:14px}
+.nav button:focus-visible,a:focus-visible{outline:3px solid #bfea7b;outline-offset:2px}
+/* portada */
+.cover{justify-content:center;gap:26px}
+.cover h1{max-width:1100px;font-size:108px}
+.cover h2.tag{font-size:44px;font-weight:600;color:var(--ac);max-width:1080px}
+.motif{position:absolute;right:120px;top:50%;transform:translateY(-54%);display:grid;grid-template-columns:repeat(12,38px);gap:10px}
+.motif i{height:38px;border-radius:7px;background:var(--card2);transition:background .9s,transform .9s;display:block}
+.motif i.l{background:var(--ac);transform:scale(1.1)}
+.cap{position:absolute;right:120px;top:calc(50% + 212px);font-size:24px}
+/* bio y gracias (crema) */
+.lab{font-weight:700;font-size:22px;letter-spacing:.02em}
+.it{margin-bottom:26px}.it b{display:block;font-size:36px;color:var(--fg);margin:0 0 4px}.it span{font-size:28px;color:var(--mu)}
+.band{background:#bfea7b;color:#14251f;border-radius:8px;padding:22px 30px;font-size:32px}
+.band b{display:block;font-size:20px;letter-spacing:.03em;margin-bottom:6px;color:#14251f}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.links{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.links a{text-decoration:none;color:inherit}
+.links .card span{font-size:24px}
+/* US$23 */
+.start{display:grid;grid-template-columns:1.25fr 1fr;gap:70px;flex:1;align-items:center}
+.big{font-size:156px;font-weight:800;color:var(--ac);line-height:1;letter-spacing:-.04em;margin-bottom:14px}
+.tries{display:flex;gap:22px}.tries i{width:62px;height:62px;border-radius:50%;border:6px solid var(--dr);display:block;animation:pulse 1.8s ease-in-out infinite}
+.tries i:nth-child(2){animation-delay:.25s}.tries i:nth-child(3){animation-delay:.5s}.tries i:nth-child(4){animation-delay:.75s}
+@keyframes pulse{50%{transform:scale(.78);opacity:.5}}
+/* prompt -> contexto */
+.pair{display:grid;grid-template-columns:1fr 90px 1.5fr;align-items:center;gap:20px}
+.pair .arrow{font-size:64px;color:var(--ac);text-align:center}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:44px}
+.quad div{border-top:3px solid var(--ac);padding-top:16px}.quad b{display:block;font-size:34px;margin-bottom:8px}.quad span{font-size:27px;color:var(--mu)}
+/* loop */
+.nd{fill:var(--card);stroke:var(--ln);stroke-width:2}.nt{fill:var(--fg);font-weight:700;font-size:40px}.ns{fill:var(--mu);font-size:26px}
+.ln{stroke:var(--ac);stroke-width:4;fill:none}.mk{fill:var(--ac)}
+.ret{stroke-dasharray:16 12;animation:dash 1s linear infinite}@keyframes dash{to{stroke-dashoffset:-28}}
+.runner{fill:var(--ac);animation:run 5.5s linear infinite paused;offset-rotate:0deg}.runner.on{animation-play-state:running}
+@keyframes run{to{offset-distance:100%}}
+/* ventana */
+.cols{display:grid;grid-template-columns:700px 170px 1fr;gap:20px;align-items:center;flex:1;min-height:0}
+.chips{display:flex;flex-direction:column;gap:9px}
+.chip{padding:9px 16px;border-radius:8px;background:var(--card);border:1px solid var(--ln);border-left:8px solid var(--ln);font-size:23px;transition:opacity .5s var(--d,0s),transform .5s var(--d,0s),text-decoration-color .5s}
+.k-now{border-left-color:var(--now)}.k-se{border-left-color:var(--se)}.k-ke{border-left-color:var(--ke)}.k-dr{border-left-color:var(--dr)}
+.chip.x{opacity:.2}.chip.k-dr.x{text-decoration:line-through}
+.cur{text-align:center}.cur .arrow{font-size:84px;color:var(--ac);line-height:1}.cur b{display:block;font-size:30px;margin:6px 0}.cur span{font-size:20px;color:var(--mu)}
+.win{border:4px solid var(--now);border-radius:22px;padding:18px 22px;display:flex;flex-direction:column;gap:8px}
+.win h3,.shelf h3{margin:0;font-size:22px;font-weight:700;color:var(--mu)}
+.lim{border-top:3px dashed var(--dr);color:var(--dr);font-size:20px;padding-top:4px}
+.shelf{border:3px dashed var(--se);border-radius:16px;padding:14px 20px;margin-top:14px;font-size:24px}
+.shelf.ke{border-color:var(--ke)}
+/* tablas */
+table{border-collapse:collapse;width:100%}
+th{font-size:20px;font-weight:700;color:var(--mu);text-align:left;padding:10px 18px;border-bottom:2px solid var(--ln)}
+td{font-size:27px;line-height:1.3;padding:16px 18px;border-bottom:1px solid var(--ln);vertical-align:top}
+td:first-child{font-weight:800;color:var(--ac);width:27%}
+.tt th{font-size:18px;padding:8px 14px}.tt td{font-size:23px;padding:9px 14px}.tt td:first-child{color:var(--fg);font-weight:700;width:38%}
+.pill{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:24px;padding:3px 14px;border-radius:999px;border:2px solid currentColor;font-weight:700}
+.p-pro{color:var(--mu)}.p-acc{color:var(--now)}.p-rej{color:var(--dr)}.p-dep{color:var(--ke)}.p-sup{color:var(--se)}
+/* guide */
+.flow{display:flex;align-items:center;gap:22px}
+.n{background:var(--card);border:2px solid var(--ln);border-radius:16px;padding:18px 26px;font-weight:700;font-size:30px;text-align:center}
+.n small{display:block;font-weight:400;color:var(--mu);font-size:22px;margin-top:6px}
+.n.core{border-color:var(--ac)}
+.flow .arrow{font-size:46px;color:var(--ac)}
+/* evidencia */
+.pn{border-top:3px solid var(--ac);padding-top:18px}
+.pn>b{display:block;font-size:34px;margin-bottom:12px}
+.pn span{font-size:25px;color:var(--mu);line-height:1.35;display:block}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s ease}
+.pn.on .draw{stroke-dashoffset:0}
+.cost{font-size:56px;font-weight:800;color:var(--ac);letter-spacing:-.02em;line-height:1.1;margin:30px 0 24px}
+/* compaction */
+.row2{display:grid;grid-template-columns:1.1fr 1fr;gap:56px}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{background:var(--se);color:#08202b;border-radius:6px;padding:0 14px;height:44px;line-height:44px;overflow:hidden;font-size:22px;font-weight:700;transition:all .8s}
+.bar.x{height:6px;color:transparent;opacity:.45;padding:0}
+.sum{background:var(--ke);color:#241a00;border-radius:12px;padding:14px 20px;font-weight:700;font-size:26px}
+.hc p{font-size:24px;line-height:1.35;margin-bottom:8px}.hc p b{display:inline;color:var(--fg);margin:0;font-size:inherit}
+/* receta */
+.recipe{justify-content:center;gap:36px}
+.q{font-size:64px;font-weight:800;line-height:1.1;letter-spacing:-.02em;padding-left:36px;border-left:10px solid var(--ac);max-width:1500px}
+ul.srcs{columns:2;column-gap:70px;font-size:24px;line-height:1.4;padding-left:26px;margin:0}
+ul.srcs li{break-inside:avoid;margin-bottom:14px}
+a{color:inherit}
+/* términos: gráficas animadas */
+.s.tm{gap:22px}
+.grp{display:flex;align-items:center;gap:16px;font-size:22px;color:var(--mu);font-weight:700}
+.grp .pp{display:flex;gap:7px}.grp .pp i{width:34px;height:8px;border-radius:4px;background:var(--ln);display:block}.grp .pp i.me{background:var(--ac)}
+.sub{font-size:30px;color:var(--mu);line-height:1.3}
+.stg{display:grid;gap:40px;align-items:start}
+.box{border:2px solid var(--ln);border-radius:20px;padding:20px 24px;background:var(--card);position:relative;overflow:hidden}
+.box h3,.win2 h3{margin:0 0 12px;font-size:22px;font-weight:700;color:var(--mu)}
+.win2{border:4px solid var(--now);border-radius:22px;padding:18px 22px;position:relative;display:flex;flex-direction:column;gap:10px}
+.xd{transition:opacity .5s var(--d,0s)}.xd.x{opacity:.2}
+.hl{position:absolute;inset:-4px;border:3px solid var(--ac);border-radius:inherit;pointer-events:none}
+.hl.on{animation:ring 1.3s ease-out}
+@keyframes ring{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--ac) 70%,transparent)}to{box-shadow:0 0 0 26px transparent}}
+.fl{opacity:0;transform:translateX(-90px)}.fl.on{opacity:1;transform:none}
+.gl{display:flex;gap:20px;align-items:center;background:var(--card);border:2px solid var(--ln);border-radius:16px;padding:20px 26px}
+.gl .ic{width:14px;align-self:stretch;border-radius:7px;display:block;flex:none}
+.gl b{display:block;font-size:34px;margin-bottom:4px}.gl span{font-size:26px;color:var(--mu)}
+.segs{display:flex;flex-direction:column;gap:8px}
+.seg{height:0;opacity:0;overflow:hidden;border-radius:8px;padding:0 18px;display:flex;align-items:center;color:#08202b;font-weight:700;font-size:24px;transition:height .8s ease var(--d,0s),opacity .5s var(--d,0s)}
+.seg.on{height:var(--h);opacity:1}
+.free{margin-top:auto;border-top:3px dashed var(--dr);color:var(--dr);font-size:22px;padding-top:8px;transition:opacity .5s}.free.x{opacity:.2}
+.ghost{position:absolute;inset:0;border-radius:18px;border:4px dashed var(--dr);background:color-mix(in srgb,var(--dr) 14%,transparent);display:flex;align-items:flex-end;justify-content:center;padding-bottom:56px;font-size:28px;color:var(--dr);font-weight:700;pointer-events:none}
+.files{display:flex;flex-direction:column;gap:9px}
+.files .chip{display:flex;justify-content:space-between;align-items:center}
+.tg{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;background:var(--ac);color:#08202b;border-radius:6px;padding:2px 10px;font-weight:700}
+.sweep{position:absolute;left:0;right:0;top:0;height:70px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--se) 38%,transparent),transparent);opacity:0;pointer-events:none}
+.sweep.on{animation:sweep 1.4s ease-in-out}
+@keyframes sweep{0%{top:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:calc(100% - 70px);opacity:0}}
+.call{display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:25px;padding:12px 20px;border-radius:12px;background:var(--card);border:1px solid var(--ln)}
+.call em{font-style:normal;color:var(--mu);font-size:22px;text-align:right}
+.dgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.dt{height:64px;border-radius:8px;background:var(--card2);border:1px solid var(--ln);display:flex;align-items:center;justify-content:center;font-size:18px;position:relative}
+.dn{text-align:center;font-size:44px;color:var(--ac);line-height:1}
+.sks{display:flex;flex-direction:column;gap:12px}
+.sk{position:relative;background:var(--card2);border:1px solid var(--ln);border-radius:12px;padding:14px 20px}
+.sk b{display:block;font-size:28px;color:var(--ac);margin-bottom:2px}.sk span{font-size:23px;color:var(--mu)}
+.lbl{font-size:20px;font-weight:700;color:var(--mu)}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}.chips2 .chip{font-size:21px;padding:6px 14px}
+.bodyb{background:var(--card2);border:2px solid var(--ac);border-radius:14px;padding:14px 18px}
+.bodyb p{font-size:23px;line-height:1.3;margin:4px 0}
+.runs{display:flex;align-items:center;gap:18px}
+.run{font-size:24px;font-weight:700;border:3px solid var(--ac);color:var(--ac);border-radius:999px;padding:6px 20px}
+/* términos 2/2 */
+.fr{opacity:0;transform:translateX(90px)}.fr.on{opacity:1;transform:none}
+.tl{display:flex;flex-wrap:wrap;gap:10px}
+.tkrow{display:flex;gap:12px;align-items:center}
+.tkc{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:50px;padding:8px 18px;border-radius:12px;background:var(--card2);border:2px solid var(--ln);display:block}
+.tkc:nth-child(odd){border-color:var(--se)}.tkc:nth-child(even){border-color:var(--now)}
+.wbar{display:flex;height:64px;border-radius:12px;border:2px solid var(--ln);overflow:hidden;background:var(--card)}
+.hs{width:0;transition:width .9s ease var(--d,0s);display:flex;align-items:center;padding:0 0;overflow:hidden;white-space:nowrap;font-size:22px;font-weight:700;color:#08202b;justify-content:center}
+.hs.on{width:var(--w)}
+.mini{height:26px;border-radius:6px;background:var(--se);width:0;transition:width .9s ease var(--d,0s)}.mini.on{width:var(--w)}
+.callrow{display:grid;grid-template-columns:260px 70px 1fr 1fr 1fr;gap:16px;align-items:center}
+@media (prefers-reduced-motion:reduce){.hs,.mini,.fr{transition:none}.seg,.fl,.xd,.free{transition:none}.hl.on,.sweep.on{animation:none}}
+@media (prefers-reduced-motion:reduce){.f,.fo,.chip,.bar,.motif i,.draw,#pg b{transition:none}.tries i,.ret,.runner{animation:none}}
+/* ejercicio */
+.tkt{background:var(--card);border:2px solid var(--ln);border-radius:18px;padding:22px 28px}
+.tkt h3,.lh{margin:0 0 12px;font-size:20px;font-weight:700;color:var(--mu)}
+.tkt p{font-size:25px;line-height:1.3;margin:0 0 12px}
+.tkt p b{color:var(--ac)}
+.tkt ul{margin:0;padding-left:30px;font-size:24px;line-height:1.35}
+.tkt li{margin-bottom:5px}
+.log{background:#0b1812;border:2px solid var(--ln);border-radius:18px;padding:20px 22px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:23px;line-height:1.3;color:#f4f1e8}
+.log .lh{font-family:Arial,"Helvetica Neue",Helvetica,sans-serif}
+.lr{padding:7px 12px;border-radius:8px;border-left:8px solid transparent;white-space:nowrap}
+.log.rv .lr.in{background:color-mix(in srgb,var(--ac) 15%,transparent);border-left-color:var(--ac)}
+.log.rv .lr.od{opacity:.5;border-left-color:var(--se)}
+.idm{border-radius:4px;transition:background .5s var(--d,0s),color .5s var(--d,0s)}
+.idm.on{background:var(--ac);color:#08202b}
+.lgd{display:flex;align-items:center;gap:14px;font-size:26px}
+.lgd i{width:14px;height:34px;border-radius:5px;display:block}
+.code{margin:0;background:#0b1812;border:2px solid var(--ln);border-radius:18px;padding:22px 24px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:20px;line-height:1.45;color:#f4f1e8;white-space:pre;overflow:hidden}
+.code .cm{color:#7f9b8c}.code .kw{color:var(--ke)}.code .an{color:var(--se)}
+.chk{display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--ln);border-left:8px solid var(--ac);border-radius:10px;padding:10px 18px}
+.chk b{font-size:25px}.chk span{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:20px;color:var(--mu)}
+</style>
+
+<div id="stage">
+<div id="pg"></div>
+<section class="s cover">
+<div class="motif" id="motif" aria-hidden="true"></div>
+<p class="cap mu f on" data-s="0">Cada llamada elige qué entra.</p>
+<p class="mu f on sm" data-s="0">Jueves 3 de diciembre de 2026 · 20:00 Santiago · para desarrolladores</p>
+<h1>Ingeniería de contexto por 20 lucas</h1>
+<h2 class="tag">haciendo rendir el presupuesto en la era de la IA</h2>
+<p class="f" data-s="0">Armando Picón · @devpicon</p>
+</section>
+
+
+<section class="s" data-lt>
+<p class="lab">ACERCA DE MÍ</p>
+<h1 style="font-size:84px;letter-spacing:-.02em">Armando Picón · @devpicon</h1>
+<p style="font-size:38px;line-height:1.3">Senior Mobile Software Engineer at Falabella<br>Android y Kotlin · Technical Leadership · Explorando iOS y KMP</p>
+<div class="two">
+<div class="f" data-s="1"><p class="it"><b>2008 · Desarrollo de software</b><span>Inicio de mi trayectoria profesional.</span></p>
+<p class="it"><b>2016 · Android</b><span>Cambio oficial hacia el desarrollo Android.</span></p>
+<p class="it"><b>Kotlin desde antes de su primer RC</b></p></div>
+<div class="f" data-s="1"><p class="it"><b>Experiencia en distintos sectores</b><span>Banca · gobierno · minería · retail y consultoría.</span></p>
+<p class="it"><b>Perú · México · Chile</b><span>Llevo años compartiendo mi experiencia y mi forma de pensar sobre software.</span></p></div></div>
+<div class="band f" data-s="2"><b>DATO RANDOM</b>Strawberry Cream Frappuccino con chips de chocolate y leche de coco ❤️</div>
+</section>
+
+
+<section class="s">
+<h2>Mi punto de partida: un plan de unos US$23 al mes</h2>
+<div class="start">
+<div class="f" data-s="1"><div class="big">≈ 20 lucas</div><p class="mu">Es mi referencia personal, no un precio oficial ni una conversión exacta.</p></div>
+<div class="f" data-s="2"><p class="mu sm" style="margin-bottom:14px">reintentos (ilustración)</p><div class="tries"><i></i><i></i><i></i><i></i></div><p style="margin-top:26px">Pegarle todo al agente y ver qué pasa sale caro <b>en intentos</b>: los reintentos se sienten.</p></div></div>
+<p class="f mu" data-s="2">Con una cuota más holgada (US$100+ o licencia de empresa) el límite se nota más tarde. Esto no es una comparación de planes.</p>
+<p class="f ask" data-s="3">¿Qué le estás volviendo a explicar al agente cada vez?</p>
+<div class="src">Fuente: experiencia personal; guía «Contexto por 20 lucas».</div>
+</section>
+
+
+<section class="s">
+<h2>De escribir mejores prompts a curar el contexto</h2>
+<div class="pair">
+<div class="card f on" data-s="0"><b>Prompt engineering</b><span>Cómo redactar la instrucción: rol, formato, ejemplos, tono.</span></div>
+<div class="arrow f" data-s="1">→</div>
+<div class="card hi f" data-s="1"><b>Context engineering</b><span>Qué entra a <i>cada llamada</i> al modelo, qué queda fuera y qué se guarda para después.</span></div></div>
+<div class="quad f" data-s="1">
+<div><b>Instrucciones estables</b><span>Reglas cortas al inicio.</span></div>
+<div><b>Referencias ligeras</b><span>Rutas, enlaces, símbolos.</span></div>
+<div><b>Descubrimiento</b><span>Buscar bajo demanda.</span></div>
+<div><b>Handoffs</b><span>Estado entre sesiones.</span></div></div>
+<p class="f ac" data-s="2" style="font-size:38px;font-weight:700">El prompt es una pieza; el contexto es todo lo que el modelo ve en ese paso.</p>
+<div class="src">Fuente: Anthropic Engineering, «Effective context engineering for AI agents» · anthropic.com/research/effective-context-engineering-for-ai-agents</div>
+</section>
+
+
+<section class="s" data-id="loop">
+<h2>El agent loop: una instrucción, muchas llamadas</h2>
+<svg viewBox="0 0 1680 420" width="1680" height="420" style="max-width:100%;height:auto" role="img" aria-label="Bucle del agente. La persona da una instrucción al agente. Dentro del agente, el harness prepara el contexto y llama al modelo; el modelo solicita una operación al harness; el harness coordina la ejecución, la despacha a la implementación de la tool, recibe el resultado y prepara el contexto de la siguiente llamada al modelo. El modelo no ejecuta la tool directamente.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker><marker id="ahk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ke)"/></marker></defs>
+<g class="fo" data-s="1" style="--d:.5s"><rect x="360" y="4" width="1312" height="412" rx="26" fill="none" style="stroke:var(--ac);stroke-width:3;stroke-dasharray:14 10"/><text x="392" y="48" font-size="30" font-weight="700" style="fill:var(--ac)">Agente</text></g>
+<g class="fo" data-s="1" style="--d:0s"><rect class="nd" x="0" y="150" width="270" height="120" rx="18"/><text class="nt" x="135" y="208" text-anchor="middle">Persona</text><text class="ns" x="135" y="244" text-anchor="middle">una instrucción</text></g>
+<line class="ln fo" data-s="1" style="--d:0.3s" x1="270" y1="210" x2="402" y2="210" marker-end="url(#ah)"/>
+<g class="fo" data-s="1" style="--d:.9s"><rect class="nd" x="410" y="60" width="320" height="290" rx="18"/><text class="nt" x="570" y="186" text-anchor="middle">Harness</text><text class="ns" x="570" y="230" text-anchor="middle" font-size="24">prepara el contexto</text><text class="ns" x="570" y="262" text-anchor="middle" font-size="24">coordina la ejecución</text></g>
+<g class="fo" data-s="1" style="--d:1.4s"><rect class="nd" x="1040" y="45" width="330" height="120" rx="18"/><text class="nt" x="1205" y="103" text-anchor="middle">Modelo</text><text class="ns" x="1205" y="139" text-anchor="middle">decide el paso</text></g>
+<line class="ln fo" data-s="1" style="--d:1.9s" x1="738" y1="85" x2="1032" y2="85" marker-end="url(#ah)"/>
+<text class="fo" data-s="1" style="--d:1.9s;fill:var(--mu)" x="885" y="72" text-anchor="middle" font-size="21">contexto</text>
+<line class="ln fo" data-s="1" style="--d:2.5s;stroke:var(--ke)" x1="1032" y1="130" x2="738" y2="130" marker-end="url(#ahk)"/>
+<text class="fo" data-s="1" style="--d:2.5s;fill:var(--ke)" x="885" y="154" text-anchor="middle" font-size="21">solicita la operación</text>
+<g class="fo" data-s="2" style="--d:0s"><rect class="nd" x="1040" y="245" width="330" height="120" rx="18"/><text class="nt" x="1205" y="303" text-anchor="middle">Tool</text><text class="ns" x="1205" y="339" text-anchor="middle">su implementación</text></g>
+<line class="ln fo" data-s="2" style="--d:0.5s" x1="738" y1="280" x2="1032" y2="280" marker-end="url(#ah)"/>
+<text class="fo" data-s="2" style="--d:0.5s;fill:var(--mu)" x="885" y="268" text-anchor="middle" font-size="21">despacha</text>
+<line class="ln ret fo" data-s="2" style="--d:1.1s;stroke:var(--ke)" x1="1032" y1="325" x2="738" y2="325" marker-end="url(#ahk)"/>
+<text class="fo" data-s="2" style="--d:1.1s;fill:var(--ke)" x="885" y="349" text-anchor="middle" font-size="21">resultado</text>
+<circle class="runner fo" data-s="2" style="--d:1.6s;offset-path:path('M738 85 L1032 85 L1032 130 L738 130 L738 280 L1032 280 L1032 325 L738 325 Z')" r="12" cx="0" cy="0"/>
+<text class="fo" data-s="2" style="--d:1.6s;fill:var(--ac)" x="1016" y="396" text-anchor="middle" font-size="26" font-weight="700">↺ el harness recibe el resultado y prepara el contexto de la siguiente llamada</text>
+</svg>
+<p class="f" data-s="3">Una sola instrucción humana puede disparar <b>varias llamadas</b>: el modelo solicita una operación, el harness coordina la ejecución, recibe el resultado y prepara el contexto de la siguiente llamada. Cada resultado aporta (o ensucia) contexto. Por eso «un mensaje» no es una unidad fija de trabajo.</p>
+<p class="f mu sm" data-s="3" style="font-size:26px">Es una implementación concreta: no todos los agentes ensamblan el contexto igual.</p>
+<div class="src">Fuentes: OpenAI, «Unrolling the Codex agent loop» · openai.com/index/unrolling-the-codex-agent-loop · Codex con plan ChatGPT: help.openai.com/en/articles/11369540</div>
+</section>
+
+<section class="s">
+<h2 style="font-size:54px">Context window: qué entra, qué se busca, qué se guarda</h2>
+<div class="cols">
+<div class="chips">
+<div class="chip k-now" data-x="2">Ticket y criterio de aceptación</div>
+<div class="chip k-now" data-x="2">Módulo y símbolo inicial</div>
+<div class="chip k-now" data-x="2">Comando del test</div>
+<div class="chip k-now" data-x="2">Reglas estables (AGENTS.md corto)</div>
+<div class="chip k-se" data-x="3">Log completo</div>
+<div class="chip k-se" data-x="3">Contrato / ADR</div>
+<div class="chip k-ke" data-x="3">Decisiones y próximo paso</div>
+<div class="chip k-dr" data-x="3">Historial de otro problema</div>
+<div class="chip k-dr" data-x="3">Docs no relacionadas</div></div>
+<div class="cur f" data-s="1"><div class="arrow">⟹</div><b>¿qué entra?</b><span>¿ahora? ¿buscar? ¿guardar? ¿descartar?</span></div>
+<div>
+<div class="win f" data-s="1"><h3>Context window de esta llamada (se arma de nuevo en cada una)</h3><div class="lim">tope: hay que dejar margen para generar</div>
+<div class="chip k-now f" data-s="2" style="--d:.05s">Ticket + criterio</div>
+<div class="chip k-now f" data-s="2" style="--d:.15s">Símbolo + primeras líneas del fallo</div>
+<div class="chip k-now f" data-s="2" style="--d:.25s">Comando del test</div>
+<div class="chip k-now f" data-s="2" style="--d:.35s">Reglas estables</div>
+<div class="chip k-now f" data-s="2" style="--d:.45s">Descripciones de skills (solo nombre + descripción)</div></div>
+<div class="shelf f" data-s="3"><h3>Disponible bajo demanda</h3>agentic search · skill body · indexed retrieval · rutas al log y al ADR</div>
+<div class="shelf ke f" data-s="3"><h3>Fuera del chat</h3>Git + nota de traspaso</div></div></div>
+<p class="f ac" data-s="4" style="font-size:30px"><b>Curation</b> es esa decisión: ahora / buscar / no perder / descartar. Se repite en cada vuelta del loop, no una vez.</p>
+<div class="src">Fuente: Anthropic Engineering (recuperación y búsqueda agéntica, notas estructuradas) · Evaluating AGENTS.md, arxiv.org/abs/2602.11988</div>
+</section>
+
+
+<section class="s tm" data-id="pd">
+<div class="grp">Términos que convendría conocer<span class="pp"><i class="me"></i><i></i><i></i><i></i><i></i></span></div>
+<h2>Progressive disclosure</h2>
+<p class="sub">El qué: referencias ligeras primero, detalle por capas.</p>
+<div class="stg" style="grid-template-columns:1fr 600px">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div class="gl f" data-s="1" style="--d:0s"><span class="ic" style="background:var(--now)"></span><div><b>Mapa corto</b><span>Siempre a mano: una línea por tema, con su ruta.</span></div></div>
+<div class="gl f" data-s="1" style="--d:.6s;margin-left:70px"><span class="ic" style="background:var(--se)"></span><div><b>Resumen de la sección</b><span>Se abre al seguir la ruta que indica el mapa.</span></div></div>
+<div class="gl f" data-s="1" style="--d:1.2s;margin-left:140px"><span class="ic" style="background:var(--ke)"></span><div><b>Documento completo</b><span>ADR, log o contrato: solo si la tarea lo pide.</span></div></div>
+</div>
+<div class="win2" style="min-height:520px"><h3>Context window de esta llamada</h3>
+<div class="segs">
+<div class="seg" data-s="1" style="--h:56px;--d:.1s;background:var(--now)">Mapa corto</div>
+<div class="seg" data-s="1" style="--h:104px;--d:.7s;background:var(--se)">Resumen de la sección</div>
+<div class="seg" data-s="1" style="--h:180px;--d:1.3s;background:var(--ke)">Documento completo</div>
+</div>
+<div class="free" data-x="2">margen para generar</div>
+<div class="ghost fo" data-s="2">todo de una vez: sin margen</div>
+</div>
+</div>
+<p class="f ac" data-s="2" style="font-size:36px"><b>Se abre solo lo que la tarea necesita.</b> El resto queda a una ruta de distancia.</p>
+<div class="src">Fuente: Anthropic Engineering, «Effective context engineering for AI agents» (referencias ligeras y descubrimiento bajo demanda) · anthropic.com/research/effective-context-engineering-for-ai-agents · Capas y tamaños: ilustrativos.</div>
+</section>
+
+<section class="s tm" data-id="as">
+<div class="grp">Términos que convendría conocer<span class="pp"><i></i><i class="me"></i><i></i><i></i><i></i></span></div>
+<h2>Agentic search</h2>
+<p class="sub">El quién: el agente decide cuándo y cómo buscar, paso a paso.</p>
+<div class="stg" style="grid-template-columns:720px 1fr">
+<div class="box f" data-s="1"><h3>Repositorio (ejemplo ilustrativo)</h3>
+<div class="sweep" data-s="2" style="animation-delay:.2s"></div>
+<div class="files mono">
+<div class="chip xd" data-x="2" style="--d:2s">SessionsScreen.kt</div>
+<div class="chip xd">SessionsViewModel.kt<span class="tg fo" data-s="2" style="--d:3.4s">read</span></div>
+<div class="chip xd" data-x="2" style="--d:2s">SessionsRepository.kt</div>
+<div class="chip xd" data-x="2" style="--d:3.2s">RoomsViewModel.kt</div>
+<div class="chip xd" data-x="2" style="--d:.9s">build.gradle.kts</div>
+<div class="chip xd" data-x="2" style="--d:.9s">README.md</div>
+<div class="chip xd" data-x="2" style="--d:.9s">AgendaTheme.kt</div>
+<div class="chip xd" data-x="2" style="--d:.9s">Navigation.kt</div>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="call f" data-s="2" style="--d:.2s"><span class="mono">grep "loadSessions"</span><em>4 archivos</em></div>
+<div class="call f" data-s="2" style="--d:1.4s"><span class="mono">glob **/*ViewModel.kt</span><em>2 archivos</em></div>
+<div class="call f" data-s="2" style="--d:2.6s"><span class="mono">read SessionsViewModel.kt</span><em>el fragmento que importa</em></div>
+<div class="win2 f" data-s="1" style="min-height:190px;margin-top:6px"><h3>Context window de esta llamada</h3>
+<p class="mu" style="font-size:23px">Solo entra lo que el agente trae.</p>
+<div class="chip k-now f" data-s="2" style="--d:3.6s">fragmento de SessionsViewModel.kt</div></div>
+</div></div>
+<p class="f ac" data-s="3" style="font-size:34px"><b>↺ Cada resultado decide el siguiente paso:</b> es un loop, no una consulta única.</p>
+<div class="src">Fuente: Anthropic Engineering (context retrieval y agentic search) · Archivos y comandos: ejemplo ilustrativo con herramientas tipo grep, glob y read.</div>
+</section>
+
+<section class="s tm" data-id="rag">
+<div class="grp">Términos que convendría conocer<span class="pp"><i></i><i></i><i class="me"></i><i></i><i></i></span></div>
+<h2>Retrieval-Augmented Generation (RAG)</h2>
+<p class="sub">El de dónde: generar con evidencia recuperada de un índice.</p>
+<div class="stg" style="grid-template-columns:600px 400px 1fr">
+<div class="box f" data-s="1"><h3>Índice: cientos de ADRs (muestra)</h3>
+<div class="dgrid"><div class="dt mono xd" data-x="2" style="--d:.1s">ADR-001</div><div class="dt mono xd" data-x="2" style="--d:.1s">ADR-002</div><div class="dt mono">ADR-003<span class="hl fo" data-s="2" style="--d:.1s"></span></div><div class="dt mono xd" data-x="2" style="--d:.1s">ADR-004</div><div class="dt mono xd" data-x="2" style="--d:.1s">ADR-005</div><div class="dt mono xd" data-x="2" style="--d:.1s">ADR-006</div><div class="dt mono">ADR-007<span class="hl fo" data-s="2" style="--d:.1s"></span></div><div class="dt mono xd" data-x="2" style="--d:.1s">ADR-008</div><div class="dt mono xd" data-x="2" style="--d:.1s">ADR-009</div><div class="dt mono xd" data-x="2" style="--d:.1s">ADR-010</div><div class="dt mono">ADR-011<span class="hl fo" data-s="2" style="--d:.1s"></span></div><div class="dt mono xd" data-x="2" style="--d:.1s">ADR-012</div><div class="dt mono xd" data-x="2" style="--d:.1s">ADR-013</div><div class="dt mono xd" data-x="2" style="--d:.1s">ADR-014</div><div class="dt mono xd" data-x="2" style="--d:.1s">ADR-015</div><div class="dt mono xd" data-x="2" style="--d:.1s">ADR-016</div><div class="dt mono xd" data-x="2" style="--d:.1s">ADR-017</div><div class="dt mono xd" data-x="2" style="--d:.1s">ADR-018</div><div class="dt mono xd" data-x="2" style="--d:.1s">ADR-019</div><div class="dt mono xd" data-x="2" style="--d:.1s">ADR-020</div></div></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="card f" data-s="1"><b style="font-size:26px">Pregunta</b><span style="font-size:25px">¿Qué ADR está vigente para el estado de búsqueda?</span></div>
+<div class="dn f" data-s="1">↓</div>
+<div class="card hi f" data-s="1" style="position:relative"><b style="font-size:28px">Retriever</b><span style="font-size:24px">texto · hybrid search · vectores<br>filtros de versión y estado</span><span class="hl fo" data-s="2" style="--d:.1s"></span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div class="win2 f" data-s="1"><h3>Context window de esta llamada</h3>
+<div class="chip fl" data-s="2" style="--d:1s">ADR-003 <span class="pill p-sup" style="font-size:18px">superseded</span></div>
+<div class="chip fl" data-s="2" style="--d:1.2s">ADR-007 <span class="pill p-acc" style="font-size:18px">accepted</span></div>
+<div class="chip fl" data-s="2" style="--d:1.4s">ADR-011 <span class="pill p-pro" style="font-size:18px">proposed</span></div></div>
+<div class="card hi f" data-s="2" style="--d:2s"><b style="font-size:26px">Respuesta con cita</b><span style="font-size:25px">Vigente: <span class="mono" style="color:var(--fg)">ADR-007</span> (accepted); reemplazó al ADR-003. <span class="mono" style="color:var(--fg)">[ADR-007]</span></span></div>
+</div></div>
+<p class="f ac" data-s="3" style="font-size:30px"><b>RAG no exige vectores</b> y puede combinarse con agentic search: el agente usa el índice como una tool más.</p>
+<div class="src">Fuentes: Lewis et al., «Retrieval-Augmented Generation», arxiv.org/abs/2005.11401 · guía «Contexto por 20 lucas» · Documentos y respuesta: ejemplo ilustrativo.</div>
+</section>
+
+<section class="s tm" data-id="tool">
+<div class="grp">Términos que convendría conocer<span class="pp"><i></i><i></i><i></i><i class="me"></i><i></i></span></div>
+<h2>Tool y MCP</h2>
+<p class="sub">La tool es lo que el agente usa; el harness coordina la ejecución. MCP es un protocolo para conectar tools externas.</p>
+<svg viewBox="0 0 1680 350" width="1680" height="350" style="max-width:100%;height:auto" role="img" aria-label="El modelo solicita leer_log; el harness coordina permisos y despacho; la misma operación puede ir por una implementación integrada o por un cliente MCP hacia un servidor MCP; en ambos casos el resultado vuelve al harness">
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker><marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ke)"/></marker></defs>
+<g class="fo" data-s="1" style="--d:0s"><rect class="nd" x="0" y="125" width="170" height="100" rx="18"/><text class="nt" x="85" y="188" text-anchor="middle">Modelo</text></g>
+<line class="ln fo" data-s="1" style="--d:.3s" x1="170" y1="175" x2="572" y2="175" marker-end="url(#ah2)"/>
+<text class="fo" data-s="1" style="--d:.5s;fill:var(--fg)" x="371" y="158" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="20">leer_log("catalog-recreate.log")</text>
+<text class="fo" data-s="1" style="--d:0.5s;fill:var(--mu)" x="371" y="206" text-anchor="middle" font-size="22" >el modelo solicita esta operación</text>
+<g class="fo" data-s="1" style="--d:.9s"><rect class="nd" x="580" y="40" width="320" height="270" rx="18"/><text class="nt" x="740" y="140" text-anchor="middle">Harness</text><text class="ns" x="740" y="184" text-anchor="middle">coordina permisos</text><text class="ns" x="740" y="216" text-anchor="middle">y despacho</text></g>
+<line class="ln fo" data-s="2" style="--d:0s" x1="900" y1="60" x2="1002" y2="60" marker-end="url(#ah2)"/>
+<text class="fo" data-s="2" style="--d:0s;fill:var(--mu)" x="955" y="46" text-anchor="middle" font-size="20" >solicita</text>
+<g class="fo" data-s="2" style="--d:.3s"><rect class="nd" x="1010" y="10" width="670" height="140" rx="18"/><text x="1040" y="62" font-size="28" font-weight="700" style="fill:var(--fg)">Ruta A · implementación integrada</text><text class="ns" x="1040" y="102" font-size="22">llamada directa · leer_log corre dentro del host</text></g>
+<line class="ln ret fo" data-s="2" style="--d:0.9s;stroke:var(--ke)" x1="1010" y1="110" x2="908" y2="110" marker-end="url(#ah3)"/>
+<text class="fo" data-s="2" style="--d:0.9s;fill:var(--ke)" x="955" y="140" text-anchor="middle" font-size="20" >resultado</text>
+<text class="fo" data-s="2" style="--d:1.1s;fill:var(--mu)" x="1010" y="184" text-anchor="start" font-size="20" ><tspan font-weight="700" style="fill:var(--fg)" font-size="24">Ruta B · vía MCP</tspan></text>
+<text class="fo" data-s="2" style="--d:1.1s;fill:var(--mu)" x="1680" y="184" text-anchor="end" font-size="22" >misma operación, dos rutas</text>
+<line class="ln fo" data-s="2" style="--d:1.2s" x1="900" y1="240" x2="1002" y2="240" marker-end="url(#ah2)"/>
+<text class="fo" data-s="2" style="--d:1.2s;fill:var(--mu)" x="955" y="226" text-anchor="middle" font-size="20" >solicita</text>
+<g class="fo" data-s="2" style="--d:1.4s"><rect class="nd" x="1010" y="196" width="280" height="144" rx="18"/><text x="1150" y="258" text-anchor="middle" font-size="28" font-weight="700" style="fill:var(--fg)">Cliente MCP</text><text class="ns" x="1150" y="294" text-anchor="middle" font-size="22">del host</text></g>
+<line class="ln fo" data-s="2" style="--d:1.8s" x1="1290" y1="245" x2="1372" y2="245" marker-end="url(#ah2)"/>
+<g class="fo" data-s="2" style="--d:2s"><rect class="nd" x="1380" y="196" width="300" height="144" rx="18"/><text x="1530" y="242" text-anchor="middle" font-size="28" font-weight="700" style="fill:var(--fg)">Servidor MCP</text><text class="ns" x="1530" y="276" text-anchor="middle" font-size="22">expone y ejecuta</text><text x="1530" y="312" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="22" style="fill:var(--fg)">leer_log</text></g>
+<line class="ln ret fo" data-s="2" style="--d:2.5s;stroke:var(--ke)" x1="1380" y1="300" x2="1298" y2="300" marker-end="url(#ah3)"/>
+<line class="ln ret fo" data-s="2" style="--d:2.8s;stroke:var(--ke)" x1="1010" y1="300" x2="908" y2="300" marker-end="url(#ah3)"/>
+<text class="fo" data-s="2" style="--d:2.8s;fill:var(--ke)" x="955" y="334" text-anchor="middle" font-size="20" >resultado</text>
+<text class="fo" data-s="2" style="--d:3.2s;fill:var(--ke)" x="740" y="338" text-anchor="middle" font-size="22" >el resultado vuelve al harness</text>
+</svg>
+<div class="stg" style="grid-template-columns:repeat(3,1fr);gap:30px">
+<div class="box f" data-s="1"><h3>Contrato de la tool</h3><div class="mono" style="font-size:30px;color:var(--ac);font-weight:700">leer_log(nombre)</div><p class="mu" style="font-size:22px;line-height:1.3;margin-top:8px">Lee un log del proyecto y devuelve su texto: qué hace, qué recibe, qué devuelve.</p></div>
+<div class="box f" data-s="1"><h3>Tools disponibles para el agente</h3><div class="chips2"><div class="chip mono">leer_log</div><div class="chip mono xd" data-x="3">search</div><div class="chip mono xd" data-x="3">issues (MCP)</div></div><p class="mu f" data-s="3" style="font-size:21px;margin-top:10px">Disponibles, sin cargar (en este ejemplo).</p></div>
+<div class="win2 f" data-s="3"><h3>Context window de la próxima llamada</h3><div class="segs"><div class="seg" data-s="3" style="--h:44px;font-size:21px;background:var(--now)">descripción de leer_log</div><div class="seg" data-s="3" style="--h:44px;--d:.5s;font-size:21px;background:var(--ke)">fragmento que prepara el harness</div></div></div>
+</div>
+<p class="f ac" data-s="3" style="font-size:28px;--d:.8s"><b>Disponible no es lo mismo que incluido:</b> cuánto carga depende de tu harness. Verifica el tuyo.</p>
+<div class="src">Fuente: guía «Contexto por 20 lucas» (el esquema de herramientas es parte del contexto de una llamada) · OpenAI, Unrolling the Codex agent loop · leer_log y las rutas: ejemplo ilustrativo; permisos y MCP: verifica su funcionamiento en tu herramienta.</div>
+</section>
+
+<section class="s tm">
+<div class="grp">Términos que convendría conocer<span class="pp"><i></i><i></i><i></i><i></i><i class="me"></i></span></div>
+<h2>Token</h2>
+<p class="sub">La unidad en que se mide el texto, la ventana y el costo.</p>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="tkrow">
+<span class="tkc f" data-s="1" style="--d:.05s">Cor</span><span class="tkc f" data-s="1" style="--d:.2s">rige</span><span class="tkc f" data-s="1" style="--d:.35s">·el</span><span class="tkc f" data-s="1" style="--d:.5s">·View</span><span class="tkc f" data-s="1" style="--d:.65s">Model</span>
+<p class="f mu" data-s="1" style="--d:.9s;font-size:26px;margin-left:20px">«Corrige el ViewModel» ≈ 5 tokens<br>(partición ilustrativa: cada modelo parte distinto; · = espacio)</p></div>
+</div>
+<div class="f" data-s="2"><p class="lbl" style="margin-bottom:8px">la ventana se mide en tokens</p>
+<div class="wbar"><div class="hs on-x" data-s="2" style="--w:46%;background:var(--se)">input</div><div class="hs" data-s="2" style="--w:16%;--d:.3s;background:var(--now)">output</div><div class="hs" data-s="2" style="--w:38%;--d:.6s;background:transparent;color:var(--dr);border-left:3px dashed var(--dr)">margen para generar</div></div></div>
+<div class="callrow f" data-s="3">
+<div class="card hi" style="text-align:center"><b style="margin:0;font-size:32px">1 mensaje</b></div>
+<div style="font-size:50px;color:var(--ac);text-align:center">→</div>
+<div class="card"><b style="font-size:26px;margin-bottom:8px">llamada 1</b><div class="mini" data-s="3" style="--w:55%"></div></div>
+<div class="card"><b style="font-size:26px;margin-bottom:8px">llamada 2</b><div class="mini" data-s="3" style="--w:90%;--d:.2s"></div></div>
+<div class="card"><b style="font-size:26px;margin-bottom:8px">llamada 3</b><div class="mini" data-s="3" style="--w:70%;--d:.4s"></div></div></div>
+<p class="f ac" data-s="3" style="font-size:34px"><b>Un token no es un mensaje ni la cuota:</b> es la unidad con que se mide el trabajo de cada llamada.</p>
+<div class="src">Fuentes: guía «Contexto por 20 lucas» (input, cached y output; un mensaje puede disparar varias llamadas) · OpenAI, Using Codex with your ChatGPT plan · Partición y tamaños: ilustrativos.</div>
+</section>
+
+
+<section class="s">
+<h2>Cuatro cosas que suelen confundirse</h2>
+<div class="two" style="row-gap:40px">
+<div class="pn f" data-s="1"><b>Contexto de una llamada</b><span>Lo que llega al modelo en ese paso. El chat visible no es esa entrada exacta.</span></div>
+<div class="pn f" data-s="1"><b>Context window y context budget</b><span>La ventana es la capacidad: el máximo útil no es el anunciado. El budget es cómo la repartes en cada llamada: instrucciones, tools, historial, evidencia y margen para generar. No es la cuota ni el costo.</span></div>
+<div class="pn f" data-s="1"><b>Memoria entre sesiones</b><span>Archivos, Git, base local. Influye solo si el sistema la recupera e incluye.</span></div>
+<div class="pn f" data-s="1"><b>Cuota vs. costo</b><span>La cuota es lo que el plan permite consumir; el costo es el cargo. Un chat nuevo no reinicia la cuota.</span></div></div>
+<p class="f mu" data-s="2">No mezclar indicador de ventana, cuota restante y costo API, ni extrapolar el medidor de un proveedor a otro.</p>
+<div class="src">Fuentes: OpenAI, Using Codex with your ChatGPT plan · Claude Code, Manage costs effectively · code.claude.com/docs/en/costs</div>
+</section>
+
+
+<section class="s">
+<h2>Más contexto no es mejor contexto</h2>
+<div class="two">
+<div class="pn f" data-s="1"><b>Problema 1: dónde está la información</b>
+<svg viewBox="0 0 600 260" width="600" height="260" style="max-width:100%;height:auto" role="img" aria-label="Esquema cualitativo: el uso de la información baja cuando está en el medio del contexto"><text x="10" y="26" font-size="22" style="fill:var(--mu)">se usa mejor ↑</text><line x1="10" y1="214" x2="590" y2="214" style="stroke:var(--ln);stroke-width:2"/><path class="draw" pathLength="1" d="M30 60 C200 240 400 240 570 60" fill="none" style="stroke:var(--ac);stroke-width:7;stroke-linecap:round"/><text x="10" y="248" font-size="22" style="fill:var(--mu)">inicio</text><text x="270" y="248" font-size="22" style="fill:var(--mu)">medio</text><text x="520" y="248" font-size="22" style="fill:var(--mu)">final</text><text x="590" y="26" font-size="20" text-anchor="end" style="fill:var(--mu)">esquema cualitativo</text></svg>
+<span>Lost in the Middle: con la misma información, en sus pruebas el resultado cambió según su posición y muchas veces fue peor en el medio. El gráfico es un esquema cualitativo, no cifras del paper. No es un benchmark de Codex ni una regla universal.</span></div>
+<div class="pn f" data-s="1" style="--d:1.6s"><b>Problema 2: cuánto cuesta lo redundante</b>
+<div class="cost" style="font-size:44px">Más costo · resolución sin cambio significativo</div>
+<span>Evaluating AGENTS.md: los archivos generados subieron el costo de inferencia medio cerca de 20% (SWE-bench) y 23% (CTXbench), sin cambio estadísticamente significativo en resolución. No son porcentajes de cuota. Los archivos escritos por humanos rindieron mejor que los generados.</span></div></div>
+<p class="f" data-s="2" style="font-size:34px"><b class="ac">Incluye lo que el agente no puede deducir.</b> No es «menos es mejor»: quitar documentación útil también cambia el resultado.</p>
+<div class="src">Fuentes: Liu et al., Lost in the Middle, aclanthology.org/2024.tacl-1.9 · Gloaguen et al., Evaluating AGENTS.md §4.2 y Apéndice B, arxiv.org/abs/2602.11988</div>
+</section>
+
+
+<section class="s">
+<h2>Compaction y handoff: qué no debes perder</h2>
+<div class="row2">
+<div>
+<div class="bars f" data-s="1">
+<div class="bar" data-x="2">turno 1 · explorar</div><div class="bar" data-x="2">turno 2 · log</div><div class="bar" data-x="2">turno 3 · hipótesis</div><div class="bar" data-x="2">turno 4 · edición</div><div class="bar" data-x="2">turno 5 · test falla</div><div class="bar" data-x="2">turno 6 · ajuste</div></div>
+<div class="lim f" data-s="1" style="margin-top:10px">margen para generar se agota</div>
+<div class="sum f" data-s="2" style="margin-top:12px">Resumen: objetivo · decisiones · invariantes · pruebas · próximo paso</div>
+<p class="f ac" data-s="2" style="margin-top:12px;font-size:27px"><b>Verifica contra diff, contrato y pruebas:</b> una nota puede perder condiciones.</p></div>
+<div class="card hc f" data-s="3"><b>Handoff card</b>
+<p><b>Objetivo:</b> migrar estado de búsqueda a código compartido.</p>
+<p><b>Punto de partida:</b> commit/PR y módulos.</p>
+<p><b>Invariantes:</b> reintento manual; interfaz pública intacta.</p>
+<p><b>Evidencia:</b> ADR/issue y prueba.</p>
+<p><b>Siguiente paso:</b> una acción y cómo verificarla.</p>
+<p><b>Pendiente:</b> riesgos. Sin secretos ni chat completo.</p></div></div>
+<p class="f mu" data-s="4" style="font-size:26px">La caché reutiliza cómputo; esos tokens siguen en la ventana. Compaction cambia lo que entra después, no devuelve cuota consumida.</p>
+<p class="f ac" data-s="4" style="font-size:28px"><b>Tú decides qué sobrevive: escríbelo fuera del chat.</b> No controlas qué recuerda el modelo, pero sí qué no depende de que lo recuerde. Cuánto controlas la compaction depende de la herramienta: verifica la tuya.</p>
+<div class="src">Fuentes: Anthropic, Effective harnesses for long-running agents · OpenAI, Prompt caching, developers.openai.com/api/docs/guides/prompt-caching</div>
+</section>
+
+
+<section class="s">
+<h2 style="font-size:54px">PROJECT-GUIDE.md: un mapa de ADRs, una sola fuente de verdad</h2>
+<div class="flow">
+<div class="n mono f" data-s="1" style="font-size:26px">AGENTS.md · CLAUDE.md · GEMINI.md<small style="font-family:Arial,sans-serif">punteros delgados</small></div><span class="arrow f" data-s="1">→</span>
+<div class="n core f" data-s="1"><span class="mono">PROJECT-GUIDE.md</span><small>mapa: una línea por ADR</small></div><span class="arrow f" data-s="1">→</span>
+<div class="n f" data-s="1"><span class="mono">ADR-0XX</span><small>detalle bajo demanda</small></div></div>
+<table>
+<tr><th>Status</th><th>Qué significa</th></tr>
+<tr class="f" data-s="2"><td><span class="pill p-pro">proposed</span></td><td>En discusión; todavía no obliga.</td></tr>
+<tr class="f" data-s="2"><td><span class="pill p-acc">accepted</span></td><td>Vigente: el agente debe respetarla.</td></tr>
+<tr class="f" data-s="2"><td><span class="pill p-rej">rejected</span></td><td>Evaluada y descartada; se conserva el motivo.</td></tr>
+<tr class="f" data-s="2"><td><span class="pill p-dep">deprecated</span></td><td>Ya no se recomienda, sin reemplazo directo.</td></tr>
+<tr class="f" data-s="2"><td><span class="pill p-sup">superseded</span></td><td>Reemplazada por otro ADR (se indica cuál).</td></tr></table>
+<p class="f" data-s="3" style="font-size:28px">Política: los ADRs no se reescriben, se reemplazan; un PR que cambia arquitectura toca el ADR; si la tarea contradice un <b>accepted</b>, el agente se detiene y avisa.</p>
+<p class="f mu" data-s="3" style="font-size:26px">Práctica de proyectos internacionales; la guía no la mide. Si cambia una decisión, cambia en un solo lugar.</p>
+<div class="src">Fuente: práctica de Armando (DevPicon); base conceptual: Anthropic, progressive disclosure y notas estructuradas.</div>
+</section>
+
+
+<section class="s">
+<h2>Qué haría según el proyecto</h2>
+<table>
+<tr><th>Situación</th><th>Técnica</th><th>Riesgo</th></tr>
+<tr class="f" data-s="1"><td>Bug acotado en app Android pequeña</td><td>Contexto directo, tarea nueva</td><td>No recortar el caso límite.</td></tr>
+<tr class="f" data-s="1"><td>App modular o monorepo</td><td>Map + progressive disclosure</td><td>Un índice viejo oculta contratos; incluye consumidores si cambia uno compartido.</td></tr>
+<tr class="f" data-s="1"><td>Migración Android → KMP de días</td><td>Fases + estado persistido</td><td>Una nota pierde condiciones: verifica.</td></tr>
+<tr class="f" data-s="1"><td>Cientos de ADRs / versiones</td><td>Indexed retrieval (RAG): texto o hybrid search</td><td>Costo de mantenimiento; ¿ADR vigente o derogado?</td></tr>
+</table>
+<p class="f mu" data-s="2">Regla: mide por tarea aceptada. Opciones mezclables, no escalones. Paralelizar agentes ahorra tiempo pero agrega llamadas.</p>
+<div class="src">Fuentes: Lewis et al., RAG, arxiv.org/abs/2005.11401 · SWE-agent (NeurIPS 2024) · Guía AGENTS.md de Codex</div>
+</section>
+
+
+<section class="s" data-id="e1">
+<h2 style="font-size:54px">Ejercicio: el ticket y el log de la sesión</h2>
+<div style="display:grid;grid-template-columns:800px 840px;gap:40px;align-items:start">
+<div class="tkt"><h3>Ticket · Catálogo (caso sintético)</h3>
+<p><b>Objetivo.</b> Evitar que Catálogo cargue dos veces al rotar el dispositivo.</p>
+<p><b>Instrucción.</b> Diagnostica la causa, corrige con el cambio mínimo y ajusta los tests que lo comprueben.</p>
+<p style="margin-bottom:6px"><b>Aceptación</b></p>
+<ul><li>Carga inicial: una sola vez por ViewModel.</li><li>Recrear la pantalla con el mismo ViewModel no repite la carga.</li><li>Actualizar añade una carga.</li><li>Un ViewModel nuevo sí carga.</li><li>El contrato del repository no cambia.</li></ul></div>
+<div class="log"><div class="lh">Log (caso sintético)</div><div class="lr">10:14:01 Analytics initialized</div><div class="lr">10:14:01 Theme restored: dark</div><div class="lr">10:14:01 CatalogViewModel created id=VM07</div><div class="lr">10:14:01 VM07 load origin=screen-enter count=1</div><div class="lr">10:14:04 Configuration changed: portrait → landscape</div><div class="lr">10:14:04 Composition disposed; screen re-created</div><div class="lr">10:14:04 Navigation: Catalog</div><div class="lr">10:14:04 VM07 load origin=screen-enter count=2</div><div class="lr">10:14:05 Telemetry delivered</div></div></div>
+<div class="band f" data-s="1">¿Qué líneas incluirías en la siguiente llamada? ¿Cuáles dejarías disponibles bajo demanda?</div>
+<div class="src">Caso sintético para discutir: no hay corridas ni resultados medidos. Fuente: guía «Contexto por 20 lucas», demo principal (diseño propuesto).</div>
+</section>
+
+<section class="s" data-id="e2">
+<h2 style="font-size:54px">Una posible selección para la siguiente llamada</h2>
+<div style="display:grid;grid-template-columns:840px 1fr;gap:40px;align-items:start">
+<div class="log rv"><div class="lh">Log (caso sintético)</div><div class="lr od">10:14:01 Analytics initialized</div><div class="lr od">10:14:01 Theme restored: dark</div><div class="lr in">10:14:01 CatalogViewModel created <span class="idm" data-s="1">id=VM07</span></div><div class="lr in">10:14:01 <span class="idm" data-s="1">VM07</span> load origin=screen-enter count=1</div><div class="lr in">10:14:04 Configuration changed: portrait → landscape</div><div class="lr in">10:14:04 Composition disposed; screen re-created</div><div class="lr od">10:14:04 Navigation: Catalog</div><div class="lr in">10:14:04 <span class="idm" data-s="1">VM07</span> load origin=screen-enter count=2</div><div class="lr od">10:14:05 Telemetry delivered</div></div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div class="lgd"><i style="background:var(--ac)"></i>Entra en la llamada</div>
+<div class="lgd"><i style="background:var(--se)"></i>Disponible bajo demanda</div>
+<p class="mu" style="font-size:23px">Una posible selección, no la única: se ajusta si el primer intento falla.</p>
+<div class="card hi f" data-s="1"><b style="font-size:28px">Identidad del ViewModel</b><span style="font-size:25px">El mismo <span class="mono" style="color:var(--fg)">id=VM07</span> aparece al crearse y en las dos cargas: es el ViewModel que sobrevivió a la rotación, así que <span class="mono" style="color:var(--fg)">count=2</span> es una repetición. Un ViewModel nuevo tendría otro id y sí debe cargar.</span></div>
+<div class="card f" data-s="2"><b style="font-size:28px">Alcance</b><span style="font-size:25px">El ciclo de vida del ViewModel: creación, cargas y recreación. Analytics, tema y telemetría quedan a una ruta de distancia en el log completo. Si el primer intento falla, el alcance se amplía.</span></div>
+</div></div>
+<div class="src">Caso sintético para discutir: no hay corridas ni resultados medidos. Fuente: guía «Contexto por 20 lucas», demo principal (diseño propuesto).</div>
+</section>
+
+<section class="s" data-id="e3">
+<h2 style="font-size:54px">El test que lo comprueba y la ruta al log completo</h2>
+<div style="display:grid;grid-template-columns:960px 1fr;gap:40px;align-items:start">
+<pre class="code"><span class="cm">/** Recrear la pantalla con el mismo ViewModel no repite la carga. */</span>
+<span class="an">@Test</span>
+<span class="kw">fun</span> recreation_with_same_vm_does_not_reload() = runTest {
+    <span class="kw">val</span> repo = FakeCatalogRepository()
+    <span class="kw">val</span> vm = CatalogViewModel(repo)
+
+    vm.onScreenEnter()  <span class="cm">// carga inicial</span>
+    vm.onScreenEnter()  <span class="cm">// recreación: misma instancia</span>
+
+    assertEquals(1, repo.loadCount)
+}</pre>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="chk f" data-s="1"><b>Carga inicial: una vez por ViewModel</b><span>initial_load_happens_once_per_vm</span></div>
+<div class="chk f" data-s="1"><b>Recrear con el mismo ViewModel no repite</b><span>recreation_with_same_vm_does_not_reload</span></div>
+<div class="chk f" data-s="1"><b>Actualizar añade una carga</b><span>refresh_adds_one_load</span></div>
+<div class="chk f" data-s="1"><b>Un ViewModel nuevo sí carga</b><span>new_vm_loads</span></div>
+<div class="chk f" data-s="1"><b>El contrato del repository no cambia</b><span>diff sin cambios en CatalogRepository.kt</span></div>
+<div class="card hi f" data-s="1" style="margin-top:6px"><b style="font-size:28px">Ruta al log completo</b><span class="mono" style="display:block;font-size:24px;color:var(--fg)">logs/catalog-rotation.log</span><span style="display:block;font-size:24px">Se abre solo si el primer intento falla por otra razón.</span></div>
+</div></div>
+<div class="src">Caso sintético para discutir: no hay corridas ni resultados medidos. Fuente: guía «Contexto por 20 lucas», demo principal (diseño propuesto).</div>
+</section>
+
+<section class="s" data-id="e4">
+<h2 style="font-size:54px">El mismo ticket, dos maneras de dar contexto</h2>
+<div class="tkt" style="display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:36px;align-items:start">
+<div><h3>Objetivo · igual en A y B</h3><p style="font-size:24px">Evitar que Catálogo cargue dos veces al rotar el dispositivo.</p></div>
+<div><h3>Instrucción · igual en A y B</h3><p style="font-size:24px">Diagnostica la causa, corrige con el cambio mínimo y ajusta los tests que lo comprueben.</p></div>
+<div><h3>Aceptación · igual en A y B</h3><ul style="font-size:22px"><li>Carga inicial: una sola vez por ViewModel.</li><li>Recrear la pantalla con el mismo ViewModel no repite la carga.</li><li>Actualizar añade una carga.</li><li>Un ViewModel nuevo sí carga.</li><li>El contrato del repository no cambia.</li></ul></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px">
+<div class="card f" data-s="1"><b style="font-size:32px">A · context dump</b><span style="font-size:26px">El log completo + el historial de otro problema + documentos no relacionados. El fragmento relevante sí está incluido.</span></div>
+<div class="card hi f" data-s="1"><b style="font-size:32px">B · selective context</b><span style="font-size:26px">Las 5 líneas elegidas + el test + la ruta al log completo (<span class="mono" style="color:var(--fg)">logs/catalog-rotation.log</span>).</span></div></div>
+<p class="f mu" data-s="1" style="font-size:28px">Ejercicio de selección: no hay corridas ni resultados. Lo único que cambia es el contexto.</p>
+<div class="src">Caso sintético para discutir: no hay corridas ni resultados medidos. Fuente: guía «Contexto por 20 lucas», demo principal (diseño propuesto).</div>
+</section>
+
+<section class="s recipe" data-id="receta">
+<h2>Receta para mañana</h2>
+<div class="q f" data-s="1">Dale el objetivo, la evidencia mínima y cómo comprobar que quedó bien.</div>
+<div class="q f" data-s="1">Déjale una ruta para buscar más.</div>
+<div class="q f" data-s="1">Guarda fuera del chat lo que no puedes perder.</div>
+<div class="band f" data-s="2" style="font-size:36px;max-width:1500px"><b>20 LUCAS</b>Mido por tarea aceptada, no por mensaje. Si rompí Actualizar, sigo con el bug. Después comparo intentos, tiempo y uso observable.</div>
+</section>
+
+<section class="s">
+<h2>Fuentes</h2>
+<ul class="srcs">
+<li>Anthropic, Effective context engineering for AI agents · anthropic.com/research/effective-context-engineering-for-ai-agents</li>
+<li>OpenAI, Unrolling the Codex agent loop · openai.com/index/unrolling-the-codex-agent-loop</li>
+<li>Liu et al., Lost in the Middle (TACL 2024) · aclanthology.org/2024.tacl-1.9</li>
+<li>OpenAI, Using Codex with your ChatGPT plan · help.openai.com/en/articles/11369540</li>
+<li>Claude Code, Manage costs effectively · code.claude.com/docs/en/costs</li>
+<li>Gloaguen et al., Evaluating AGENTS.md · arxiv.org/abs/2602.11988</li>
+<li>Lulla et al. · arxiv.org/abs/2601.20404 · Khatri · arxiv.org/abs/2607.27250</li>
+<li>Anthropic, Effective harnesses for long-running agents · anthropic.com/research/effective-harnesses-for-long-running-agents</li>
+<li>SWE-agent (NeurIPS 2024) · Lewis et al., RAG · arxiv.org/abs/2005.11401</li>
+<li>OpenAI API, Prompt caching y Keep the prefix unchanged</li></ul>
+<p class="mu" style="font-size:24px">Skills, PROJECT-GUIDE y política de ADRs: práctica de Armando, no está en la guía. Fuentes consultadas el 29 de noviembre de 2026.</p>
+</section>
+
+
+<section class="s" data-id="gracias" data-lt style="justify-content:center">
+<p class="lab">GRACIAS</p>
+<h1>¡Gracias!</h1>
+<p class="f" data-s="1" style="font-size:42px"><b>Armando Picón · @devpicon</b><br><span style="color:var(--mu);font-size:28px;line-height:1.4">Senior Mobile Software Engineer at Falabella<br>Android y Kotlin · Technical Leadership · Explorando iOS y KMP</span></p>
+<div class="links f" data-s="1">
+<a class="card" href="https://picon.dev" target="_blank" rel="noopener"><b>Web y contacto</b><span class="mono">picon.dev</span></a>
+<a class="card" href="https://linkedin.com/in/devpicon" target="_blank" rel="noopener"><b>LinkedIn</b><span class="mono">linkedin.com/in/devpicon</span></a>
+<a class="card" href="https://instagram.com/devpicon" target="_blank" rel="noopener"><b>Instagram</b><span class="mono">instagram.com/devpicon</span></a>
+<a class="card" href="https://youtube.com/devpicon" target="_blank" rel="noopener"><b>YouTube</b><span class="mono">youtube.com/devpicon</span></a></div>
+<div class="band f" data-s="2"><b>PARA LLEVARTE</b>¿Qué le estás volviendo a explicar al agente cada vez? Conversemos.</div>
+</section>
+
+
+<section class="s" data-id="respaldo" style="justify-content:center">
+<h1>Respaldo para preguntas</h1>
+<h2 class="tag" style="color:var(--ac);font-weight:600">Skills · Subagent · Harness</h2>
+<p class="mu">Avanza con →; vuelve a Gracias con la tecla G.</p>
+</section>
+
+<section class="s tm">
+<div class="grp">Respaldo · términos<span class="pp"><i class="me"></i><i></i><i></i></span></div>
+<h2>Skills</h2>
+<p class="sub">Procedimientos repetitivos empaquetados: nombre y descripción siempre; el cuerpo, solo cuando la tarea lo pide.</p>
+<div class="stg" style="grid-template-columns:780px 1fr">
+<div class="box f" data-s="1"><h3>Biblioteca de skills (ejemplo ilustrativo)</h3>
+<div class="sks">
+<div class="sk xd" data-x="2"><b class="mono">code-review</b><span>Revisa un diff con la checklist del equipo.</span></div>
+<div class="sk xd"><b class="mono">release-notes</b><span>Redacta notas de versión desde los PRs fusionados.</span><span class="hl fo" data-s="2"></span></div>
+<div class="sk xd" data-x="2"><b class="mono">migration-checklist</b><span>Ordena una migración por fases con verificación.</span></div>
+<div class="sk xd" data-x="2"><b class="mono">adr-writer</b><span>Redacta un ADR con estado y alternativas.</span></div>
+</div></div>
+<div class="win2 f" data-s="1" style="min-height:500px"><h3>Context window de esta llamada</h3>
+<div class="lbl">nombre + descripción (siempre)</div>
+<div class="chips2"><div class="chip mono">code-review</div><div class="chip mono">release-notes</div><div class="chip mono">migration-checklist</div><div class="chip mono">adr-writer</div></div>
+<div class="chip k-se f" data-s="2" style="font-size:24px;margin-top:6px">Tarea: preparar las notas de la versión 1.4</div>
+<div class="bodyb f" data-s="2"><div class="lbl">cuerpo de release-notes (bajo demanda)</div>
+<p>• Lista los PRs fusionados desde el último tag.</p><p>• Agrúpalos por tipo: feat, fix, chore.</p><p>• Redacta con el formato del equipo.</p><p>• Verifica los enlaces a tickets.</p></div>
+</div></div>
+<div class="runs"><span class="run f" data-s="3" style="--d:.05s">✓ versión 1.4</span><span class="run f" data-s="3" style="--d:.3s">✓ versión 1.5</span><span class="run f" data-s="3" style="--d:.55s">✓ versión 1.6</span><p class="f ac" data-s="3" style="--d:.8s;font-size:30px"><b>Lo explicas una vez</b> y se reutiliza.</p></div>
+<div class="src">Patrón general; no está en la guía: verifica el comportamiento en la documentación de tu herramienta. Base conceptual: Anthropic Engineering, progressive disclosure · Skills y pasos: ejemplo ilustrativo.</div>
+</section>
+
+
+<section class="s tm">
+<div class="grp">Respaldo · términos<span class="pp"><i></i><i class="me"></i><i></i></span></div>
+<h2>Subagent</h2>
+<p class="sub">En el diseño mostrado, el subagent trabaja en su propia ventana y devuelve un resumen.</p>
+<div class="stg" style="grid-template-columns:1fr 190px 1fr">
+<div class="win2 f" data-s="1" style="min-height:470px"><h3>Ventana principal</h3>
+<div class="chip k-now">Objetivo y plan</div>
+<div class="chip k-now">Reglas estables</div>
+<div class="chip k-ke fr" data-s="2">Resumen del subagent</div></div>
+<div style="display:flex;flex-direction:column;gap:30px;align-items:center;justify-content:center;min-height:470px;text-align:center">
+<div class="f" data-s="1" style="font-size:26px;color:var(--ac);font-weight:700">delega la tarea<div style="font-size:60px;line-height:1">→</div></div>
+<div class="f" data-s="2" style="font-size:26px;color:var(--ke);font-weight:700"><div style="font-size:60px;line-height:1">←</div>devuelve un resumen</div></div>
+<div class="f" data-s="1"><div class="win2 xd" data-x="2" style="min-height:470px;border-color:var(--se)"><h3>Subagent: ventana propia</h3>
+<div class="chip k-se">leyó 12 archivos</div>
+<div class="chip k-se">revisó el log completo</div>
+<div class="chip k-se">probó dos hipótesis</div>
+<span class="tg" style="background:var(--ke);width:fit-content">+ llamadas</span></div></div>
+</div>
+<p class="f ac" data-s="3" style="font-size:34px"><b>Aísla contexto, pero agrega llamadas.</b> Devolver un resumen es propio de este diseño: otros devuelven otra cosa.</p>
+<div class="src">Fuente: guía «Contexto por 20 lucas» (paralelizar agentes puede ahorrar tiempo, pero agrega llamadas) · El mecanismo de contexto aislado es un patrón general: verifica el comportamiento en tu herramienta · Contenidos: ilustrativos.</div>
+</section>
+
+
+<section class="s tm" data-id="harness">
+<div class="grp">Respaldo · términos<span class="pp"><i></i><i></i><i class="me"></i></span></div>
+<h2>Harness</h2>
+<p class="sub">El código alrededor del modelo: <b style="color:var(--fg)">el harness coordina la ejecución</b>.</p>
+<p class="mu" style="font-size:25px;line-height:1.35;max-width:1640px">Prepara el contexto, llama al modelo, recibe su solicitud de operación, la despacha a la implementación de la tool, recibe el resultado y prepara la siguiente llamada.</p>
+<div class="stg" role="group" aria-label="Comparación ilustrativa: el mismo modelo con dos harness distintos. El harness A le entrega reglas largas, historial completo y las descripciones de 3 tools. El harness B le entrega reglas cortas con rutas, un resumen del historial y las descripciones de 12 tools. Con contextos distintos, las respuestas pueden ser distintas." style="grid-template-columns:1fr 150px 280px 150px 1fr;align-items:center">
+<div class="f" data-s="1"><div class="box"><h3>Harness A</h3>
+<div class="chip k-now">reglas largas, siempre</div>
+<div class="chip k-now" style="margin-top:9px">historial completo</div>
+<div class="chip k-now" style="margin-top:9px">descripciones de 3 tools</div></div>
+<div class="chip k-ke fr" data-s="2" style="margin-top:16px;font-weight:700">→ una respuesta</div></div>
+<div class="f" data-s="1" aria-hidden="true" style="text-align:center;color:var(--ac);font-size:60px">→</div>
+<div class="card hi f" data-s="1" style="text-align:center"><b style="font-size:40px;margin-bottom:6px">Modelo</b><span style="font-size:28px">el mismo en A y B</span></div>
+<div class="f" data-s="1" aria-hidden="true" style="text-align:center;color:var(--ac);font-size:60px">←</div>
+<div class="f" data-s="1"><div class="box"><h3>Harness B</h3>
+<div class="chip k-se">reglas cortas + rutas</div>
+<div class="chip k-se" style="margin-top:9px">resumen del historial</div>
+<div class="chip k-se" style="margin-top:9px">descripciones de 12 tools</div></div>
+<div class="chip k-ke fr" data-s="2" style="margin-top:16px;font-weight:700">→ otra respuesta</div></div>
+</div>
+<p class="f ac" data-s="3" style="font-size:34px"><b>Mismo modelo, distinto contexto:</b> contextos distintos pueden producir respuestas distintas.</p>
+<div class="src">Fuentes: Anthropic, Effective harnesses for long-running agents · OpenAI, Unrolling the Codex agent loop · Configuraciones A y B y sus respuestas: ejemplo ilustrativo, sin corridas; el ciclo del harness es un patrón general: verifica el de tu herramienta.</div>
+</section>
+
+
+<div id="ft"><span id="ftc"></span><span id="ftr"></span></div>
+</div>
+
+<div class="nav"><button id="p" aria-label="Anterior">◀</button><button id="n" aria-label="Siguiente">▶</button><button id="fs" aria-label="Pantalla completa">⛶</button></div>
+<script>
+var S=[].slice.call(document.querySelectorAll('.s')),N=S.length,i=0,t=0;
+var st=document.getElementById('stage'),pg=document.getElementById('pg'),ftc=document.getElementById('ftc'),ftr=document.getElementById('ftr'),ft=document.getElementById('ft');
+var CH=[['Apertura',0,3],['Del prompt al contexto',3,6],['Búsqueda',6,9],['Tools y medidas',9,12],['Límites y compaction',12,14],['En la práctica',14,20],['Cierre',20,23],['Respaldo',23,27]];
+var MAIN=23;
+CH.forEach(function(c){var e=document.createElement('i');e.style.flex=(c[2]-c[1]);e.innerHTML='<b></b>';pg.appendChild(e)});
+var segs=[].slice.call(pg.querySelectorAll('b'));
+function mx(s){var m=0;[].forEach.call(s.querySelectorAll('[data-s],[data-x]'),function(e){m=Math.max(m,parseInt(e.dataset.s)||0,parseInt(e.dataset.x)||0)});return m}
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='translate(-50%,-50%) scale('+k+')'}
+function render(){
+ S.forEach(function(s,k){s.classList.toggle('a',k===i)});
+ var s=S[i],m=mx(s);
+ [].forEach.call(s.querySelectorAll('[data-s]'),function(e){e.classList.toggle('on',(parseInt(e.dataset.s)||0)<=t)});
+ [].forEach.call(s.querySelectorAll('[data-x]'),function(e){e.classList.toggle('x',parseInt(e.dataset.x)<=t)});
+ st.classList.toggle('lt',s.hasAttribute('data-lt'));
+ document.body.style.background=getComputedStyle(st).backgroundColor;
+ var c=0;CH.forEach(function(h,k){if(i>=h[1])c=k});
+ var p=i+(m?t/m:0);
+ CH.forEach(function(h,k){var f=(p-h[1])/(h[2]-h[1]);segs[k].style.transform='scaleX('+Math.max(0,Math.min(1,f))+')'});
+ ftc.textContent=CH[c][0];
+ var pips='';for(var q=0;q<m;q++)pips+='<span class="pip'+(q<t?' on':'')+'"></span>';
+ ftr.innerHTML=pips+'<span style="margin-left:10px">'+(i<MAIN?(i+1)+' / '+MAIN:'respaldo '+(i-MAIN+1)+' / '+(N-MAIN))+'</span>';
+ ft.style.visibility=i===0?'hidden':'visible';
+}
+function go(id){for(var q=0;q<N;q++){if(S[q].getAttribute('data-id')===id){i=q;t=0;render();return}}}
+function next(){if(t<mx(S[i]))t++;else if(i<N-1){i++;t=0}render()}
+function prev(){if(t>0)t--;else if(i>0){i--;t=mx(S[i])}render()}
+document.getElementById('n').onclick=function(e){e.stopPropagation();next()};
+document.getElementById('p').onclick=function(e){e.stopPropagation();prev()};
+document.getElementById('fs').onclick=function(e){e.stopPropagation();try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}};
+document.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();next()}else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev()}else if(k==='Home'){i=0;t=0;render()}else if(k==='End'){i=MAIN-1;t=mx(S[i]);render()}else if(k==='f'||k==='F'){document.getElementById('fs').click()}else if(k==='b'||k==='B'){go('respaldo')}else if(k==='g'||k==='G'){go('gracias')}});
+document.addEventListener('click',function(e){if(!e.target.closest('a,button'))next()});
+var x0=null;document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>60){d<0?next():prev()}},{passive:true});
+addEventListener('resize',fit);
+/* motivo de la portada: pocas celdas se encienden, como la evidencia que se elige */
+var mo=document.getElementById('motif'),cells=[];
+for(var j=0;j<108;j++){var c=document.createElement('i');mo.appendChild(c);cells.push(c)}
+function pick(){cells.forEach(function(c){c.classList.remove('l')});for(var q=0;q<9;q++)cells[Math.floor(Math.random()*cells.length)].classList.add('l')}
+pick();
+if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){setInterval(function(){if(i===0)pick()},2600)}
+/* escalonado automático: los elementos de un mismo avance entran con 0,2 s de diferencia (sin --d propio) */
+S.forEach(function(s){var g={};[].forEach.call(s.querySelectorAll('.f,.fo,.fl,.fr,.seg,.hs,.mini'),function(e){var k=e.getAttribute('data-s');if(k===null)return;var a=e.getAttribute('style')||'';if(a.indexOf('--d')>-1)return;g[k]=g[k]||0;e.style.setProperty('--d',Math.min(g[k]*0.2,1.2)+'s');g[k]++})});
+fit();render();
+</script>
+
+</body></html>
