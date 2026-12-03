@@ -1,335 +1,140 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for Claude Code (claude.ai/code) when working in this repository.
 
-## Project Overview
+## Project overview
 
-This is a personal portfolio website for Armando Picón (devpicon) built with Next.js 14, TypeScript, and Tailwind CSS. The project showcases Android development expertise, content creation (YouTube, podcasts, blog), and social media presence.
+Personal website of Armando Picón (DevPicon), live at **https://picon.dev**. It presents his work on Android, Kotlin Multiplatform and on-device AI, his talks and publications, and ways to contact him.
 
-**Current State**: The complete redesign from Jekyll to Next.js is COMPLETE and deployed. The site is live at **https://picon.dev** (custom domain configured) with automated content fetching from YouTube, Dev.to, and Medium via GitHub Actions.
+It is a Next.js 14 App Router site written in TypeScript, exported as a fully static site (`output: 'export'`) and deployed to GitHub Pages.
 
-## Development Commands
+## Commands
 
 ```bash
-# Install dependencies
-npm install
-
-# Run development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Start production server
-npm start
-
-# Run linter
-npm run lint
+npm install            # Install dependencies
+npm run dev            # Dev server at http://localhost:3000
+npm run build          # Static export to ./out
+npm run lint           # ESLint (next lint)
+npm test               # Jest + Testing Library
+npm run update:content # Refresh src/data/content.json from YouTube, Spotify, Dev.to and Medium
+npm run optimize:images
 ```
 
-## Tech Stack
+## Tech stack
 
-- **Framework**: Next.js 14+ (App Router) with SSG/hybrid rendering
+- **Framework**: Next.js 14 (App Router) with static export (`next.config.js`: `output: 'export'`, `trailingSlash: true`, unoptimized images)
 - **Language**: TypeScript
-- **Styling**: Tailwind CSS (centralized configuration in `tailwind.config.ts`)
-- **Animations**:
-  - Framer Motion (for typing animation effects)
-  - Lucide React (iconography)
-- **Theme Management**: next-themes (dark/light mode toggle)
-- **Internationalization**: next-intl (Spanish and English support - in progress)
-- **Content Automation**: GitHub Actions with YouTube Data API v3, Dev.to API, Medium RSS
+- **Styling**: Tailwind CSS plus hand-written component classes in `src/styles/globals.css`
+- **i18n**: next-intl with Spanish (default) and English
+- **Icons and motion**: Lucide React, Framer Motion
+- **Tests**: Jest with jsdom and Testing Library (`jest.config.ts`, mocks for next-intl in `__mocks__/`)
+- **Analytics**: Google Analytics 4 with Consent Mode v2 (`GoogleAnalytics.tsx`, `CookieConsent.tsx`)
+- **Newsletter**: Mailchimp embedded form on the contact page
 
-## Architecture & Design Guidelines
+## Routes
 
-### Visual Design System
-- **Color Palette** (centralized in Tailwind config):
-  - Background: `#0b0f19`
-  - Text: `#e5e5e5`
-  - Primary accent: Blue `#3b82f6`
-  - Secondary accent: Yellow `#facc15`
-- **Typography**: Sans-serif (Inter, Manrope, or Poppins)
-- **Dark mode**: Default theme (with light mode toggle in topbar)
-- **Max 3 main colors, max 2 typefaces**
+All pages live under `src/app/[locale]/` and are generated for `es` and `en`.
 
-### Component Structure
-Expected component organization under `/components` or `/src/components`:
-- `Navbar` - Sticky topbar with responsive hamburger menu for mobile
-- `HeroSection` - Landing section with avatar and animated typing text
-- `AnimatedText` - Typing animation cycling through professional roles
-- `ContentCard` - Reusable card for displaying latest content (YouTube, podcast, blog)
-- `Footer` - Social media links and copyright
+| Route | What it shows |
+| --- | --- |
+| `/` (root) | Client redirect to `/es` or `/en` based on the browser language |
+| `/[locale]` | Home: hero, about, current focus cards, latest content |
+| `/[locale]/publications` and `/publications/[slug]` | Long-form articles written in Markdown |
+| `/[locale]/talks` | Talks grouped by month, with slides, videos and session links |
+| `/[locale]/contact` | Professional contact, social links and newsletter signup |
+| `/[locale]/contributions` | Community timeline. The route exists but is hidden from the navigation |
+| `/[locale]/apps` and `/apps/devpicon-content` | Apps and integration notes |
+| `/[locale]/privacy` | Site privacy policy, plus per-app policies (`velo`, `markdown-viewer`, `devpicon-content`) |
+| `/[locale]/terms/devpicon-content` | Terms for the DevPicon Content integration |
 
-### Key Features
-1. **Hero Section**: Avatar with animated typing text cycling through: "Mobile Developer", "Android Engineer", "Technical Leader", "Speaker", "Designer", "Content Creator"
-2. **Latest Content Section**: Three content cards displaying:
-   - Latest YouTube video (via RSS/API v3)
-   - Latest podcast episode (Spotify/RSS feed)
-   - Latest blog post (Dev.to API: `https://dev.to/api/articles?username=devpicon`)
-3. **Responsive Design**: Desktop (3-column grid) → Tablet (2-column) → Mobile (1-column)
+`src/app/sitemap.ts` builds the sitemap. Add new routes there too.
 
-### i18n Implementation (COMPLETE - 2025-10-31)
-- **Framework**: next-intl (fully integrated)
-- **Languages**: Spanish (default), English
-- **Translation Files**:
-  - `/messages/es.json` - Complete Spanish translations
-  - `/messages/en.json` - Complete English translations
-- **Features**:
-  - Browser language auto-detection
-  - Language switcher in Navbar with flag icons
-  - Locale-aware routing (`/es/*`, `/en/*`)
-  - SEO metadata translated for both languages
-  - All static text fully translatable
-  - Special note in English version about Spanish content availability
+Standalone static pages are served from `public/` as-is:
+- `public/android-emulator-hub/` (with `en/` and `pt/` versions)
+- `public/charlas/contexto-por-20-lucas/` (interactive talk)
 
-### Performance Requirements
-- Lighthouse score > 90
-- Initial load < 1s (desktop), < 2s (mobile)
-- Use `clamp()` for dynamic text scaling
-- Optimize images, use web fonts efficiently
+## Navigation
 
-## Deployment & Automation
+The navbar (`src/components/Navbar.tsx`) has:
+- Links: Home, About me (`/#about`), Publications, Talks, Contact
+- The "ARMANDO PICÓN" wordmark with a typing tagline cycling "Developer", "Mobile", "Applied AI"
+- A Contact call to action, a language switch (ES/EN) and a light/dark theme toggle
+- A hamburger menu on mobile
 
-- **Host**: GitHub Pages
-- **Repository**: `devpicon.github.io`
-- **Domain**: `picon.dev` (configured via CNAME)
-- **CI/CD**: Two GitHub Actions workflows:
-  1. **Deploy workflow** (`.github/workflows/deploy.yml`): Builds and deploys to GitHub Pages on push to `master`
-  2. **Update Content workflow** (`.github/workflows/update-content.yml`): Fetches latest content from YouTube, Dev.to, and Medium
-     - Trigger: Manual only (workflow_dispatch)
-     - Security: Uses GitHub Secrets for API keys (YOUTUBE_API_KEY)
-     - Process: Creates a PR for review instead of direct push to master
-- **Branch Strategy**: Work on feature branches, merge to `master` for deployment
-- **Live Site**: https://devpicon.github.io
+The footer has the wordmark, social icons (GitHub, LinkedIn, Instagram, Twitter/X, YouTube) and a Privacy link.
 
-## GitHub Secrets Configuration
+## Project structure
 
-The following secrets must be configured in repository settings:
-- `YOUTUBE_API_KEY`: YouTube Data API v3 key for fetching channel videos
-- `SPOTIFY_CLIENT_ID`: Spotify API Client ID for fetching podcast episodes
-- `SPOTIFY_CLIENT_SECRET`: Spotify API Client Secret for OAuth authentication
-- Configure via: Repository Settings > Secrets and variables > Actions > New repository secret
+```
+src/
+├── app/
+│   ├── layout.tsx            # Root layout: Inter font, GA4 scripts
+│   ├── page.tsx              # Language redirect
+│   ├── sitemap.ts
+│   └── [locale]/             # All localized pages (see Routes)
+├── components/               # Navbar, Footer, HeroSection, AnimatedText, LatestContentSection,
+│                             # ContentCard, ContactHero, ProfessionalContact, SocialLinks,
+│                             # NewsletterSection, Timeline, PublicationContent,
+│                             # ContentDocumentPage, CookieConsent, GoogleAnalytics
+├── content/publications/     # Article bodies: <slug>.es.md and <slug>.en.md
+├── data/
+│   ├── content.json          # Latest YouTube/podcast/blog items (written by update-content)
+│   ├── talks.json            # Talk records with links and provenance
+│   ├── talk-resources.json
+│   └── timeline.json         # Contributions timeline
+├── lib/                      # publications.ts, talks.ts, devpicon-content.ts
+├── i18n.ts                   # Locales and next-intl request config
+└── styles/globals.css        # Design tokens and component styles
+messages/                     # es.json and en.json translations
+docs/                         # User stories and the talks editorial record (Spanish)
+scripts/                      # update-content.js, optimize-images.js, get-youtube-channel-id.js
+```
 
-See `GITHUB_SECRETS_SETUP.md` and `YOUTUBE_QUICKSTART.md` for detailed setup instructions.
+## Internationalization
+
+- Spanish is the default and primary language; English is complete.
+- UI strings live in `messages/es.json` and `messages/en.json`. Keep both files in sync when adding keys.
+- Some page-specific copy (apps, privacy policies, talk labels, DevPicon Content documents) is kept in typed objects inside the page or `src/lib/` file instead of the message files.
+- Publications have one Markdown file per locale. Talks keep their original title and language.
+- There is no middleware: the static export pre-renders both locales and the root page redirects on the client.
+
+## Design system
+
+- Colors are CSS custom properties in `src/styles/globals.css` (`--site-bg`, `--site-ink`, `--site-accent`, ...). Dark is the default; `:root.light` overrides them for the light theme.
+- Dark palette: background `#10090b`, ink `#f3eeeb`, accent `#e76655`. Light palette: background `#f2eeeb`, ink `#20191a`, accent `#a6382e`.
+- The theme toggle is custom (no next-themes): it switches the `dark`/`light` class on `<html>` and saves the choice in `localStorage` under `theme`.
+- Typography: Inter for UI and body text, Georgia for the navbar wordmark.
+- The `accent.blue` and `accent.yellow` colors in `tailwind.config.ts` are left over from the first design; prefer the CSS variables.
+- Keep hover and focus transitions around 150 to 300 ms, and make layouts work from mobile up.
+
+## Content automation
+
+- `.github/workflows/update-content.yml` runs on manual dispatch only. It runs `scripts/update-content.js`, which writes `src/data/content.json`, and opens a PR with the changes.
+- Sources: YouTube Data API v3 (channel `UCX9NJ471o7Wie1DQe94RVIg`), Spotify Web API (show `1iyrRtXu0hrOQJyA7vdGiX`), Dev.to API and Medium RSS.
+- Required repository secrets: `YOUTUBE_API_KEY`, `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` (optional `YOUTUBE_CHANNEL_ID`). For local runs copy `.env.local.example` to `.env.local`.
+- Talks and publications are edited by hand. `docs/TALKS_EDITORIAL_RECORD.md` explains how talk records and their provenance are kept.
+
+See `API_SETUP.md`, `GITHUB_SECRETS_SETUP.md`, `YOUTUBE_QUICKSTART.md` and `CONTENT_GUIDE.md` for setup details.
+
+## Deployment
+
+- `.github/workflows/deploy.yml` runs on every push to `master`: `npm ci`, `npm run test`, `npm run build`, then uploads `./out` to GitHub Pages. Failing tests block the deploy.
+- The custom domain `picon.dev` is set by `public/CNAME`.
+- Work on feature branches and merge to `master` through pull requests.
+
+## Analytics and privacy
+
+- GA4 measurement ID `G-WRZ0G12DGD`, loaded directly with gtag.js (no `@next/third-parties`).
+- Consent Mode v2 defaults every consent type to `denied`. `CookieConsent` updates consent when the visitor accepts or rejects and stores the choice in `localStorage`.
+- The newsletter signup is tracked as the `newsletter_signup` event.
 
 ## Accessibility
 
-- Use `aria-labels` on all interactive elements
-- Provide descriptive `alt` text for images
-- Follow WCAG guidelines
-- Ensure keyboard navigation works properly
+- Give every interactive element an accessible name (`aria-label` where there is no visible text).
+- Give images descriptive `alt` text, translated through the message files.
+- Keep keyboard navigation and visible focus states working.
 
-## Important Files & Assets
+## Assets
 
-- Logo assets in `public/`:
-  - `devpicon-logo-blanco.webp` (optimized, light version for dark backgrounds)
-  - `devpicon-logo-negro.webp` (optimized, dark version for light backgrounds)
-  - `avatar.webp` (optimized profile avatar)
-- All images have been optimized using Sharp (96% size reduction):
-  - Original: 10.5 MB
-  - Optimized: 459 KB
-  - Format: WebP with 80% quality
-- Content data stored in `public/latest-content.json` (auto-updated by GitHub Actions)
-- Helper script: `scripts/optimize-images.js` for batch image optimization
-- See `IMAGE_OPTIMIZATION.md` for details on optimization process
-
-## Navigation Links
-
-- Acerca de (About)
-- Podcast
-- Mis Redes (My Networks/Social Media)
-- Contacto (Contact)
-
-## Footer Social Links
-
-Include icons for: GitHub, LinkedIn, Instagram, Twitter (X), YouTube
-
-## Design Principles
-
-- **Minimalist and professional**: Clean interface, limited color palette, proper use of whitespace
-- **Smooth transitions**: 150-300ms for hover/focus states
-- **Consistent visual identity**: Maintain cohesive branding throughout
-- **Component reusability**: Build modular, DRY components
-- **Responsive-first**: Mobile-first approach with fluid adaptability
-
-## Recent Updates (2025-10-31)
-
-### Complete Redesign from Jekyll to Next.js
-- Migrated entire site from Jekyll static site generator to Next.js 14 with TypeScript
-- Implemented modern component architecture with Tailwind CSS
-- Added dark/light theme toggle with smooth transitions
-- Created responsive navigation with mobile hamburger menu
-
-### Image Optimization
-- Batch optimized all images using Sharp library
-- Converted PNG images to WebP format
-- Reduced total image size by 96% (10.5 MB to 459 KB)
-- Improved page load performance significantly
-
-### Automated Content Fetching System
-- Implemented GitHub Actions workflow to fetch latest content from:
-  - YouTube Data API v3 (personal channel videos)
-  - Dev.to API (latest blog posts)
-  - Medium RSS feed (latest articles)
-- Configured secure API key management via GitHub Secrets
-- Changed workflow to create PRs instead of direct push for better security
-- Set to manual trigger only (removed daily schedule)
-
-### YouTube API Configuration
-- Fixed YouTube Channel ID to fetch from correct personal channel
-- Channel ID: UCX9NJ471o7Wie1DQe94RVIg
-- Successfully tested and verified video fetching
-- Created comprehensive setup documentation (YOUTUBE_QUICKSTART.md)
-
-### Deployment & CI/CD
-- Configured GitHub Pages deployment via GitHub Actions
-- Automated build and deploy on push to master branch
-- Site successfully deployed and live at https://devpicon.github.io
-- Custom domain picon.dev configured
-
-### Spotify API Integration (Latest - 2025-10-31)
-- Implemented complete Spotify API integration using Client Credentials OAuth flow
-- Added automatic token management and authentication
-- Configured SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET in GitHub Secrets
-- Successfully fetches latest podcast episode with title, description, URL, date, and cover image
-- Tested and verified working correctly with show ID: 1iyrRtXu0hrOQJyA7vdGiX
-- All 4 content sources now fully automated:
-  - YouTube (video) - YouTube Data API v3
-  - Spotify (podcast) - Spotify Web API with OAuth
-  - Dev.to (blog) - Dev.to REST API
-  - Medium (blog) - Medium RSS feed
-
-### Documentation Created
-- `API_SETUP.md`: Comprehensive API configuration guide
-- `GITHUB_SECRETS_SETUP.md`: GitHub Secrets setup instructions
-- `YOUTUBE_QUICKSTART.md`: Quick YouTube API setup guide with helper script
-- `IMAGE_OPTIMIZATION.md`: Image optimization process documentation
-- `CONTENT_GUIDE.md`: Content fetching and management guide
-
-### Latest Session Work (2025-11-01)
-
-#### Custom Domain Configuration - COMPLETE
-- Configured custom domain **picon.dev** with Namecheap DNS
-- Updated DNS records:
-  - A records pointing to GitHub Pages IPs
-  - CNAME www subdomain pointing to devpicon.github.io
-- Created CNAME file in repository root
-- Verified domain propagation and SSL certificate
-- Updated all documentation to reflect new domain
-- Site now accessible at https://picon.dev and https://www.picon.dev
-
-#### Google Analytics 4 Implementation - COMPLETE ✅
-- Integrated Google Analytics 4 (Measurement ID: G-WRZ0G12DGD)
-- **PROPERLY IMPLEMENTED** Google Consent Mode v2 following official Google Tag Platform documentation
-- Removed @next/third-parties package (insufficient consent mode control)
-- Direct gtag.js implementation with proper script loading order:
-  1. Default consent state (beforeInteractive strategy) - all denied by default
-  2. gtag.js script from Google CDN (afterInteractive strategy)
-  3. gtag initialization with measurement ID (afterInteractive strategy)
-- Consent mode defaults:
-  - `analytics_storage: 'denied'`
-  - `ad_storage: 'denied'`
-  - `ad_user_data: 'denied'`
-  - `ad_personalization: 'denied'`
-- Consent updates dynamically when user accepts/rejects via cookie banner
-- Properly configured page view tracking
-- Newsletter subscription tracked as custom event 'newsletter_signup'
-- **VERIFIED** with Google Tag Assistant - all checks passing ✅
-
-#### GDPR Cookie Consent Banner - COMPLETE ✅
-- Created CookieConsent component with bilingual support (ES/EN)
-- Features:
-  - Non-intrusive bottom banner
-  - "Accept All" and "Reject All" buttons
-  - Preference saved to localStorage
-  - 365-day consent persistence
-  - Automatic dismissal after choice
-  - Fully translated in both languages
-- **PROPERLY INTEGRATED** with Google Analytics Consent Mode v2:
-  - Ensures gtag is initialized before sending consent updates
-  - Sends proper consent update commands to dataLayer
-  - Accept: Updates all consent types to 'granted'
-  - Reject: Keeps all consent types as 'denied'
-  - Console debugging for verification
-- Complies with GDPR requirements for EU visitors
-
-#### Privacy Policy Implementation - COMPLETE
-- Created comprehensive Privacy Policy page (`/[locale]/privacy-policy/page.tsx`)
-- Bilingual content (Spanish and English)
-- Sections included:
-  - Information collection details
-  - Cookie usage explanation
-  - Google Analytics tracking notice
-  - User rights (access, rectification, deletion)
-  - Contact information for privacy requests
-  - Last updated date
-- Added Privacy Policy link to Footer component
-- Fully responsive and accessible design
-- GDPR compliant with clear explanations
-
-#### Consent Mode v2 Fix (Continuation Session) - COMPLETE ✅
-**Problem**: Initial implementation did not properly update consent when users interacted with cookie banner
-**Solution**: Complete rewrite following official Google documentation
-- Removed @next/third-parties/google package
-- Implemented direct gtag.js approach per Google Tag Platform docs
-- Fixed script loading order (critical for consent mode)
-- Added proper dataLayer initialization
-- Ensured consent updates sent correctly from CookieConsent component
-- Verified with Google Tag Assistant
-- Tested consent flow: default deny → user accepts → consent granted → analytics tracks
-
-#### All Features Tested and Working
-- ✅ Custom domain resolving correctly
-- ✅ SSL certificate active
-- ✅ Google Analytics tracking page views (with consent)
-- ✅ Cookie consent banner appearing for new visitors
-- ✅ Consent preferences persisting correctly
-- ✅ Consent Mode v2 properly updating on user action
-- ✅ Tag Assistant verification passing
-- ✅ Newsletter signup event tracking
-- ✅ Privacy Policy accessible in both languages
-- ✅ Footer links working properly
-- ✅ All builds passing successfully
-- ✅ Site deployed and live at https://picon.dev
-- ✅ GDPR fully compliant
-
-#### Commits Made This Session
-- `8625839` - docs: update documentation with custom domain picon.dev
-- `3c3281e` - feat: add Google Analytics 4 with GDPR cookie consent
-- `d7625a9` - feat: add Privacy Policy page with GDPR compliance
-- `2bf7fc5` - fix: implement proper Google Consent Mode v2 with gtag.js
-- `0686316` - fix: ensure gtag is properly initialized in CookieConsent
-
-### Previous Session Work (2025-10-31)
-
-#### Full Internationalization Implementation
-- Integrated next-intl for complete Spanish/English support
-- Created comprehensive translation files:
-  - `/messages/es.json` - 150+ translation keys
-  - `/messages/en.json` - 150+ translation keys
-- Implemented language switcher with flag icons (ES/EN)
-- Added browser language detection on first visit
-- Configured locale-aware routing with middleware
-- Translated all components:
-  - Home page (hero, sections, content cards)
-  - Contact page (form, validation messages)
-  - Navigation (navbar links, footer)
-  - SEO metadata (titles, descriptions)
-- Integrated Mailchimp newsletter subscription:
-  - Simplified form (email only, removed name/phone)
-  - Working form submission with correct URL
-  - Translated success/error messages
-  - Embedded form with proper styling
-- Fixed navigation links to include locale prefix
-- Added special note in English version about Spanish content
-
-#### Commits Made (2025-10-31)
-- `056db57` - Complete internationalization implementation with next-intl
-
-### Key Technical Decisions
-- Manual workflow trigger: Changed from daily automated runs to manual dispatch for better control
-- PR-based updates: Content updates now create PRs for review before merging
-- WebP format: Standardized on WebP for all images for optimal performance
-- Master branch deployment: Simplified from feature branch workflow to direct master deployment
-- next-intl for i18n: Chosen for its App Router compatibility and middleware-based routing
-- Spanish as default: Primary audience is Spanish-speaking, English as secondary
-- Mailchimp for newsletter: Established platform with good API and reliability
+- Images in `public/` are WebP where possible (for example `armando-kotlinconf.webp`, the hero portrait, and `images/publications/`). `scripts/optimize-images.js` converts images with Sharp; see `IMAGE_OPTIMIZATION.md`.
+- Publication covers need both the WebP cover and a JPG social image.

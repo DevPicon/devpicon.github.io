@@ -20,7 +20,6 @@
     "name": "Armando Picón",
     "role": "Tech Lead · Senior Mobile Developer",
     "description": "Apasionado por crear experiencias móviles excepcionales y liderar equipos técnicos que construyen productos robustos y escalables.",
-    "status": "📍 Actualmente en Múnich por los Golden Kodee Awards 2026 (finalista en In-Person Presence).",
     "availability": "🟢 Abierto a nuevos roles Tech Lead / Senior Mobile.",
     "cta": {
       "contact": "Hablemos",
@@ -177,7 +176,6 @@
       "greeting": "Hola, soy",
       "name": "Armando",
       "description": "Construyo sistemas Android, Kotlin Multiplatform e IA local. Me interesa que funcionen fuera de la demo: sin red, con latencia baja y control sobre los datos.",
-      "status": "📍 Actualmente en Múnich por los Golden Kodee Awards 2026 (finalista en In-Person Presence).",
       "availability": "🟢 Abierto a nuevos roles Tech Lead / Senior Mobile.",
       "scrollLabel": "Scroll to content",
       "roles": {
@@ -216,12 +214,6 @@
       "title": "Política de Privacidad - Armando Picón",
       "description": "Información sobre cómo recopilamos, usamos y protegemos tus datos personales"
     }
-  },
-  "announcementBanner": {
-    "text": "¡Estoy nominado en los Golden Kodee Community Awards en la categoría \"In-Person Presence\"! Vota hasta el 22 de marzo.",
-    "textShort": "¡Nominado en Golden Kodee Awards!",
-    "cta": "Votar",
-    "dismiss": "Cerrar"
   },
   "cookieConsent": {
     "title": "Uso de cookies",
