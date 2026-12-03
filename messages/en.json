@@ -5,6 +5,7 @@
     "closeMenu": "Close menu",
     "switchToLight": "Switch to light theme",
     "switchToDark": "Switch to dark theme",
+    "about": "About me",
     "homeLinkLabel": "Armando Picón home",
     "switchToEnglish": "Switch to English",
     "switchToSpanish": "Switch to Spanish",
@@ -54,7 +55,9 @@
   },
   "about": {
     "title": "About me",
-    "description": "With over 8 years of experience in mobile development, I specialize in creating robust and scalable Android applications. I currently lead technical teams and share my knowledge through talks, podcasts, and social media content.",
+    "role": "Mobile engineer specializing in Android and Kotlin",
+    "description": "I’ve been building software since 2008 and focusing on Android since 2016. In recent years I’ve also studied UX/UI. I like being part of design conversations, especially when a technical decision changes what someone experiences on the other side of the screen. What happens to the text they just typed if they rotate their phone? When something goes wrong, how do they know whether to try again?",
+    "current": "These days I explore how to run AI on mobile devices and share what I learn through talks, projects, and the Codalot podcast.",
     "stats": {
       "experience": "Years of experience",
       "talks": "Talks given",

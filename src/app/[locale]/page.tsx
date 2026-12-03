@@ -22,6 +22,7 @@ export async function generateMetadata({ params }: { params: { locale: string } 
 export default async function Home({ params }: { params: { locale: string } }) {
   const { locale } = params;
   unstable_setRequestLocale(locale);
+  const about = await getTranslations({ locale, namespace: 'about' });
   const focusT = await getTranslations({ locale, namespace: 'CurrentFocus' });
 
   const focusCards: FocusCard[] = [
@@ -44,6 +45,16 @@ export default async function Home({ params }: { params: { locale: string } }) {
   return (
     <main className="home-page">
       <HeroSection />
+      <section id="about" aria-labelledby="about-title" className="work-section scroll-mt-20">
+        <div className="work-section-inner">
+          <h2 id="about-title" className="section-eyebrow">{about('title')}</h2>
+          <p className="section-title max-w-3xl">{about('role')}</p>
+          <div className="mt-6 max-w-prose space-y-4 text-lg leading-relaxed">
+            <p>{about('description')}</p>
+            <p>{about('current')}</p>
+          </div>
+        </div>
+      </section>
       <section id="focus" className="work-section">
         <div className="work-section-inner">
           <div className="section-heading-row">

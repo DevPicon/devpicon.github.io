@@ -5,6 +5,7 @@
     "closeMenu": "Cerrar menú",
     "switchToLight": "Cambiar a tema claro",
     "switchToDark": "Cambiar a tema oscuro",
+    "about": "Acerca de mí",
     "homeLinkLabel": "Inicio de Armando Picón",
     "switchToEnglish": "Ver en inglés",
     "switchToSpanish": "Ver en español",
@@ -53,8 +54,10 @@
     }
   },
   "about": {
-    "title": "Sobre mí",
-    "description": "Con más de 8 años de experiencia en desarrollo móvil, me especializo en crear aplicaciones Android robustas y escalables. Actualmente lidero equipos técnicos y comparto mi conocimiento a través de charlas, podcasts y contenido en redes sociales.",
+    "title": "Acerca de mí",
+    "role": "Ingeniero mobile especializado en Android y Kotlin",
+    "description": "Desarrollo software desde 2008 y me dedico a Android desde 2016. En los últimos años también me he formado en UX/UI. Me gusta participar en las conversaciones de diseño, sobre todo cuando una decisión técnica cambia lo que vive la persona al otro lado de la pantalla. ¿Qué pasa con lo que ya escribió si gira el teléfono? ¿Cómo sabe si vale la pena reintentar cuando algo falla?",
+    "current": "Hoy exploro cómo llevar la IA al dispositivo y comparto lo que aprendo en charlas, proyectos y el podcast Codalot.",
     "stats": {
       "experience": "Años de experiencia",
       "talks": "Charlas dadas",
