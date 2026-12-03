@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { unstable_setRequestLocale } from 'next-intl/server';
 import { locales, Locale } from '@/i18n';
-import { talkGroupsForYear, talkYears, talkLabels, talkDate, talksUrl, relatedResourcesFor, TalkAppearance } from '@/lib/talks';
+import { talks, talkGroupsForMonth, talkYears, talkLabels, talkDate, talksUrl, relatedResourcesFor, TalkAppearance } from '@/lib/talks';
 
 interface PageProps { params: { locale: string } }
 
@@ -43,37 +43,44 @@ export default function TalksPage({ params }: PageProps) {
       <div className="talk-archive">
         {talkYears.map((year) => <section key={year} id={`year-${year}`} className="talk-year" aria-labelledby={`heading-${year}`}>
           <h2 id={`heading-${year}`}>{year}</h2>
-          <ol className="talk-list">
-            {talkGroupsForYear(year).map((group) => <li key={group[0].id}>
-              <article className="talk-entry" id={group[0].groupId ?? group[0].id}>
-                <h3 lang={group[0].titleLanguage}>{group[0].title}</h3>
-                {group.map((talk) => <div key={talk.id} id={talk.groupId ? talk.id : undefined} className="mt-3">
-                  <div className="talk-meta">
-                    <time dateTime={talk.date}>{talkDate(talk.date, locale)}</time>
-                    <span className="talk-language" aria-label={`${labels.language}: ${labels.languages[talk.language]}`}>{labels.languages[talk.language]}</span>
-                    {talk.mode && <span>{labels.modes[talk.mode]}</span>}
-                  </div>
-                  <p className="talk-event">{talk.event}{talk.location && <span> · {talk.location}</span>}</p>
-                  <div className="talk-materials">
-                    {(Object.entries(talk.links) as [keyof TalkAppearance['links'], string][]).map(([kind, href]) => <a key={kind} href={href} target="_blank" rel="noopener noreferrer">
-                      {labels.links[kind]} <span aria-hidden="true">↗</span>
-                    </a>)}
-                  </div>
-                  {talk.relatedResourceIds?.length ? <section className="talk-practice" aria-labelledby={`practice-${talk.id}`}>
-                    <h4 id={`practice-${talk.id}`}>{labels.practice}</h4>
-                    <ul>
-                      {relatedResourcesFor(talk).map((resource) => <li key={resource.id}>
-                        <a href={resource.url} target="_blank" rel="noopener noreferrer" lang={resource.titleLanguage}>
-                          {resource.title} <span aria-hidden="true">↗</span>
-                        </a>
-                        <span className="talk-resource-meta">{labels.resourceKinds[resource.kind]} · {labels.languages[resource.language]}</span>
-                      </li>)}
-                    </ul>
-                  </section> : null}
-                </div>)}
-              </article>
-            </li>)}
-          </ol>
+          <div>
+            {Array.from(new Set(talks.filter((talk) => talk.date.startsWith(year)).map((talk) => talk.date.slice(0, 7)))).map((month) => <section key={month}>
+              <h3 className="talk-month">{month.length === 7
+                ? new Intl.DateTimeFormat(locale, { month: 'long', timeZone: 'UTC' }).format(new Date(month + '-01T12:00:00Z'))
+                : locale === 'es' ? 'Mes sin registrar' : 'Month unspecified'}</h3>
+              <ol className="talk-list">
+                {talkGroupsForMonth(month).map((group) => <li key={group[0].id}>
+                  <article className="talk-entry" id={group[0].groupId ?? group[0].id}>
+                    <h4 lang={group[0].titleLanguage}>{group[0].title}</h4>
+                    {group.map((talk) => <div key={talk.id} id={talk.groupId ? talk.id : undefined} className="talk-appearance">
+                      <p className="talk-event">{talk.event}{talk.location && <span> · {talk.location}</span>}</p>
+                      <div className="talk-meta">
+                        <time dateTime={talk.date}>{talkDate(talk.date, locale)}</time>
+                        <span className="talk-language" aria-label={`${labels.language}: ${labels.languages[talk.language]}`}>{labels.languages[talk.language]}</span>
+                        {talk.mode && <span>{labels.modes[talk.mode]}</span>}
+                      </div>
+                      <div className="talk-materials">
+                        {(Object.entries(talk.links) as [keyof TalkAppearance['links'], string][]).map(([kind, href]) => <a key={kind} href={href} target="_blank" rel="noopener noreferrer">
+                          {labels.links[kind]} <span aria-hidden="true">↗</span>
+                        </a>)}
+                      </div>
+                      {talk.relatedResourceIds?.length ? <section className="talk-practice" aria-labelledby={`practice-${talk.id}`}>
+                        <h5 id={`practice-${talk.id}`}>{labels.practice}</h5>
+                        <ul>
+                          {relatedResourcesFor(talk).map((resource) => <li key={resource.id}>
+                            <a href={resource.url} target="_blank" rel="noopener noreferrer" lang={resource.titleLanguage}>
+                              {resource.title} <span aria-hidden="true">↗</span>
+                            </a>
+                            <span className="talk-resource-meta">{labels.resourceKinds[resource.kind]} · {labels.languages[resource.language]}</span>
+                          </li>)}
+                        </ul>
+                      </section> : null}
+                    </div>)}
+                  </article>
+                </li>)}
+              </ol>
+            </section>)}
+          </div>
         </section>)}
       </div>
     </div>

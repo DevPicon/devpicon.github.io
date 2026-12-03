@@ -47,9 +47,9 @@ export function sortTalks(appearances: readonly TalkAppearance[]): TalkAppearanc
 export const talks = sortTalks(archive as TalkAppearance[]);
 export const talkYears = Array.from(new Set(talks.map((talk) => talk.date.slice(0, 4))));
 
-export function talkGroupsForYear(year: string): TalkAppearance[][] {
+export function talkGroupsForMonth(month: string): TalkAppearance[][] {
   const groups = new Map<string, TalkAppearance[]>();
-  for (const talk of talks.filter((appearance) => appearance.date.startsWith(year))) {
+  for (const talk of talks.filter((appearance) => appearance.date.slice(0, 7) === month)) {
     const key = talk.groupId ?? talk.id;
     const group = groups.get(key);
     if (group) group.push(talk);

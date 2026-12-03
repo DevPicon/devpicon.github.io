@@ -1648,7 +1648,13 @@ footer {
   color: var(--site-ink);
 }
 
-.talk-entry h3 {
+.talk-month { margin: 2rem 0 0; color: var(--site-accent-soft); font-weight: 500; text-transform: capitalize; }
+.talk-month + .talk-list .talk-entry { padding-top: 0.5rem; }
+.talk-appearance { scroll-margin-top: 8rem; }
+.talk-appearance + .talk-appearance { margin-top: 1.5rem; }
+.talk-appearance .talk-meta { margin-top: 0.35rem; }
+
+.talk-entry > h4 {
   max-width: 34ch;
   margin: 1rem 0 0.8rem;
   font-family: Georgia, "Times New Roman", serif;
@@ -1700,7 +1706,7 @@ footer {
   border-left: 2px solid var(--site-accent);
 }
 
-.talk-practice h4 {
+.talk-practice h5 {
   margin: 0 0 1rem;
   color: var(--site-muted);
   font-size: 0.73rem;
