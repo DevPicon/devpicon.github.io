@@ -12,7 +12,10 @@
       "Software engineering",
       "Mobile",
       "Software design",
-      "Engineering practice"
+      "Engineering practice",
+      "android",
+      "ios",
+      "multiplatform"
     ]
   },
   {
@@ -28,7 +31,10 @@
       "Software engineering",
       "Mobile",
       "Software design",
-      "Engineering practice"
+      "Engineering practice",
+      "android",
+      "ios",
+      "multiplatform"
     ]
   },
   {
@@ -44,7 +50,10 @@
       "Networking",
       "TLS",
       "Backend",
-      "Authentication"
+      "Authentication",
+      "android",
+      "ios",
+      "multiplatform"
     ]
   },
   {
@@ -55,11 +64,13 @@
       "DEV": "https://dev.to/devpicon/ssl-pinning-in-mobile-apps-android-ios-practical-guide-trade-offs-part-2-3p4m"
     },
     "tags": [
-      "iOS",
+      "ios",
       "Mobile",
       "Security",
       "Networking",
-      "TLS"
+      "TLS",
+      "android",
+      "multiplatform"
     ]
   },
   {
@@ -70,11 +81,13 @@
       "DEV": "https://dev.to/devpicon/ssl-pinning-in-mobile-apps-android-ios-practical-guide-trade-offs-2pk2"
     },
     "tags": [
-      "Android",
+      "android",
       "Mobile",
       "Security",
       "Networking",
-      "TLS"
+      "TLS",
+      "ios",
+      "multiplatform"
     ]
   },
   {
@@ -88,9 +101,10 @@
       "AI",
       "On-device AI",
       "Gemma",
-      "Android",
-      "iOS",
-      "Mobile"
+      "android",
+      "ios",
+      "Mobile",
+      "multiplatform"
     ]
   },
   {
@@ -101,7 +115,7 @@
       "DEV": "https://dev.to/devpicon/ios-cocoapods-cheatsheet-3j5b"
     },
     "tags": [
-      "iOS",
+      "ios",
       "Mobile",
       "CocoaPods",
       "Dependencies",
@@ -120,7 +134,8 @@
       "Delegation",
       "Design patterns",
       "Object-oriented programming",
-      "Software design"
+      "Software design",
+      "android"
     ]
   },
   {
@@ -131,7 +146,7 @@
       "Medium": "https://devpicon.medium.com/android-basics-of-drawing-in-compose-1-3f706e588cfa"
     },
     "tags": [
-      "Android",
+      "android",
       "Jetpack Compose",
       "UI",
       "Drawing",
@@ -146,7 +161,7 @@
       "Medium": "https://devpicon.medium.com/gemini-in-android-studio-absolutely-better-than-the-former-studio-bot-f1f6a32f0718"
     },
     "tags": [
-      "Android",
+      "android",
       "Android Studio",
       "Gemini",
       "AI",
@@ -165,7 +180,7 @@
       "Gemini",
       "Android Studio",
       "Developer tools",
-      "Android"
+      "android"
     ]
   },
   {
@@ -180,7 +195,8 @@
       "Type system",
       "Interfaces",
       "Object-oriented programming",
-      "Software design"
+      "Software design",
+      "android"
     ]
   },
   {
@@ -192,7 +208,7 @@
       "Medium": "https://devpicon.medium.com/scalable-dependency-management-with-version-catalog-4a0cbf5d5859"
     },
     "tags": [
-      "Android",
+      "android",
       "Gradle",
       "Dependencies",
       "Version catalogs",
@@ -207,7 +223,7 @@
       "Medium": "https://devpicon.medium.com/android-a-consideration-about-transitioning-from-views-to-compose-2c03c6eeedd9"
     },
     "tags": [
-      "Android",
+      "android",
       "Jetpack Compose",
       "Android Views",
       "UI",
@@ -222,7 +238,7 @@
       "Medium": "https://devpicon.medium.com/demystifying-clean-architecture-1cf744a3692e"
     },
     "tags": [
-      "Android",
+      "android",
       "Architecture",
       "Clean Architecture",
       "Dependencies",
@@ -238,7 +254,7 @@
       "Medium": "https://medium.com/kotlin-dev-reactor/android-desmitificando-clean-architecture-2d0ed6aa2de6"
     },
     "tags": [
-      "Android",
+      "android",
       "Architecture",
       "Clean Architecture",
       "Dependencies",
@@ -269,7 +285,7 @@
       "Medium": "https://devpicon.medium.com/qué-nos-dejó-el-2020-y-que-nos-traerá-el-2021-a357a6e3151a"
     },
     "tags": [
-      "Android",
+      "android",
       "Community",
       "Remote work",
       "Kotlin",
@@ -288,7 +304,8 @@
       "Coroutines",
       "Concurrency",
       "Asynchronous programming",
-      "Deferred"
+      "Deferred",
+      "android"
     ]
   },
   {
@@ -304,7 +321,8 @@
       "Coroutines",
       "Concurrency",
       "Asynchronous programming",
-      "Jobs"
+      "Jobs",
+      "android"
     ]
   },
   {
@@ -315,7 +333,7 @@
       "DEV": "https://dev.to/devpicon/kotlin-coroutines-on-android-101-1ij"
     },
     "tags": [
-      "Android",
+      "android",
       "Kotlin",
       "Coroutines",
       "Concurrency",
@@ -331,7 +349,7 @@
       "Medium": "https://medium.com/kotlin-dev-reactor/android-c%C3%B3mo-evitar-que-los-logs-de-tu-app-desaparezcan-c357aeface49"
     },
     "tags": [
-      "Android",
+      "android",
       "Android Studio",
       "Logcat",
       "Debugging",
@@ -347,7 +365,7 @@
       "Medium": "https://medium.com/kotlin-dev-reactor/android-por-qu%C3%A9-no-est%C3%A1s-escribiendo-tests-1-3d4548a5558a"
     },
     "tags": [
-      "Android",
+      "android",
       "Testing",
       "Software quality",
       "Mobile",
@@ -363,7 +381,7 @@
       "Medium": "https://medium.com/kotlin-dev-reactor/qu%C3%A9-nos-dej%C3%B3-el-google-i-o-2019-df6ba34f082"
     },
     "tags": [
-      "Android",
+      "android",
       "Google I/O",
       "Kotlin",
       "Mobile",
@@ -379,7 +397,7 @@
       "Medium": "https://medium.com/droid-latam/android-explorando-constraintlayout-2-986fa5fee49a"
     },
     "tags": [
-      "Android",
+      "android",
       "ConstraintLayout",
       "UI",
       "Android Views",
@@ -395,7 +413,7 @@
       "Medium": "https://medium.com/droid-latam/android-explorando-constraintlayout-1-4f39beef9f82"
     },
     "tags": [
-      "Android",
+      "android",
       "ConstraintLayout",
       "UI",
       "Android Views",
@@ -411,7 +429,7 @@
       "Medium": "https://medium.com/kotlin-dev-reactor/desde-nuestras-clases-hasta-nuestro-apk-e1b38f142f5c"
     },
     "tags": [
-      "Android",
+      "android",
       "APK",
       "Build tools",
       "Java",
@@ -427,7 +445,7 @@
       "Medium": "https://medium.com/kotlin-dev-reactor/room-un-vistazo-a-los-android-architecture-components-fa8a64c19cd4"
     },
     "tags": [
-      "Android",
+      "android",
       "Room",
       "Persistence",
       "Databases",
@@ -445,7 +463,7 @@
       "Java",
       "Bitwise operations",
       "Language fundamentals",
-      "Android",
+      "android",
       "Operators"
     ]
   },
@@ -462,7 +480,8 @@
       "Functions",
       "Infix notation",
       "Operators",
-      "Language fundamentals"
+      "Language fundamentals",
+      "android"
     ]
   },
   {
@@ -477,7 +496,7 @@
       "Kotlin",
       "Java",
       "Idiomatic Kotlin",
-      "Android",
+      "android",
       "Language fundamentals"
     ]
   },
@@ -490,7 +509,7 @@
     },
     "tags": [
       "Kotlin",
-      "Android",
+      "android",
       "Google I/O",
       "Java",
       "Interoperability"
@@ -508,7 +527,7 @@
       "Android Studio",
       "Plugins",
       "Developer tools",
-      "Android"
+      "android"
     ]
   },
   {
@@ -519,7 +538,7 @@
       "Medium": "https://devpicon.medium.com/googleprovider-error-logging-in-with-google-12501-null-713fde1651b5"
     },
     "tags": [
-      "Android",
+      "android",
       "Firebase",
       "Authentication",
       "Debugging",
@@ -534,7 +553,7 @@
       "Medium": "https://medium.com/devacademy-stories/algunas-notas-sobre-material-design-para-android-devs-462d2ef16f79"
     },
     "tags": [
-      "Android",
+      "android",
       "Material Design",
       "UI",
       "Interaction design",
@@ -549,7 +568,7 @@
       "Medium": "https://medium.com/devacademy-stories/android-firebase-storage-1-c6f6a302b586"
     },
     "tags": [
-      "Android",
+      "android",
       "Firebase",
       "Cloud Storage",
       "Backend",
@@ -564,7 +583,7 @@
       "Medium": "https://medium.com/devacademy-stories/android-firebase-authentication-1-f9bddc02ad9d"
     },
     "tags": [
-      "Android",
+      "android",
       "Firebase",
       "Authentication",
       "Backend",
@@ -579,7 +598,7 @@
       "Medium": "https://medium.com/devacademy-stories/android-firebase-realtime-database-2-346190816478"
     },
     "tags": [
-      "Android",
+      "android",
       "Firebase",
       "Realtime Database",
       "Databases",
@@ -594,7 +613,7 @@
       "Medium": "https://medium.com/devacademy-stories/android-firebase-realtime-database-101-1-5c48602172b0"
     },
     "tags": [
-      "Android",
+      "android",
       "Firebase",
       "Realtime Database",
       "Databases",
@@ -611,7 +630,7 @@
     },
     "tags": [
       "Kotlin",
-      "Android",
+      "android",
       "RecyclerView",
       "UI",
       "Android Views"
@@ -626,7 +645,7 @@
     },
     "tags": [
       "Kotlin",
-      "Android",
+      "android",
       "Android Studio",
       "Language fundamentals",
       "Java"
@@ -642,7 +661,7 @@
     },
     "tags": [
       "Kotlin",
-      "Android",
+      "android",
       "Java",
       "Interoperability",
       "Mobile"
@@ -656,7 +675,7 @@
       "Medium": "https://devpicon.medium.com/versionando-aplicaciones-android-4a414106f2df"
     },
     "tags": [
-      "Android",
+      "android",
       "Versioning",
       "Release management",
       "Build tools",

@@ -53,6 +53,12 @@ describe('Bilingual publications', () => {
       const tags = Array.from(entry.querySelectorAll('.publication-tags li'), el => el.textContent);
       expect(new Set(tags).size).toBeGreaterThanOrEqual(5);
     }
+    fireEvent.change(select, { target: { value: 'multiplatform' } });
+    expect(screen.getByRole('heading', { name: /Gemma 4 E2B/ })).toBeInTheDocument();
+    for (const entry of entries()) {
+      const tags = Array.from(entry.querySelectorAll('.publication-tags li'), el => el.textContent);
+      expect(tags).toEqual(expect.arrayContaining(['android', 'ios', 'multiplatform']));
+    }
     fireEvent.change(select, { target: { value: 'Firebase' } });
     expect(entries()).toHaveLength(5);
     expect(container.querySelector('.publication-entry')).toBeNull();
