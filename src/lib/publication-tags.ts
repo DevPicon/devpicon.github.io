@@ -1,0 +1,53 @@
+import type { Locale } from '@/locales';
+
+// Product names and technical terms used unchanged in all three languages keep their original label.
+const translations: Record<string, { es: string; pt: string }> = {
+  AI: { es: 'IA', pt: 'IA' },
+  'Software engineering': { es: 'Ingeniería de software', pt: 'Engenharia de software' },
+  Mobile: { es: 'Desarrollo móvil', pt: 'Desenvolvimento móvel' },
+  'Software design': { es: 'Diseño de software', pt: 'Design de software' },
+  'Engineering practice': { es: 'Práctica de ingeniería', pt: 'Prática de engenharia' },
+  'Context engineering': { es: 'Ingeniería de contexto', pt: 'Engenharia de contexto' },
+  'Software quality': { es: 'Calidad de software', pt: 'Qualidade de software' },
+  Testing: { es: 'Pruebas', pt: 'Testes' },
+  Security: { es: 'Seguridad', pt: 'Segurança' },
+  Networking: { es: 'Redes', pt: 'Redes' },
+  Authentication: { es: 'Autenticación', pt: 'Autenticação' },
+  'On-device AI': { es: 'IA en el dispositivo', pt: 'IA no dispositivo' },
+  Dependencies: { es: 'Dependencias', pt: 'Dependências' },
+  'Developer tools': { es: 'Herramientas de desarrollo', pt: 'Ferramentas de desenvolvimento' },
+  Delegation: { es: 'Delegación', pt: 'Delegação' },
+  'Design patterns': { es: 'Patrones de diseño', pt: 'Padrões de projeto' },
+  'Object-oriented programming': { es: 'Programación orientada a objetos', pt: 'Programação orientada a objetos' },
+  Drawing: { es: 'Dibujo', pt: 'Desenho' },
+  'Type system': { es: 'Sistema de tipos', pt: 'Sistema de tipos' },
+  'Version catalogs': { es: 'Catálogos de versiones', pt: 'Catálogos de versões' },
+  'Build tools': { es: 'Herramientas de compilación', pt: 'Ferramentas de compilação' },
+  Migration: { es: 'Migración', pt: 'Migração' },
+  Architecture: { es: 'Arquitectura', pt: 'Arquitetura' },
+  'Scope functions': { es: 'Funciones de alcance', pt: 'Funções de escopo' },
+  Functions: { es: 'Funciones', pt: 'Funções' },
+  'Language fundamentals': { es: 'Fundamentos del lenguaje', pt: 'Fundamentos da linguagem' },
+  'Idiomatic Kotlin': { es: 'Kotlin idiomático', pt: 'Kotlin idiomático' },
+  Community: { es: 'Comunidad', pt: 'Comunidade' },
+  'Remote work': { es: 'Trabajo remoto', pt: 'Trabalho remoto' },
+  Coroutines: { es: 'Corrutinas', pt: 'Corrotinas' },
+  Concurrency: { es: 'Concurrencia', pt: 'Concorrência' },
+  'Asynchronous programming': { es: 'Programación asíncrona', pt: 'Programação assíncrona' },
+  Debugging: { es: 'Depuración', pt: 'Depuração' },
+  Layout: { es: 'Distribución de elementos', pt: 'Layout' },
+  Persistence: { es: 'Persistencia', pt: 'Persistência' },
+  Databases: { es: 'Bases de datos', pt: 'Bancos de dados' },
+  'Bitwise operations': { es: 'Operaciones de bits', pt: 'Operações bit a bit' },
+  Operators: { es: 'Operadores', pt: 'Operadores' },
+  'Infix notation': { es: 'Notación infija', pt: 'Notação infixa' },
+  Interoperability: { es: 'Interoperabilidad', pt: 'Interoperabilidade' },
+  'App signing': { es: 'Firma de aplicaciones', pt: 'Assinatura de aplicativos' },
+  'Interaction design': { es: 'Diseño de interacción', pt: 'Design de interação' },
+  Versioning: { es: 'Versionado', pt: 'Versionamento' },
+  'Release management': { es: 'Gestión de lanzamientos', pt: 'Gestão de lançamentos' },
+};
+
+export function tagLabel(tag: string, locale: Locale) {
+  return locale === 'en' ? tag : translations[tag]?.[locale] ?? tag;
+}

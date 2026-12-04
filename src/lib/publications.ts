@@ -4,6 +4,7 @@ import { Locale } from '@/i18n';
 
 export interface Publication {
   slug: string;
+  tags: string[];
   date: string;
   title: Record<Locale, string>;
   summary: Record<Locale, string>;
@@ -19,6 +20,7 @@ export interface Publication {
 
 export const publications: Publication[] = [{
   slug: 'ai-assisted-engineering',
+  tags: ['AI', 'Software engineering', 'Context engineering', 'Testing', 'Engineering practice', 'Software quality'],
   date: '2026-11-01',
   discussionUrl: 'https://dev.to/devpicon/ai-can-write-more-of-the-code-we-still-have-to-engineer-the-system-3e7#comments',
   cover: {

@@ -1798,3 +1798,8 @@ footer {
 .publication-archive ul { margin-bottom: 2rem; }
 .publication-archive h4 { margin: .4rem 0; font: 1.35rem/1.35 Georgia, serif; }
 .publication-toolbar { flex-wrap: wrap; }
+
+.publication-filter { display: grid; gap: .45rem; width: fit-content; max-width: 100%; margin-bottom: 2rem; }
+.publication-filter select { max-width: 100%; padding: .6rem; font: inherit; color: var(--site-ink); background: var(--site-panel); border: 1px solid var(--site-line); border-radius: .4rem; }
+.publication-tags, .publication-archive .publication-tags { display: flex; flex-wrap: wrap; gap: .35rem .65rem; margin: .65rem 0; }
+.publication-tags li, .publication-archive .publication-tags li { padding: .12rem .5rem; border: 1px solid var(--site-line); border-radius: .4rem; color: var(--site-muted); font-size: .85rem; }
