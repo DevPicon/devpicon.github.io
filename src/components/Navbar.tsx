@@ -16,13 +16,20 @@ export default function Navbar() {
   const router = useRouter();
   const pathname = usePathname();
 
-  const navLinks = [
-    { label: t('home'), href: '/' + locale },
+  const currentPath = pathname.replace(/\/$/, '');
+
+  const homeLink = { label: t('home'), href: '/' + locale };
+  const contactLink = { label: t('contact'), href: '/' + locale + '/contact' };
+  const sectionLinks = [
     { label: t('about'), href: '/' + locale + '/#about' },
     { label: t('publications'), href: '/' + locale + '/publications' },
     { label: t('talks'), href: '/' + locale + '/talks' },
-    { label: t('contact'), href: '/' + locale + '/contact' },
+    { label: t('contributions'), href: '/' + locale + '/contributions' },
+    { label: t('apps'), href: '/' + locale + '/apps' },
   ];
+  // The wordmark and the Contact button already cover Home and Contact on wide screens,
+  // so the desktop row lists only the sections; the mobile panel keeps every link.
+  const navLinks = [homeLink, ...sectionLinks, contactLink];
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme');
@@ -50,11 +57,11 @@ export default function Navbar() {
       <div className="site-nav-inner">
         <div className="site-nav-left">
           <div className="site-nav-links">
-            {navLinks.map((link) => (
+            {sectionLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                aria-current={pathname === link.href ? 'page' : undefined}
+                aria-current={currentPath === link.href ? 'page' : undefined}
                 className="site-nav-link"
               >
                 {link.label}
@@ -107,7 +114,7 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                aria-current={pathname === link.href ? 'page' : undefined}
+                aria-current={currentPath === link.href ? 'page' : undefined}
                 onClick={() => setIsMenuOpen(false)}
                 className="mobile-nav-link"
               >

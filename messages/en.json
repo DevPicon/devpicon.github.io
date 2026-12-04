@@ -13,7 +13,8 @@
     "publications": "Publications",
     "talks": "Talks",
     "contact": "Contact",
-    "contributions": "Contributions"
+    "contributions": "Contributions",
+    "apps": "Apps"
   },
   "hero": {
     "greeting": "Hi! I'm",
@@ -147,7 +148,10 @@
     "and": "and",
     "love": "love",
     "code": "code",
-    "privacy": "Privacy Policy"
+    "privacy": "Privacy Policy",
+    "explore": "Explore",
+    "contributions": "Contributions",
+    "apps": "Apps"
   },
   "contributions": {
     "title": "Contributions & Talks",

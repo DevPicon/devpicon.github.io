@@ -39,9 +39,17 @@ export default function Footer() {
         <div className="footer-baseline">
           <span>© {new Date().getFullYear()} Armando Picón. {t('rights')}.</span>
           <span className="footer-signature">Android · KMP · AI On-Device</span>
-          <Link href={'/' + locale + '/privacy'} className="footer-privacy">
-            {t('privacy')}
-          </Link>
+          <nav className="footer-links" aria-label={t('explore')}>
+            <Link href={'/' + locale + '/contributions'} className="footer-privacy">
+              {t('contributions')}
+            </Link>
+            <Link href={'/' + locale + '/apps'} className="footer-privacy">
+              {t('apps')}
+            </Link>
+            <Link href={'/' + locale + '/privacy'} className="footer-privacy">
+              {t('privacy')}
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>
