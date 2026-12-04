@@ -17,6 +17,17 @@ export const metadata: Metadata = {
   description: "Android Engineer, Technical Leader, Speaker, Designer, and Content Creator",
 };
 
+// Runs during HTML parsing, before the browser can paint the page or hydrate React.
+const initialTheme = `(() => {
+  let theme;
+  try { theme = localStorage.getItem('theme'); } catch {}
+  if (theme !== 'light' && theme !== 'dark') {
+    theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  document.documentElement.classList.toggle('dark', theme === 'dark');
+  document.documentElement.classList.toggle('light', theme === 'light');
+})();`;
+
 export default function SiteDocument({
   locale,
   children,
@@ -25,7 +36,10 @@ export default function SiteDocument({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang={locale} className="dark">
+    <html lang={locale} className="dark" suppressHydrationWarning>
+      {/* The static App Router document needs a parser-blocking theme script. */}
+      {/* eslint-disable-next-line @next/next/no-head-element */}
+      <head><script dangerouslySetInnerHTML={{ __html: initialTheme }} /></head>
       <body className={inter.className}>
         <GoogleAnalytics />
         {children}
