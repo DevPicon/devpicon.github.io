@@ -163,7 +163,7 @@ export default function SocialLinks() {
             transition={{ duration: 0.5, delay: 0.8 }}
           >
             {t('footer')}{' '}
-            <a href="mailto:hello.devpicon@gmail.com" className="text-blue-600 dark:text-blue-400 hover:underline font-medium">
+            <a href="mailto:hello.devpicon@gmail.com" className="text-blue-700 dark:text-blue-400 hover:underline font-medium">
               hello.devpicon@gmail.com
             </a>
           </motion.p>

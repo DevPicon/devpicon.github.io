@@ -51,7 +51,7 @@ npm run update:content # Refresh latest content (needs API keys, see .env.local.
 ```
 ├── src/
 │   ├── app/
-│   │   ├── page.tsx            # Redirects to /es or /en
+│   │   ├── (entry)/page.tsx    # Redirects to /es or /en
 │   │   ├── sitemap.ts
 │   │   └── [locale]/           # Home, publications, talks, contact, apps, privacy, terms
 │   ├── components/             # Navbar, Footer, HeroSection, ContentCard, CookieConsent, ...

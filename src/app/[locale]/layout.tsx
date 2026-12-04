@@ -1,3 +1,4 @@
+import SiteDocument from '@/components/SiteDocument';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, unstable_setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -5,6 +6,8 @@ import { locales, Locale } from '@/i18n';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import CookieConsent from '@/components/CookieConsent';
+
+export { metadata } from '@/components/SiteDocument';
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -32,15 +35,17 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <NextIntlClientProvider messages={messages} locale={locale}>
-      <div className="fixed top-0 left-0 right-0 z-50">
-        <Navbar />
-      </div>
-      <div style={{ paddingTop: '4rem' }}>
-        {children}
-      </div>
-      <Footer />
-      <CookieConsent />
-    </NextIntlClientProvider>
+    <SiteDocument locale={locale as Locale}>
+      <NextIntlClientProvider messages={messages} locale={locale}>
+        <div className="fixed top-0 left-0 right-0 z-50">
+          <Navbar />
+        </div>
+        <div style={{ paddingTop: '4rem' }}>
+          {children}
+        </div>
+        <Footer />
+        <CookieConsent />
+      </NextIntlClientProvider>
+    </SiteDocument>
   );
 }
