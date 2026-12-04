@@ -1,5 +1,23 @@
 [
   {
+    "id": "contexto-por-20-lucas",
+    "title": "Ingeniería de contexto por 20 lucas, haciendo rendir el presupuesto en la era de la IA",
+    "titleLanguage": "es",
+    "language": "es",
+    "date": "2026-12-03",
+    "event": "Por invitación de JSChile · Transmisión en el Twitch de Ana Rangel",
+    "mode": "virtual",
+    "links": {
+      "slides": "https://picon.dev/charlas/contexto-por-20-lucas/"
+    },
+    "provenance": {
+      "sources": [
+        "https://picon.dev/charlas/contexto-por-20-lucas/"
+      ],
+      "note": "The speaker confirmed delivery, the invitation from JSChile, and the broadcast on Ana Rangel’s Twitch channel. The date is printed on the opening slide."
+    }
+  },
+  {
     "id": "devfest-sureste-mexico-2026-prototipos-ia",
     "groupId": "de-la-idea-al-prototipo-movil",
     "title": "De la idea al prototipo móvil: Construyendo apps con ayuda de la IA",
