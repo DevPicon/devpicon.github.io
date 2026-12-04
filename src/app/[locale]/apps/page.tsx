@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { unstable_setRequestLocale } from 'next-intl/server';
@@ -6,12 +7,13 @@ import { locales, type Locale } from '@/i18n';
 const copy = {
   es: {
     title: 'Apps',
-    description: 'Aplicaciones de Armando Picón y notas sobre las integraciones que está probando.',
+    description: 'Aplicaciones móviles y herramientas para desarrollo creadas por Armando Picón.',
     privacy: 'Política de privacidad',
     notes: 'Notas técnicas',
     apps: [
       {
         id: 'velo',
+        screenshots: [{ file: 'velo-1', alt: 'Encuadre de la foto de KotlinConf en Velo' }, { file: 'velo-2', alt: 'Vista previa del marco difuminado antes de guardar' }],
         name: 'Velo',
         platforms: 'Android e iOS',
         description: 'Convierte una foto en una imagen cuadrada con fondo difuminado.',
@@ -22,6 +24,7 @@ const copy = {
       },
       {
         id: 'markdown-viewer',
+        screenshots: [{ file: 'markdown-viewer-1', alt: 'Pantalla para abrir un archivo Markdown' }, { file: 'markdown-viewer-2', alt: 'Documento Markdown renderizado' }],
         name: 'Markdown Viewer',
         platforms: 'Android',
         description: 'Abre y lee archivos Markdown guardados en tu dispositivo.',
@@ -33,12 +36,13 @@ const copy = {
   },
   en: {
     title: 'Apps',
-    description: 'Apps by Armando Picón and notes on the integrations he is testing.',
+    description: 'Mobile apps and developer tools by Armando Picón.',
     privacy: 'Privacy policy',
     notes: 'Technical notes',
     apps: [
       {
         id: 'velo',
+        screenshots: [{ file: 'velo-1', alt: 'Cropping the KotlinConf photo in Velo' }, { file: 'velo-2', alt: 'Preview of the blurred frame before saving' }],
         name: 'Velo',
         platforms: 'Android and iOS',
         description: 'Turns a photo into a square image with a blurred background.',
@@ -49,6 +53,7 @@ const copy = {
       },
       {
         id: 'markdown-viewer',
+        screenshots: [{ file: 'markdown-viewer-1', alt: 'Open a Markdown file' }, { file: 'markdown-viewer-2', alt: 'Rendered Markdown document' }],
         name: 'Markdown Viewer',
         platforms: 'Android',
         description: 'Opens and displays Markdown files stored on your device.',
@@ -111,6 +116,14 @@ export default function AppsPage({ params }: PageProps) {
                 {app.name}
               </h2>
               <p className="mb-5 text-gray-700 dark:text-gray-300">{app.description}</p>
+              <div className="mb-5 grid grid-cols-2 items-start gap-2">
+                {app.screenshots.map(({ file, alt }) => (
+                  <a key={file} href={`/images/apps/${file}.webp`}>
+                    <Image src={`/images/apps/${file}.webp`} alt={alt} width={540} height={1200}
+                      className="h-auto w-full rounded-lg" />
+                  </a>
+                ))}
+              </div>
               <h3 className="mb-2 font-semibold text-gray-900 dark:text-gray-100">{labels.notes}</h3>
               <ul className="mb-5 list-disc space-y-2 pl-5 text-gray-700 dark:text-gray-300">
                 {app.notes.map((note) => <li key={note}>{note}</li>)}
@@ -125,25 +138,18 @@ export default function AppsPage({ params }: PageProps) {
             </article>
           ))}
         </div>
-        <article className="mt-6 rounded-2xl border border-gray-200 p-6 dark:border-gray-800" aria-labelledby="app-devpicon-content">
-          <p className="mb-2 text-sm font-medium text-gray-600 dark:text-gray-400">
-            {locale === 'es' ? 'Integración interna · Sandbox conectado' : 'Internal integration · Sandbox connected'}
-          </p>
-          <h2 id="app-devpicon-content" className="mb-3 text-2xl font-bold text-gray-900 dark:text-gray-100">DevPicon Content</h2>
-          <p className="mb-5 text-gray-700 dark:text-gray-300">
-            {locale === 'es'
-              ? 'Integración experimental de TikTok mediante Composio para el flujo editorial de DevPicon. Lectura de perfil y estadísticas validada en el sandbox; sin aprobación de producción.'
-              : 'Experimental TikTok integration through Composio for the DevPicon editorial workflow. Profile and statistics reads validated in the sandbox; no production approval.'}
-          </p>
-          <nav className="flex flex-wrap gap-x-6 gap-y-3" aria-label="DevPicon Content">
-            <a className="font-semibold text-indigo-700 underline underline-offset-4 dark:text-indigo-300" href={`/${locale}/apps/devpicon-content/`}>
-              {locale === 'es' ? 'Sobre la integración' : 'About the integration'}
-            </a>
-            <a className="font-semibold text-indigo-700 underline underline-offset-4 dark:text-indigo-300" href={`/${locale}/privacy/devpicon-content/`}>{labels.privacy}</a>
-            <a className="font-semibold text-indigo-700 underline underline-offset-4 dark:text-indigo-300" href={`/${locale}/terms/devpicon-content/`}>
-              {locale === 'es' ? 'Términos de servicio' : 'Terms of service'}
-            </a>
-          </nav>
+        <article className="mt-6 rounded-2xl border border-gray-200 p-6 dark:border-gray-800">
+          <p className="mb-2 text-sm text-gray-600 dark:text-gray-400">macOS</p>
+          <h2 className="mb-3 text-2xl font-bold">Emulator Hub for Android</h2>
+          <p className="mb-5">{locale === 'es'
+            ? 'Crea, inicia y administra emuladores Android desde tu Mac.'
+            : 'Create, launch and manage Android emulators on your Mac.'}</p>
+          <Image src="/android-emulator-hub/assets/hub-foldable.webp" width={2400} height={1600}
+            className="mb-4 h-auto w-full rounded-lg" alt={locale === 'es' ? 'Emulator Hub con un emulador plegable' : 'Emulator Hub with a foldable emulator'} />
+          <a className="font-semibold text-indigo-700 underline underline-offset-4 dark:text-indigo-300"
+            href={locale === 'es' ? '/android-emulator-hub/' : '/android-emulator-hub/en/'}>
+            {locale === 'es' ? 'Ver versión en desarrollo' : 'View preview'}
+          </a>
         </article>
       </div>
     </main>

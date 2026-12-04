@@ -40,8 +40,8 @@ export default function Footer() {
           <span>© {new Date().getFullYear()} Armando Picón. {t('rights')}.</span>
           <span className="footer-signature">Android · KMP · AI On-Device</span>
           <nav className="footer-links" aria-label={t('explore')}>
-            <Link href={'/' + locale + '/contributions'} className="footer-privacy">
-              {t('contributions')}
+            <Link href={'/' + locale + '/talks'} className="footer-privacy">
+              {t('talks')}
             </Link>
             <Link href={'/' + locale + '/apps'} className="footer-privacy">
               {t('apps')}

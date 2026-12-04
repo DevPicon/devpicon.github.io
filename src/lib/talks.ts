@@ -72,7 +72,7 @@ export function talksUrl(locale: Locale): string {
 
 export const talkLabels = {
   es: {
-    title: 'Charlas',
+    title: 'Charlas y Talleres',
     description: 'Charlas y talleres sobre desarrollo móvil, Kotlin, ingeniería y comunidad. De lo más reciente a los primeros encuentros.',
     years: 'Explorar por año',
     language: 'Idioma del material',
@@ -85,7 +85,7 @@ export const talkLabels = {
     resourceKinds: { video: 'Video', series: 'Serie' },
   },
   en: {
-    title: 'Talks',
+    title: 'Talks and Workshops',
     description: 'Talks and workshops on mobile development, Kotlin, engineering and community. From recent sessions to the first meetups.',
     years: 'Browse by year',
     language: 'Material language',

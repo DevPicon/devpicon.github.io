@@ -11,7 +11,7 @@ describe('Event-linked talks archive', () => {
     const headings: string[][] = [];
     for (const locale of ['es', 'en']) {
       render(<TalksPage params={{ locale }} />);
-      expect(screen.getByRole('heading', { level: 1, name: locale === 'es' ? 'Charlas' : 'Talks' })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 1, name: locale === 'es' ? 'Charlas y Talleres' : 'Talks and Workshops' })).toBeInTheDocument();
       headings.push(screen.getAllByRole('heading', { level: 4 }).map((heading) => heading.textContent!));
       expect(headings.at(-1)).toEqual(talks.filter((talk, index) => !talk.groupId || talks.findIndex((entry) => entry.groupId === talk.groupId && entry.date.slice(0, 7) === talk.date.slice(0, 7)) === index).map((talk) => talk.title));
       expect(screen.getAllByLabelText(locale === 'es' ? /Idioma del material: Español/ : /Material language: Spanish/).length).toBeGreaterThan(0);

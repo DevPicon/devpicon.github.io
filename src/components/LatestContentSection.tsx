@@ -53,13 +53,16 @@ export default function LatestContentSection({ contentData }: LatestContentSecti
     <section id="content" className="latest-section">
       <div className="latest-section-inner">
         <div className="section-heading-row latest-heading-row">
-          <p className="section-eyebrow">02 / {t('home.latestContent.sectionLabel')}</p>
+          <p className="section-eyebrow">01 / {t('home.latestContent.sectionLabel')}</p>
           <h2 className="section-title">
             {t('home.latestContent.title')}{' '}
             <span className="section-title-accent">{t('home.latestContent.titleHighlight')}</span>
           </h2>
         </div>
 
+        <a href={`/${locale}/publications/`} className="work-card-link mb-6 inline-flex">
+          {locale === 'es' ? 'Ver publicaciones' : 'Browse publications'} →
+        </a>
         {locale === 'en' && (
           <p className="latest-note">{t('home.latestContent.note')}</p>
         )}

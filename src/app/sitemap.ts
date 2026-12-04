@@ -13,7 +13,7 @@ const staticPages = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const localizedPages = locales.flatMap((locale) => [
-    ...['', '/contact/', '/talks/', '/contributions/', '/apps/', '/privacy/', '/privacy/velo/', '/privacy/markdown-viewer/'].map((route) => ({ url: `https://picon.dev/${locale}${route || '/'}` })),
+    ...['', '/contact/', '/talks/', '/apps/', '/privacy/', '/privacy/velo/', '/privacy/markdown-viewer/'].map((route) => ({ url: `https://picon.dev/${locale}${route || '/'}` })),
     { url: publicationUrl(locale) },
     ...Object.values(contentDocumentPaths).map((route) => ({ url: `https://picon.dev/${locale}/${route}/` })),
     ...publications.map((publication) => ({ url: publicationUrl(locale, publication.slug) })),

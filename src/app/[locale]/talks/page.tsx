@@ -83,6 +83,13 @@ export default function TalksPage({ params }: PageProps) {
           </div>
         </section>)}
       </div>
+      <section className="talk-year" aria-labelledby="other-materials">
+        <h2 id="other-materials">{locale === 'es' ? 'Otros materiales' : 'Other materials'}</h2>
+        <div className="talk-entry talk-materials flex-wrap">
+          <a href="https://speakerdeck.com/devpicon/gemini-in-android-studio">Gemini in Android Studio ↗</a>
+          <a href="https://speakerdeck.com/devpicon/desmitificando-clean-architecture-en-android">Desmitificando Clean Architecture en Android ↗</a>
+        </div>
+      </section>
     </div>
   </main>;
 }
