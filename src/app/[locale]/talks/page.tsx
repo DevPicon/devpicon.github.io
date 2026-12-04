@@ -1,8 +1,9 @@
+import { siteMetadata } from '@/lib/site-metadata';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { unstable_setRequestLocale } from 'next-intl/server';
 import { locales, Locale } from '@/i18n';
-import { talks, talkGroupsForMonth, talkYears, talkLabels, talkDate, talksUrl, relatedResourcesFor, TalkAppearance } from '@/lib/talks';
+import { talks, talkGroupsForMonth, talkYears, talkLabels, talkDate, relatedResourcesFor, TalkAppearance } from '@/lib/talks';
 
 interface PageProps { params: { locale: string } }
 
@@ -10,14 +11,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
   if (!locales.includes(params.locale as Locale)) notFound();
   const locale = params.locale as Locale;
   const labels = talkLabels[locale];
-  return {
-    title: `${labels.title} | Armando Picón`,
-    description: labels.description,
-    alternates: {
-      canonical: talksUrl(locale),
-      languages: { es: talksUrl('es'), en: talksUrl('en') },
-    },
-  };
+  return siteMetadata(locale, 'talks/', `${labels.title} | Armando Picón`, labels.description);
 }
 
 export default function TalksPage({ params }: PageProps) {

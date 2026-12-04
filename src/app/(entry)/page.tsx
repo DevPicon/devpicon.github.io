@@ -1,26 +1,20 @@
-'use client';
+import { siteMetadata } from '@/lib/site-metadata';
+import messages from '../../../messages/es.json';
+import PreferredLanguageRedirect from '@/components/PreferredLanguageRedirect';
 
-import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+const { title, description } = messages.metadata.home;
+export const metadata = siteMetadata('es', '', title, description, true);
 
 export default function RootPage() {
-  const router = useRouter();
-
-  useEffect(() => {
-    // Detect browser language
-    const browserLang = navigator.language.toLowerCase();
-    const preferredLocale = browserLang.startsWith('es') ? 'es' : 'en';
-
-    // Redirect to the preferred locale
-    router.replace(`/${preferredLocale}`);
-  }, [router]);
-
-  // Show loading state
   return (
-    <div className="min-h-screen flex items-center justify-center bg-white dark:bg-[#0b0f19]">
-      <div className="text-center">
-        <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-blue-600 border-r-transparent"></div>
-      </div>
-    </div>
+    <main className="mx-auto max-w-xl px-8 py-16">
+      <h1 className="mb-6 text-3xl font-bold">Armando Picón</h1>
+      <nav className="flex gap-6 underline" aria-label="Idioma / Language">
+        <a href="/es/" lang="es" hrefLang="es">Español</a>
+        <a href="/en/" lang="en" hrefLang="en">English</a>
+      </nav>
+      <PreferredLanguageRedirect />
+      <noscript><meta httpEquiv="refresh" content="0;url=/es/" /></noscript>
+    </main>
   );
 }

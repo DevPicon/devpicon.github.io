@@ -1,13 +1,12 @@
+import type { Locale } from '@/i18n';
+import { siteMetadata } from '@/lib/site-metadata';
 import { unstable_setRequestLocale, getTranslations } from 'next-intl/server';
 
-export async function generateMetadata({ params }: { params: { locale: string } }) {
+export async function generateMetadata({ params }: { params: { locale: Locale } }) {
   const { locale } = params;
   const t = await getTranslations({ locale, namespace: 'metadata.privacy' });
 
-  return {
-    title: t('title'),
-    description: t('description'),
-  };
+  return siteMetadata(locale, 'privacy/', t('title'), t('description'));
 }
 
 export default async function PrivacyPage({ params }: { params: { locale: string } }) {

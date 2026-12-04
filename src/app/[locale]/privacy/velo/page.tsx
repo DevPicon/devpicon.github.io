@@ -1,3 +1,4 @@
+import { siteMetadata } from '@/lib/site-metadata';
 import { unstable_setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 
@@ -69,12 +70,10 @@ function getLocale(locale: string): Locale {
 }
 
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
-  const copy = content[getLocale(params.locale)];
+  const locale = getLocale(params.locale);
+  const copy = content[locale];
 
-  return {
-    title: `${copy.title} - picon.dev`,
-    description: copy.description,
-  };
+  return siteMetadata(locale, 'privacy/velo/', `${copy.title} - picon.dev`, copy.description);
 }
 
 export default function VeloPrivacyPage({ params }: { params: { locale: string } }) {

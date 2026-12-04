@@ -1,3 +1,4 @@
+import { siteMetadata } from '@/lib/site-metadata';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { unstable_setRequestLocale } from 'next-intl/server';
@@ -17,14 +18,7 @@ export function contentDocumentMetadata(localeParam: string, document: ContentDo
   const locale = getLocale(localeParam);
   const copy = contentDocuments[locale][document];
   const path = contentDocumentPaths[document];
-  return {
-    title: `${copy.title} | picon.dev`,
-    description: copy.description,
-    alternates: {
-      canonical: `https://picon.dev/${locale}/${path}/`,
-      languages: { es: `https://picon.dev/es/${path}/`, en: `https://picon.dev/en/${path}/` },
-    },
-  };
+  return siteMetadata(locale, path + '/', `${copy.title} | picon.dev`, copy.description);
 }
 
 export default function ContentDocumentPage({ params, document }: ContentDocumentPageProps & { document: ContentDocument }) {
