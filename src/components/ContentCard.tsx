@@ -1,8 +1,7 @@
-'use client';
-
+import { displayDate } from '@/lib/display-date';
 import Image from 'next/image';
 import { ExternalLink } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 interface ContentCardProps {
   type: 'video' | 'podcast' | 'blog';
@@ -22,6 +21,7 @@ export default function ContentCard({
   date,
 }: ContentCardProps) {
   const t = useTranslations('home.latestContent');
+  const locale = useLocale();
   const labels = {
     video: t('video'),
     podcast: t('podcast'),
@@ -55,7 +55,9 @@ export default function ContentCard({
 
       <h3 className="content-card-title">{title}</h3>
       <p className="content-card-description">{description}</p>
-      {date && <p className="content-card-date">{date}</p>}
+      {date && <time className="content-card-date" dateTime={date}>
+        {displayDate(date, locale, 'short')}
+      </time>}
     </a>
   );
 }

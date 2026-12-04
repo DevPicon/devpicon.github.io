@@ -1,5 +1,6 @@
 import type { Locale } from '@/i18n';
 import { siteMetadata } from '@/lib/site-metadata';
+import FeaturedTalk from '@/components/FeaturedTalk';
 import HeroSection from "@/components/HeroSection";
 import LatestContentSection from "@/components/LatestContentSection";
 import contentData from "@/data/content.json";
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: { locale: Locale } 
   return siteMetadata(locale, '', t('title'), t('description'));
 }
 
-export default async function Home({ params }: { params: { locale: string } }) {
+export default async function Home({ params }: { params: { locale: Locale } }) {
   const { locale } = params;
   unstable_setRequestLocale(locale);
   const about = await getTranslations({ locale, namespace: 'about' });
@@ -50,7 +51,9 @@ export default async function Home({ params }: { params: { locale: string } }) {
         </a>
       </noscript>
       <HeroSection />
-      <LatestContentSection contentData={contentData.latestContent} />
+      <LatestContentSection contentData={contentData.latestContent}>
+        <FeaturedTalk locale={locale} />
+      </LatestContentSection>
       <section id="focus" className="work-section">
         <div className="work-section-inner">
           <div className="section-heading-row">

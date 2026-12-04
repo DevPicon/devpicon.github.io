@@ -100,7 +100,7 @@ button:focus-visible {
 .site-nav-link,
 .site-nav-cta {
   color: var(--site-muted);
-  font-size: 0.76rem;
+  font-size: 0.875rem;
   letter-spacing: 0.025em;
   text-decoration: none;
   white-space: nowrap;
@@ -128,9 +128,9 @@ button:focus-visible {
 .site-brand small {
   color: var(--site-subtle);
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.49rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.19em;
+  letter-spacing: 0.04em;
 }
 
 .site-nav-right {
@@ -180,7 +180,7 @@ button:focus-visible {
 }
 
 .language-button span {
-  font-size: 0.63rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
@@ -253,7 +253,7 @@ button:focus-visible {
   gap: 0.65rem;
   margin: 0 0 1.65rem;
   color: var(--site-accent-soft);
-  font-size: 0.67rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.17em;
   line-height: 1.4;
@@ -348,7 +348,7 @@ button:focus-visible {
   gap: 0.55rem;
   margin: 1.45rem 0 0;
   color: var(--site-subtle);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 
 .availability-dot {
@@ -422,7 +422,7 @@ button:focus-visible {
 
 .portrait-role {
   color: rgba(255, 248, 244, 0.72);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.045em;
 }
 
@@ -443,7 +443,7 @@ button:focus-visible {
 
 .proof-label {
   color: var(--site-subtle);
-  font-size: 0.63rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -478,7 +478,7 @@ button:focus-visible {
 .section-eyebrow {
   margin: 0;
   color: var(--site-subtle);
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
 }
 
 .section-title {
@@ -533,7 +533,7 @@ a.work-card:hover {
 }
 
 .work-card-number {
-  margin-bottom: auto;
+  margin-bottom: 1rem;
   color: var(--site-accent-soft);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 0.95rem;
@@ -560,7 +560,7 @@ a.work-card:hover {
   gap: 0.45rem;
   margin-top: 1.15rem;
   color: var(--site-accent-soft);
-  font-size: 0.74rem;
+  font-size: 0.8125rem;
   font-weight: 650;
 }
 
@@ -599,6 +599,23 @@ a.work-card:hover {
   transition: transform 170ms ease, border-color 170ms ease, background-color 170ms ease;
 }
 
+.featured-talk {
+  grid-column: 1 / -1;
+  min-height: auto;
+  border-inline-start: 3px solid var(--site-accent);
+}
+
+.featured-talk .content-card-meta {
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}
+
+.featured-talk h3 {
+  max-width: 32ch;
+  font: 500 clamp(1.45rem, 3vw, 2.3rem)/1.2 Georgia, serif;
+  text-wrap: balance;
+}
+
 .content-card:hover {
   transform: translateY(-3px);
   border-color: rgba(231, 102, 85, 0.62);
@@ -614,7 +631,7 @@ a.work-card:hover {
 }
 
 .content-card-type {
-  font-size: 0.66rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -658,7 +675,7 @@ a.work-card:hover {
   overflow: hidden;
   margin: 0 0 0.8rem;
   color: var(--site-muted);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   line-height: 1.6;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
@@ -667,7 +684,7 @@ a.work-card:hover {
 .content-card-date {
   margin: auto 0 0;
   color: var(--site-subtle);
-  font-size: 0.66rem;
+  font-size: 0.8125rem;
 }
 
 .cookie-banner {
@@ -710,7 +727,7 @@ a.work-card:hover {
 .cookie-description {
   margin: 0;
   color: var(--site-muted);
-  font-size: 0.73rem;
+  font-size: 0.8125rem;
   line-height: 1.5;
 }
 
@@ -732,7 +749,7 @@ a.work-card:hover {
   border: 1px solid var(--site-line);
   border-radius: 999px;
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 650;
   cursor: pointer;
   transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
@@ -818,7 +835,7 @@ footer {
   padding-top: 1rem;
   border-top: 1px solid var(--site-line);
   color: var(--site-subtle);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
 }
 
 .footer-signature {
@@ -862,11 +879,11 @@ footer {
   }
 
   .cookie-title {
-    font-size: 0.78rem;
+    font-size: 0.8125rem;
   }
 
   .cookie-description {
-    font-size: 0.68rem;
+    font-size: 0.8125rem;
   }
 
   .cookie-actions {
@@ -914,7 +931,7 @@ footer {
   }
 
   .site-brand small {
-    font-size: 0.42rem;
+    font-size: 0.8125rem;
   }
 
   .site-nav-right {
@@ -971,7 +988,7 @@ footer {
 
   .hero-eyebrow {
     margin-bottom: 1.2rem;
-    font-size: 0.58rem;
+    font-size: 0.8125rem;
   }
 
   .hero-heading {
@@ -994,12 +1011,12 @@ footer {
   .hero-action {
     min-height: 2.85rem;
     padding: 0.62rem 0.8rem 0.62rem 0.95rem;
-    font-size: 0.79rem;
+    font-size: 0.8125rem;
   }
 
   .hero-availability {
     margin-top: 1.1rem;
-    font-size: 0.69rem;
+    font-size: 0.8125rem;
   }
 
   .hero-portrait {
@@ -1026,12 +1043,12 @@ footer {
   }
 
   .proof-label {
-    font-size: 0.52rem;
+    font-size: 0.8125rem;
     letter-spacing: 0.1em;
   }
 
   .proof-value {
-    font-size: 0.7rem;
+    font-size: 0.8125rem;
     line-height: 1.4;
   }
 
@@ -1089,7 +1106,13 @@ footer {
     padding: 2rem 1.1rem 1rem;
   }
 
+  .site-footer-inner {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+
   .footer-baseline {
+    width: 100%;
     align-items: flex-start;
     flex-direction: column;
   }
@@ -1264,7 +1287,7 @@ footer {
 .publication-cover figcaption {
   margin-top: 0.7rem;
   color: var(--site-muted);
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
   line-height: 1.6;
 }
 
@@ -1385,7 +1408,7 @@ footer {
   gap: 0.65rem;
   margin: 0 0 1.5rem;
   color: var(--site-accent-soft);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.2em;
 }
@@ -1426,7 +1449,7 @@ footer {
   gap: 1.4rem 2rem;
   margin-top: 2rem;
   color: var(--site-muted);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
 }
 
 .contact-availability span {
@@ -1662,7 +1685,7 @@ footer {
 .talk-list { padding: 0; margin: 0; list-style: none; }
 .talk-list > li + li { border-top: 1px solid var(--site-line); }
 .talk-entry { padding: 2rem 0 2.25rem; scroll-margin-top: 8rem; }
-.talk-meta { gap: 0.65rem 1rem; color: var(--site-muted); font-size: 0.77rem; }
+.talk-meta { gap: 0.65rem 1rem; color: var(--site-muted); font-size: 0.8125rem; }
 
 .talk-language {
   padding: 0.2rem 0.6rem;
@@ -1732,7 +1755,7 @@ footer {
 .talk-practice h5 {
   margin: 0 0 1rem;
   color: var(--site-muted);
-  font-size: 0.73rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.04em;
 }
@@ -1752,4 +1775,4 @@ footer {
 }
 
 .talk-practice a:hover { color: var(--site-ink); }
-.talk-resource-meta { display: block; margin-top: 0.2rem; color: var(--site-muted); font-size: 0.74rem; line-height: 1.5; }
+.talk-resource-meta { display: block; margin-top: 0.2rem; color: var(--site-muted); font-size: 0.8125rem; line-height: 1.5; }

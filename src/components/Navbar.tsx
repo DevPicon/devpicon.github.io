@@ -4,9 +4,6 @@ import { useEffect, useState } from 'react';
 import { Languages, Menu, Moon, Sun, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { usePathname, useRouter } from 'next/navigation';
-import AnimatedText from '@/components/AnimatedText';
-
-const brandPhrases = ['Developer', 'Mobile', 'Applied AI'];
 
 function applyTheme(dark: boolean) {
   document.documentElement.classList.toggle('dark', dark);
@@ -91,9 +88,7 @@ export default function Navbar() {
 
         <a className="site-brand" href={'/' + locale} aria-label={t('homeLinkLabel')}>
           <span>ARMANDO PICÓN</span>
-          <small className="brand-tagline" aria-label="Developer · Mobile · Applied AI">
-            <AnimatedText phrases={brandPhrases} />
-          </small>
+          <small className="brand-tagline">Mobile · On-device AI</small>
         </a>
 
         <div className="site-nav-right">
