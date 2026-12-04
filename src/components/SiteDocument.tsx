@@ -1,3 +1,4 @@
+import type { Locale } from "@/locales";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "../styles/globals.css";
@@ -32,7 +33,7 @@ export default function SiteDocument({
   locale,
   children,
 }: Readonly<{
-  locale: 'es' | 'en';
+  locale: Locale;
   children: React.ReactNode;
 }>) {
   return (

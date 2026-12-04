@@ -1,0 +1,311 @@
+{
+  "nav": {
+    "navigationLabel": "Navegação principal",
+    "openMenu": "Abrir o menu",
+    "closeMenu": "Fechar o menu",
+    "switchToLight": "Ativar tema claro",
+    "switchToDark": "Ativar tema escuro",
+    "about": "Sobre mim",
+    "homeLinkLabel": "Página inicial de Armando Picón",
+    "switchToEnglish": "Mudar para o Inglês",
+    "switchToSpanish": "Mudar para Espanhol",
+    "home": "Início",
+    "publications": "Publicações",
+    "talks": "Palestras e oficinas",
+    "contact": "Contato",
+    "apps": "Aplicativos",
+    "language": "Idioma"
+  },
+  "hero": {
+    "greeting": "Olá! Eu sou",
+    "name": "Armando Picón",
+    "role": "Tech Lead · Desenvolvedor mobile sênior",
+    "description": "Crio experiências para dispositivos móveis e lidero equipes técnicas que entregam produtos resilientes e escaláveis.",
+    "availability": "Aberto a oportunidades como Tech Lead ou desenvolvedor mobile sênior.",
+    "cta": {
+      "contact": "Vamos conversar",
+      "projects": "Ver os projetos"
+    }
+  },
+  "CurrentFocus": {
+    "sectionLabel": "Agora",
+    "title": "No que estou trabalhando",
+    "explore": "Explorar o projeto",
+    "aiLabsTitle": "On-Device AI Labs",
+    "aiLabsDesc": "Avalio e implemento modelos locais de IA em dispositivos móveis. Exploro o Model Context Protocol (MCP) e a execução no dispositivo para reduzir a latência e proteger a privacidade.",
+    "sslTitle": "SSL Pinning Hands-on",
+    "sslDesc": "Guia prático e ambiente de testes para proteger comunicações de rede em aplicativos móveis contra ataques de interceptação.",
+    "kmpTitle": "Kotlin Multiplatform",
+    "kmpDesc": "Adaptação contínua de arquiteturas para compartilhar lógica de negócios sem comprometer o desempenho nativo."
+  },
+  "latestContent": {
+    "title": "Conteúdo mais recente",
+    "youtube": {
+      "badge": "YouTube",
+      "watchNow": "Assistir agora"
+    },
+    "podcast": {
+      "badge": "Podcast",
+      "listenNow": "Ouvir agora"
+    },
+    "articles": {
+      "badge": "Artigo",
+      "readMore": "Ler mais"
+    }
+  },
+  "about": {
+    "title": "Sobre mim",
+    "role": "Engenheiro mobile especializado em Android e Kotlin",
+    "description": "Desenvolvo software desde 2008 e trabalho com Android desde 2016. Nos últimos anos, também estudei UX/UI. Gosto de participar das conversas de design, especialmente quando uma decisão técnica muda a experiência de quem está do outro lado da tela. O que acontece com o texto que a pessoa acabou de digitar se ela girar o celular? Quando algo dá errado, como ela sabe se vale a pena tentar de novo?",
+    "current": "Hoje exploro como executar IA em dispositivos móveis e compartilho o que aprendo em palestras, projetos e no podcast Codalot.",
+    "stats": {
+      "experience": "Anos de experiência",
+      "talks": "Palestras dadas",
+      "projects": "Projetos concluídos"
+    }
+  },
+  "skills": {
+    "title": "Tecnologias",
+    "categories": {
+      "mobile": "Desenvolvimento Móvel",
+      "architecture": "Arquitetura",
+      "tools": "Ferramentas"
+    }
+  },
+  "contact": {
+    "hero": {
+      "title": "Vamos conversar",
+      "description": "Estou sempre aberto a novas oportunidades, colaborações e conversas interessantes.",
+      "availableProjects": "Disponível para projetos",
+      "openCollabs": "Aberto a colaborações"
+    },
+    "newsletter": {
+      "title": "Assine minha newsletter",
+      "description": "Receba conteúdo exclusivo diretamente em sua caixa de entrada",
+      "benefits": {
+        "podcast": "Novos episódios de Codalot Podcast",
+        "articles": "Artigos técnicos e tutoriais",
+        "tips": "Dicas de desenvolvimento Android/Kotlin",
+        "news": "Notícias da indústria de tecnologia"
+      },
+      "form": {
+        "email": "Endereço de e-mail",
+        "name": "Nome",
+        "phone": "Telefone",
+        "submit": "Assinar",
+        "privacy": "Respeitamos sua privacidade. Você pode cancelar a assinatura a qualquer momento.",
+        "placeholder": {
+          "email": "voce@exemplo.com",
+          "name": "Seu nome",
+          "phone": "+1 999 999 999"
+        }
+      }
+    },
+    "professional": {
+      "title": "Projetos e colaborações",
+      "description": "Tem algum projeto em mente? Quer colaborar no seu podcast ou evento?",
+      "emailLabel": "E-mail profissional",
+      "copyButton": "Copiar",
+      "copied": "Copiado!",
+      "specialties": {
+        "title": "Especialidades",
+        "android": {
+          "title": "Desenvolvimento Android",
+          "description": "Kotlin / Java / Jetpack Compose"
+        },
+        "architecture": {
+          "title": "Arquitetura da Aplicação",
+          "description": "MVVM / Clean Architecture / Modularização"
+        },
+        "consulting": {
+          "title": "Consultoria técnica",
+          "description": "Revisão de código / Mentoria / Decisões técnicas"
+        },
+        "speaking": {
+          "title": "Palestras e workshops",
+          "description": "Eventos / Podcasts / Conferências"
+        }
+      }
+    },
+    "social": {
+      "title": "Siga-me nas redes sociais",
+      "description": "Conecte-se comigo em suas plataformas favoritas",
+      "footer": "Prefere e-mail? Escreva para",
+      "platforms": {
+        "youtube": "@devpicon",
+        "spotify": "Codalot Podcast",
+        "github": "@DevPicon",
+        "linkedin": "/in/devpicon",
+        "devto": "@devpicon",
+        "medium": "@devpicon"
+      }
+    }
+  },
+  "footer": {
+    "socialLabel": "Redes sociais",
+    "rights": "Todos os direitos reservados",
+    "madeWith": "Feito com",
+    "and": "e",
+    "love": "amor",
+    "code": "código",
+    "privacy": "Política de Privacidade",
+    "explore": "Explorar",
+    "talks": "Palestras e oficinas",
+    "apps": "Aplicativos"
+  },
+  "contributions": {
+    "title": "Contribuições e palestras",
+    "description": "Uma linha do tempo de minhas apresentações públicas, oficinas e palestras técnicas na comunidade.",
+    "filterByTopic": "Filtrar por tópico",
+    "all": "Tudo",
+    "slides": "Slides",
+    "video": "Vídeo"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Sistemas móveis · IA no dispositivo",
+      "headline": "IA móvel,",
+      "headlineHighlight": "no dispositivo.",
+      "projectsCta": "Explore projetos",
+      "contactCta": "Entre em contato",
+      "portraitAlt": "Armando Picón na KotlinConf 2026",
+      "portraitCaption": "Engenheiro mobile · Apresentador do Codalot",
+      "proof": {
+        "label": "No que eu trabalho",
+        "mobileLabel": "Plataformas",
+        "focusLabel": "Foco atual",
+        "focusValue": "IA no dispositivo",
+        "podcastLabel": "Podcast"
+      },
+      "greeting": "Olá, eu sou",
+      "name": "Armando",
+      "description": "Desenvolvo sistemas com Android, Kotlin Multiplatform e IA local. O que me interessa é o que faz um sistema funcionar além da demonstração: sem conexão, com baixa latência e com os dados sob seu controle.",
+      "availability": "Aberto a oportunidades como Tech Lead ou desenvolvedor mobile sênior.",
+      "scrollLabel": "Rolar para o conteúdo",
+      "roles": {
+        "seniorMobileDev": "Desenvolvedor móvel sênior",
+        "androidEng": "Engenheiro Android",
+        "techLead": "Líder Técnico",
+        "kmpEnthusiast": "Entusiasta de KMP"
+      }
+    },
+    "latestContent": {
+      "sectionLabel": "Em público",
+      "title": "Conteúdo",
+      "titleHighlight": "recente",
+      "video": "Último vídeo",
+      "podcast": "Último podcast",
+      "blog": "Último artigo",
+      "note": "A maior parte do meu conteúdo é em espanhol, embora ocasionalmente escreva em inglês."
+    }
+  },
+  "metadata": {
+    "home": {
+      "title": "Armando Picón | Sistemas móveis e IA no dispositivo",
+      "description": "Engenheiro mobile especializado em Android, Kotlin Multiplatform e IA no dispositivo. Apresentador do podcast Codalot."
+    },
+    "contact": {
+      "title": "Contato - Armando Picón",
+      "description": "Entre em contato comigo para projetos, colaborações ou assine minha newsletter de conteúdo tecnológico e atualizações."
+    },
+    "privacy": {
+      "title": "Política de Privacidade - Armando Picón",
+      "description": "Informações sobre como coletamos, usamos e protegemos seus dados pessoais"
+    }
+  },
+  "cookieConsent": {
+    "title": "Preferências de cookies",
+    "description": "Utilizamos cookies para analisar o tráfego do site e melhorar a sua experiência. Os seus dados são processados anonimamente.",
+    "learnMore": "Saiba mais",
+    "accept": "Aceitar",
+    "reject": "Rejeitar"
+  },
+  "privacy": {
+    "title": "Política de Privacidade",
+    "lastUpdated": "Última atualização",
+    "date": "1 de novembro de 2025",
+    "intro": {
+      "title": "Introdução",
+      "description": "Esta Política de Privacidade descreve como picon.dev ('nós', 'nosso') coleta, usa e protege suas informações pessoais quando você visita nosso site."
+    },
+    "collection": {
+      "title": "Informações que coletamos",
+      "analytics": {
+        "title": "Dados de Análise",
+        "description": "Usamos o Google Analytics para entender como os visitantes usam nosso site. Esta informação inclui:",
+        "items": {
+          "pageViews": "Páginas visitadas e tempo gasto",
+          "location": "Localização geográfica aproximada (país/cidade)",
+          "device": "Tipo de dispositivo e sistema operacional",
+          "browser": "Navegador Web usado",
+          "referrer": "Site de origem"
+        }
+      },
+      "newsletter": {
+        "title": "Assinatura da newsletter",
+        "description": "Se optar por subscrever a nossa newsletter, coletamos o seu endereço de e-mail através do Mailchimp."
+      }
+    },
+    "usage": {
+      "title": "Como usamos suas informações",
+      "items": {
+        "improve": "Melhorar e otimizar nosso site",
+        "understand": "Entender o comportamento e as preferências dos usuários",
+        "newsletter": "Enviar conteúdo relevante se você tiver assinado a newsletter",
+        "communicate": "Responder às suas perguntas ou comentários"
+      }
+    },
+    "cookies": {
+      "title": "Cookies",
+      "description": "Utilizamos cookies para melhorar a sua experiência no nosso website. Cookies são pequenos arquivos de texto armazenados em seu dispositivo.",
+      "types": {
+        "title": "Tipos de cookies que usamos:",
+        "essential": {
+          "name": "Cookies essenciais",
+          "description": "Necessário para funcionalidade básica do site (preferências linguísticas, consentimento de cookies)"
+        },
+        "analytics": {
+          "name": "Cookies de análise",
+          "description": "Google Analytics para entender o uso do site (somente com seu consentimento)"
+        }
+      },
+      "control": "Você pode controlar e/ou excluir cookies como desejar. Você pode excluir todos os cookies que já estão em seu computador e você pode definir a maioria dos navegadores para evitar que eles sejam colocados."
+    },
+    "thirdParty": {
+      "title": "Serviços de terceiros",
+      "ga": {
+        "description": "Usamos o Google Analytics para análise da web. O Google pode usar esses dados de acordo com sua própria política de privacidade.",
+        "link": "Política de Privacidade do Google"
+      },
+      "mailchimp": {
+        "description": "Usamos o Mailchimp para gerenciar a nossa newsletter. Seu endereço de e-mail é armazenado em seus servidores.",
+        "link": "Política de Privacidade do Mailchimp"
+      }
+    },
+    "rights": {
+      "title": "Seus Direitos (GDPR)",
+      "description": "Se for residente na União Europeia, tem os seguintes direitos:",
+      "items": {
+        "access": "Direito de acesso aos seus dados pessoais",
+        "rectification": "Direito à retificação de dados inexatos",
+        "erasure": "Direito de apagar (direito de ser esquecido)",
+        "restriction": "Direito à restrição do tratamento",
+        "portability": "Direito à portabilidade dos dados",
+        "objection": "Direito de oposição ao processamento"
+      }
+    },
+    "security": {
+      "title": "Segurança dos Dados",
+      "description": "Implementamos medidas de segurança técnica e organizacional adequadas para proteger suas informações pessoais contra acesso, alteração, divulgação ou destruição não autorizados."
+    },
+    "changes": {
+      "title": "Alterações a esta política",
+      "description": "Podemos atualizar esta Política de Privacidade ocasionalmente. Iremos notificá-lo de mudanças significativas, publicando a nova política nesta página e atualizando a data \"Última atualização\"."
+    },
+    "contact": {
+      "title": "Contato",
+      "description": "Se você tiver dúvidas sobre esta Política de Privacidade ou desejar exercer seus direitos, entre em contato conosco:",
+      "email": "E-mail"
+    }
+  }
+}

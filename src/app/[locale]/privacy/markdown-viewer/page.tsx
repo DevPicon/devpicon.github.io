@@ -2,9 +2,28 @@ import { siteMetadata } from '@/lib/site-metadata';
 import { unstable_setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 
-type Locale = 'es' | 'en';
+import type { Locale } from '@/locales';
 
 const content = {
+  pt: {
+    "title": "Política de privacidade do Markdown Viewer",
+    "description": "Como o Markdown Viewer lida com seus arquivos e dados pessoais.",
+    "updated": "Última atualização: 4 de outubro de 2026",
+    "introTitle": "Resumo",
+    "intro": "Markdown Viewer é um aplicativo Android para abrir e ler arquivos Markdown armazenados em seu dispositivo. Seus documentos são processados localmente e não são enviados para Armando Picón ou para qualquer servidor de aplicativos.",
+    "collectionTitle": "Coleta e compartilhamento de dados",
+    "collection": "O Markdown Viewer não coleta, armazena, vende ou compartilha dados pessoais ou de uso. Ele não requer conta, não contém publicidade e não integra serviços de análise, rastreamento ou notificação de falhas de terceiros.",
+    "filesTitle": "Acesso ao arquivo",
+    "files": "O aplicativo acessa apenas o arquivo que você escolher através do seletor de documentos Android ou explicitamente aberto a partir de outro aplicativo. Este acesso é usado apenas para exibir o seu conteúdo no seu dispositivo. O Markdown Viewer não solicita acesso amplo ao armazenamento e não modifica ou envia seus documentos.",
+    "networkTitle": "Ligação à Internet",
+    "network": "A leitura de documentos funciona offline. O Markdown Viewer não declara a permissão da Internet e não transmite o conteúdo de seus arquivos.",
+    "childrenTitle": "Privacidade das crianças",
+    "children": "O aplicativo não coleta informações de ninguém, incluindo crianças e adolescentes. Não foi especificamente concebido para crianças com menos de 13 anos.",
+    "changesTitle": "Alterações a esta política",
+    "changes": "Se uma versão futura alterar a forma como o aplicativo lida com os dados, esta página será atualizada antes que essa alteração seja lançada e a declaração de segurança dos dados no Google Play será revisada.",
+    "contactTitle": "Contato",
+    "contact": "Para dúvidas sobre privacidade ou solicitações relacionadas aos seus dados, escreva para"
+  },
   es: {
     title: 'Política de Privacidad de Markdown Viewer',
     description: 'Cómo Markdown Viewer trata tus archivos y datos personales.',
@@ -58,7 +77,7 @@ const content = {
 } as const;
 
 function getLocale(locale: string): Locale {
-  return locale === 'en' ? 'en' : 'es';
+  return locale === 'pt' || locale === 'en' ? locale : 'es';
 }
 
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {

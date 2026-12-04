@@ -10,6 +10,7 @@ export interface TalkAppearance {
   language: 'es' | 'en' | 'pt';
   date: string;
   event: string;
+  eventTranslations?: Partial<Record<Locale, string>>;
   location?: string;
   mode?: 'virtual' | 'inPerson';
   links: { slides?: string; video?: string; session?: string; code?: string };
@@ -77,6 +78,16 @@ export const talkLabels = {
     speakerProfile: 'Perfil de speaker',
     practice: 'Practica este tema',
     resourceKinds: { video: 'Video', series: 'Serie' },
+  },
+  pt: {
+    title: 'Palestras e oficinas',
+    description: 'Palestras e oficinas sobre desenvolvimento móvel, Kotlin, engenharia e comunidade, das mais recentes aos primeiros encontros.',
+    years: 'Explorar por ano', language: 'Idioma do material',
+    languages: { es: 'Espanhol', en: 'Inglês', pt: 'Português' },
+    modes: { virtual: 'Online', inPerson: 'Presencial' },
+    links: { slides: 'Slides', video: 'Gravação', session: 'Sessão', code: 'Código' },
+    profiles: 'Mais sobre minhas palestras', speakerProfile: 'Perfil de palestrante',
+    practice: 'Pratique este tema', resourceKinds: { video: 'Vídeo', series: 'Série' },
   },
   en: {
     title: 'Talks and Workshops',

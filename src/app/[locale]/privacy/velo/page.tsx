@@ -2,9 +2,38 @@ import { siteMetadata } from '@/lib/site-metadata';
 import { unstable_setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 
-type Locale = 'es' | 'en';
+import type { Locale } from '@/locales';
 
 const content = {
+  pt: {
+    "title": "Política de privacidade do Velo",
+    "description": "Como Velo lida com fotos, preferências e diagnósticos de crash no Android.",
+    "updated": "Última atualização · 10 de novembro de 2026",
+    "sections": [
+      [
+        "Quem opera o Velo",
+        "Velo é um editor de fotos operado por Armando Picón. Você pode usá-lo sem uma conta Velo."
+      ],
+      [
+        "Fotos e preferências",
+        "Velo acessa as fotos que você escolhe e processa-as em seu dispositivo. Ele armazena suas preferências localmente e usa arquivos temporários para pré-visualizações e exportações. Quando você escolhe salvar ou compartilhar um resultado, Velo fornece uma cópia para sua biblioteca de fotos ou para o aplicativo que você seleciona."
+      ],
+      [
+        "Integração Gemini no Android",
+        "Quando você pede ao Gemini para aplicar a moldura desfocada do Velo, o Android permite que Velo leia a foto autorizada. Velo gera uma cópia JPEG quadrada em seu cache e dá ao chamador acesso de leitura temporário a esse resultado. Velo mantém o original intacto e processa a foto sem enviá-la para os servidores Velo. O Google lida com os dados que você compartilha com o Gemini sob suas próprias políticas."
+      ],
+      [
+        "Diagnóstico de falhas",
+        "Nas versões com relatórios de falhas ativados, o Firebase Crashlytics recebe rastros de erro, identificadores de instalação e informações sobre o dispositivo e o sistema. O Velo usa esses dados para investigar falhas. Os relatórios não incluem fotos, nomes de arquivos nem metadados das fotos."
+      ],
+      [
+        "Como gerenciar e excluir seus dados",
+        "Abra as informações do aplicativo Velo nas configurações do Android. Limpar seu cache para remover arquivos temporários ou limpar o armazenamento do aplicativo para também redefinir suas preferências. Para remover as cópias que você salvou em sua biblioteca, exclua-as em seu aplicativo de fotos. Se você compartilhou uma cópia com outro aplicativo, gerencie essa cópia no aplicativo receptor. Para perguntas sobre diagnósticos, use o contato nesta página."
+      ]
+    ],
+    "contactTitle": "Contato",
+    "contact": "Para dúvidas sobre privacidade ou solicitações relacionadas aos seus dados, escreva para"
+  },
   "es": {
     "title": "Política de privacidad de Velo",
     "description": "Cómo Velo trata las fotos, las preferencias y los datos de diagnóstico en Android.",
@@ -66,7 +95,7 @@ const content = {
 } as const;
 
 function getLocale(locale: string): Locale {
-  return locale === 'en' ? 'en' : 'es';
+  return locale === 'pt' || locale === 'en' ? locale : 'es';
 }
 
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {

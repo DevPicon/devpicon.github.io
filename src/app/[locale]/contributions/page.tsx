@@ -9,6 +9,6 @@ export default function ContributionsPage({ params: { locale } }: { params: { lo
   const href = `/${locale}/talks/`;
   return <main>
     <meta httpEquiv="refresh" content={`0;url=${href}`} />
-    <a href={href}>{locale === 'es' ? 'Charlas y Talleres' : 'Talks and Workshops'}</a>
+    <a href={href}>{locale === 'es' ? 'Charlas y Talleres' : locale === 'pt' ? 'Palestras e oficinas' : 'Talks and Workshops'}</a>
   </main>;
 }

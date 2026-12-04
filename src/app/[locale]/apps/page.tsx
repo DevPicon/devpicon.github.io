@@ -6,6 +6,53 @@ import { unstable_setRequestLocale } from 'next-intl/server';
 import { locales, type Locale } from '@/i18n';
 
 const copy = {
+  pt: {
+    "title": "Aplicativos",
+    "description": "Aplicativos móveis e ferramentas de desenvolvimento por Armando Picón.",
+    "privacy": "Política de privacidade",
+    "notes": "Notas técnicas",
+    "apps": [
+      {
+        "id": "velo",
+        "screenshots": [
+          {
+            "file": "velo-1",
+            "alt": "Cortando a foto KotlinConf em Velo"
+          },
+          {
+            "file": "velo-2",
+            "alt": "Prévia da moldura desfocada antes de salvar"
+          }
+        ],
+        "name": "Velo",
+        "platforms": "Android e iOS",
+        "description": "Transforma uma fotografia numa imagem quadrada com um fundo borrado.",
+        "notes": [
+          "No iOS, o fluxo Select Photos → Velo → Quick Look foi verificado em um iPhone.",
+          "No Android, AppFunctions retornou um 1080 × 1080 JPEG em um telefone Samsung. O fluxo completo de Gemini ainda precisa de verificação."
+        ]
+      },
+      {
+        "id": "markdown-viewer",
+        "screenshots": [
+          {
+            "file": "markdown-viewer-1",
+            "alt": "Abrir um arquivo Markdown"
+          },
+          {
+            "file": "markdown-viewer-2",
+            "alt": "Documento Markdown renderizado"
+          }
+        ],
+        "name": "Markdown Viewer",
+        "platforms": "Android",
+        "description": "Abre e exibe arquivos Markdown armazenados em seu dispositivo.",
+        "notes": [
+          "O visualizador exibe no dispositivo o arquivo escolhido no seletor de documentos ou aberto em outro aplicativo."
+        ]
+      }
+    ]
+  },
   es: {
     title: 'Apps',
     description: 'Aplicaciones móviles y herramientas para desarrollo creadas por Armando Picón.',
@@ -134,12 +181,12 @@ export default function AppsPage({ params }: PageProps) {
           <h2 className="mb-3 text-2xl font-bold">Emulator Hub for Android</h2>
           <p className="mb-5">{locale === 'es'
             ? 'Crea, inicia y administra emuladores Android desde tu Mac.'
-            : 'Create, launch and manage Android emulators on your Mac.'}</p>
+            : locale === 'pt' ? 'Crie, inicie e gerencie emuladores Android no Mac.' : 'Create, launch and manage Android emulators on your Mac.'}</p>
           <Image src="/android-emulator-hub/assets/hub-foldable.webp" width={2400} height={1600}
-            className="mb-4 h-auto w-full rounded-lg" alt={locale === 'es' ? 'Emulator Hub con un emulador plegable' : 'Emulator Hub with a foldable emulator'} />
+            className="mb-4 h-auto w-full rounded-lg" alt={locale === 'es' ? 'Emulator Hub con un emulador plegable' : locale === 'pt' ? 'Emulator Hub com um emulador de dispositivo dobrável' : 'Emulator Hub with a foldable emulator'} />
           <a className="font-semibold text-[var(--site-accent-soft)] underline underline-offset-4"
-            href={locale === 'es' ? '/android-emulator-hub/' : '/android-emulator-hub/en/'}>
-            {locale === 'es' ? 'Ver versión en desarrollo' : 'View preview'}
+            href={locale === 'es' ? '/android-emulator-hub/' : locale === 'pt' ? '/android-emulator-hub/pt/' : '/android-emulator-hub/en/'}>
+            {locale === 'es' ? 'Ver versión en desarrollo' : locale === 'pt' ? 'Ver versão em desenvolvimento' : 'View preview'}
           </a>
         </article>
       </div>

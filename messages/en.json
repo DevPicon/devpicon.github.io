@@ -1,5 +1,6 @@
 {
   "nav": {
+    "language": "Language",
     "navigationLabel": "Main navigation",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",

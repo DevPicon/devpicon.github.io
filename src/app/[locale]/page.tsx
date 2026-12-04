@@ -1,4 +1,4 @@
-import type { Locale } from '@/i18n';
+import { locales, languageNames, type Locale } from '@/locales';
 import { siteMetadata } from '@/lib/site-metadata';
 import FeaturedTalk from '@/components/FeaturedTalk';
 import HeroSection from "@/components/HeroSection";
@@ -45,10 +45,9 @@ export default async function Home({ params }: { params: { locale: Locale } }) {
   return (
     <main className="home-page">
       <noscript>
-        <a className="block px-6 py-3 underline" href={locale === 'es' ? '/en/' : '/es/'}
-          lang={locale === 'es' ? 'en' : 'es'}>
-          {locale === 'es' ? 'English' : 'Español'}
-        </a>
+        {locales.filter(code => code !== locale).map(code => (
+          <a key={code} className="block px-6 py-3 underline" href={`/${code}/`} lang={code}>{languageNames[code]}</a>
+        ))}
       </noscript>
       <HeroSection />
       <LatestContentSection contentData={contentData.latestContent}>

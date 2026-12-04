@@ -3,7 +3,7 @@ import TalksPage, { generateMetadata } from '@/app/[locale]/talks/page';
 import { talks, sortTalks, talkDate, talkResources, relatedResourcesFor } from '@/lib/talks';
 import sitemap from '@/app/sitemap';
 
-jest.mock('@/i18n', () => ({ locales: ['es', 'en'] }));
+jest.mock('@/i18n', () => ({ locales: ['es', 'en', 'pt'] }));
 jest.mock('next/navigation', () => ({ notFound: () => { throw new Error('NEXT_NOT_FOUND'); } }));
 
 describe('Event-linked talks archive', () => {
@@ -78,9 +78,9 @@ describe('Event-linked talks archive', () => {
     }
   });
 
-  it.each(['es', 'en'])('exports %s metadata and sitemap URLs', (locale) => {
+  it.each(['es', 'en', 'pt'])('exports %s metadata and sitemap URLs', (locale) => {
     const metadata = generateMetadata({ params: { locale } });
-    expect(metadata.alternates).toEqual({ canonical: `https://picon.dev/${locale}/talks/`, languages: { es: 'https://picon.dev/es/talks/', en: 'https://picon.dev/en/talks/' } });
+    expect(metadata.alternates).toEqual({ canonical: `https://picon.dev/${locale}/talks/`, languages: { es: 'https://picon.dev/es/talks/', en: 'https://picon.dev/en/talks/', pt: 'https://picon.dev/pt/talks/' } });
     expect(sitemap().map((entry) => entry.url)).toContain(`https://picon.dev/${locale}/talks/`);
   });
 

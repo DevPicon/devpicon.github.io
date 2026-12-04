@@ -6,6 +6,10 @@
     "language": "es",
     "date": "2026-12-03",
     "event": "Por invitación de JSChile · Transmisión en el Twitch de Ana Rangel",
+    "eventTranslations": {
+      "en": "Invited by JSChile · Streamed on Ana Rangel’s Twitch channel",
+      "pt": "A convite da JSChile · Transmissão no canal da Ana Rangel na Twitch"
+    },
     "mode": "virtual",
     "links": {
       "slides": "https://picon.dev/charlas/contexto-por-20-lucas/"

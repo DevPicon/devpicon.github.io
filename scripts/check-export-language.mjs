@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
-for (const locale of ['es', 'en']) {
+for (const locale of ['es', 'en', 'pt']) {
   const root = join('out', locale);
   const pages = (await readdir(root, { recursive: true })).filter(path => path.endsWith('.html'));
   assert(pages.includes('index.html'), `Missing homepage for ${locale}`);

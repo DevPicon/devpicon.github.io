@@ -1,9 +1,10 @@
+import PublicationCatalog from '@/components/PublicationCatalog';
 import { siteMetadata } from '@/lib/site-metadata';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { unstable_setRequestLocale } from 'next-intl/server';
 import { locales, Locale } from '@/i18n';
-import { publications, publicationLabels, publicationDate } from '@/lib/publications';
+import { publications, publicationLabels } from '@/lib/publications';
 
 interface PageProps { params: { locale: string } }
 
@@ -27,14 +28,11 @@ export default function PublicationsPage({ params }: PageProps) {
         <h1>{labels.title}</h1>
         <p>{labels.description}</p>
       </header>
-      <div className="publication-list">
-        {publications.map((publication) => <article key={publication.slug} className="publication-entry">
-          <p className="publication-meta"><time dateTime={publication.date}>{publicationDate(publication.date, locale)}</time></p>
-          <h2><a href={`/${locale}/publications/${publication.slug}/`}>{publication.title[locale]}</a></h2>
-          <p>{publication.summary[locale]}</p>
-          <a className="publication-read" href={`/${locale}/publications/${publication.slug}/`}>{labels.read} <span aria-hidden="true">↗</span></a>
-        </article>)}
-      </div>
+      <PublicationCatalog locale={locale} readLabel={labels.read} originals={publications.map(article => ({
+        slug: article.slug, date: article.date, tags: article.tags,
+        title: article.title[locale], summary: article.summary[locale],
+      }))} />
+
     </div>
   </main>;
 }

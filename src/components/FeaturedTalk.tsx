@@ -8,15 +8,15 @@ export default function FeaturedTalk({ locale }: { locale: Locale }) {
   return (
     <a className="content-card featured-talk" href={href}>
       <div className="content-card-meta">
-        <span className="content-card-type">{locale === 'es' ? 'Última charla' : 'Latest talk'}</span>
+        <span className="content-card-type">{locale === 'es' ? 'Última charla' : locale === 'pt' ? 'Última palestra' : 'Latest talk'}</span>
         <time dateTime={talk.date}>{talkDate(talk.date, locale)}</time>
       </div>
       <h3 lang={talk.titleLanguage}>{talk.title}</h3>
-      <p className="content-card-description">{talk.event}</p>
+      <p className="content-card-description">{talk.eventTranslations?.[locale] ?? talk.event}</p>
       <span className="work-card-link">
         {talk.links.slides
-          ? (locale === 'es' ? 'Ver presentación' : 'View slides')
-          : (locale === 'es' ? 'Ver charla' : 'View talk')} <span aria-hidden="true">→</span>
+          ? (locale === 'es' ? 'Ver presentación' : locale === 'pt' ? 'Ver apresentação' : 'View slides')
+          : (locale === 'es' ? 'Ver charla' : locale === 'pt' ? 'Ver palestra' : 'View talk')} <span aria-hidden="true">→</span>
       </span>
     </a>
   );
