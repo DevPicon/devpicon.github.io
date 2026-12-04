@@ -20,7 +20,7 @@
     "name": "Armando Picón",
     "role": "Tech Lead · Senior Mobile Developer",
     "description": "Passionate about creating exceptional mobile experiences and leading technical teams that ship resilient, scalable products.",
-    "availability": "🟢 Open to new Tech Lead / Senior Mobile roles.",
+    "availability": "Open to new Tech Lead / Senior Mobile roles.",
     "cta": {
       "contact": "Let's talk",
       "projects": "View projects"
@@ -30,11 +30,11 @@
     "sectionLabel": "Now",
     "title": "What I'm building right now",
     "explore": "Explore project",
-    "aiLabsTitle": "🧠 On-Device AI Labs",
+    "aiLabsTitle": "On-Device AI Labs",
     "aiLabsDesc": "Benchmarking and implementing local AI models on mobile. Exploring Model Context Protocol (MCP) and on-device execution to reduce latency and protect user privacy.",
-    "sslTitle": "🔒 SSL Pinning Hands-on",
+    "sslTitle": "SSL Pinning Hands-on",
     "sslDesc": "A practical implementation guide and playground for securing mobile network communications against man-in-the-middle attacks.",
-    "kmpTitle": "🧩 Kotlin Multiplatform",
+    "kmpTitle": "Kotlin Multiplatform",
     "kmpDesc": "Continuously adapting architectures to share business logic seamlessly across platforms without compromising native performance."
   },
   "latestContent": {
@@ -179,7 +179,7 @@
       "greeting": "Hi, I'm",
       "name": "Armando",
       "description": "I build Android, Kotlin Multiplatform and local AI systems. I care about what it takes to work beyond the demo: offline, with low latency, and with data under your control.",
-      "availability": "🟢 Open to new Tech Lead / Senior Mobile roles.",
+      "availability": "Open to new Tech Lead / Senior Mobile roles.",
       "scrollLabel": "Scroll to content",
       "roles": {
         "seniorMobileDev": "Senior Mobile Developer",
@@ -196,13 +196,6 @@
       "podcast": "Latest Podcast",
       "blog": "Latest Article",
       "note": "Most of my content is in Spanish, though I occasionally write in English."
-    },
-    "dateFormats": {
-      "today": "Today",
-      "yesterday": "Yesterday",
-      "daysAgo": "{days} days ago",
-      "weeksAgo": "{weeks} weeks ago",
-      "monthsAgo": "{months} months ago"
     }
   },
   "metadata": {

@@ -58,13 +58,7 @@ export function talkGroupsForMonth(month: string): TalkAppearance[][] {
   return Array.from(groups.values());
 }
 
-export function talkDate(date: string, locale: Locale): string {
-  const [year, month, day] = date.split('-');
-  if (!month) return year;
-  return new Intl.DateTimeFormat(locale, {
-    year: 'numeric', month: 'long', ...(day ? { day: 'numeric' as const } : {}), timeZone: 'UTC',
-  }).format(new Date(`${year}-${month}-${day || '01'}T12:00:00Z`));
-}
+export { displayDate as talkDate } from './display-date';
 
 export function talksUrl(locale: Locale): string {
   return `https://picon.dev/${locale}/talks/`;

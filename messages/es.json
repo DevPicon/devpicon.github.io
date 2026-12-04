@@ -20,7 +20,7 @@
     "name": "Armando Picón",
     "role": "Tech Lead · Senior Mobile Developer",
     "description": "Apasionado por crear experiencias móviles excepcionales y liderar equipos técnicos que construyen productos robustos y escalables.",
-    "availability": "🟢 Abierto a nuevos roles Tech Lead / Senior Mobile.",
+    "availability": "Abierto a nuevos roles Tech Lead / Senior Mobile.",
     "cta": {
       "contact": "Hablemos",
       "projects": "Ver proyectos"
@@ -30,11 +30,11 @@
     "sectionLabel": "Ahora",
     "title": "En qué estoy trabajando ahora",
     "explore": "Explorar proyecto",
-    "aiLabsTitle": "🧠 On-Device AI Labs",
+    "aiLabsTitle": "On-Device AI Labs",
     "aiLabsDesc": "Benchmarking e implementación de modelos de IA locales en mobile. Explorando Model Context Protocol (MCP) y ejecución on-device para reducir latencia y proteger la privacidad del usuario.",
-    "sslTitle": "🔒 SSL Pinning Hands-on",
+    "sslTitle": "SSL Pinning Hands-on",
     "sslDesc": "Una guía práctica de implementación y playground para asegurar comunicaciones de red mobile contra ataques man-in-the-middle.",
-    "kmpTitle": "🧩 Kotlin Multiplatform",
+    "kmpTitle": "Kotlin Multiplatform",
     "kmpDesc": "Adaptando continuamente arquitecturas para compartir lógica de negocio entre plataformas sin comprometer el rendimiento nativo."
   },
   "latestContent": {
@@ -179,7 +179,7 @@
       "greeting": "Hola, soy",
       "name": "Armando",
       "description": "Construyo sistemas Android, Kotlin Multiplatform e IA local. Me interesa que funcionen fuera de la demo: sin red, con latencia baja y control sobre los datos.",
-      "availability": "🟢 Abierto a nuevos roles Tech Lead / Senior Mobile.",
+      "availability": "Abierto a nuevos roles Tech Lead / Senior Mobile.",
       "scrollLabel": "Scroll to content",
       "roles": {
         "seniorMobileDev": "Senior Mobile Developer",
@@ -195,13 +195,6 @@
       "video": "Último Video",
       "podcast": "Último Podcast",
       "blog": "Último Blog"
-    },
-    "dateFormats": {
-      "today": "Hoy",
-      "yesterday": "Ayer",
-      "daysAgo": "Hace {days} días",
-      "weeksAgo": "Hace {weeks} semanas",
-      "monthsAgo": "Hace {months} meses"
     }
   },
   "metadata": {

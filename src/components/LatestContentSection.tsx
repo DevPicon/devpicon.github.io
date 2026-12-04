@@ -1,5 +1,3 @@
-'use client';
-
 import ContentCard from './ContentCard';
 import { useTranslations, useLocale } from 'next-intl';
 
@@ -29,22 +27,10 @@ interface ContentData {
 
 interface LatestContentSectionProps {
   contentData: ContentData;
+  children: React.ReactNode;
 }
 
-function formatDate(dateString: string, locale: string, t: (key: string, values?: Record<string, string | number>) => string): string {
-  const date = new Date(dateString);
-  const now = new Date();
-  const diffTime = Math.abs(now.getTime() - date.getTime());
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-  if (diffDays === 0) return t('home.dateFormats.today');
-  if (diffDays === 1) return t('home.dateFormats.yesterday');
-  if (diffDays < 7) return t('home.dateFormats.daysAgo', { days: diffDays });
-  if (diffDays < 30) return t('home.dateFormats.weeksAgo', { weeks: Math.floor(diffDays / 7) });
-  return t('home.dateFormats.monthsAgo', { months: Math.floor(diffDays / 30) });
-}
-
-export default function LatestContentSection({ contentData }: LatestContentSectionProps) {
+export default function LatestContentSection({ contentData, children }: LatestContentSectionProps) {
   const t = useTranslations();
   const locale = useLocale();
   const { videos, podcast, blog } = contentData;
@@ -68,6 +54,7 @@ export default function LatestContentSection({ contentData }: LatestContentSecti
         )}
 
         <div className="latest-grid">
+          {children}
           {videos.map((video, index) => (
             <ContentCard
               key={`video-${index}`}
@@ -75,7 +62,7 @@ export default function LatestContentSection({ contentData }: LatestContentSecti
               title={video.title}
               description={video.description}
               url={video.url}
-              date={formatDate(video.date, locale, t)}
+              date={video.date}
               image={video.image}
             />
           ))}
@@ -85,7 +72,7 @@ export default function LatestContentSection({ contentData }: LatestContentSecti
             title={podcast.title}
             description={podcast.description}
             url={podcast.url}
-            date={formatDate(podcast.date, locale, t)}
+            date={podcast.date}
             image={podcast.image}
           />
 
@@ -94,7 +81,7 @@ export default function LatestContentSection({ contentData }: LatestContentSecti
             title={blog.title}
             description={blog.description}
             url={blog.url}
-            date={formatDate(blog.date, locale, t)}
+            date={blog.date}
             image={blog.image}
           />
         </div>
