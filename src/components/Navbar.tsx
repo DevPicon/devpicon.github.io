@@ -16,6 +16,8 @@ export default function Navbar() {
   const router = useRouter();
   const pathname = usePathname();
 
+  const currentPath = pathname.replace(/\/$/, '');
+
   const homeLink = { label: t('home'), href: '/' + locale };
   const contactLink = { label: t('contact'), href: '/' + locale + '/contact' };
   const sectionLinks = [
@@ -59,7 +61,7 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                aria-current={pathname === link.href ? 'page' : undefined}
+                aria-current={currentPath === link.href ? 'page' : undefined}
                 className="site-nav-link"
               >
                 {link.label}
@@ -112,7 +114,7 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                aria-current={pathname === link.href ? 'page' : undefined}
+                aria-current={currentPath === link.href ? 'page' : undefined}
                 onClick={() => setIsMenuOpen(false)}
                 className="mobile-nav-link"
               >
