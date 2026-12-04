@@ -59,8 +59,10 @@ jobs:
             🤖 Automated update via GitHub Actions
 
             Co-Authored-By: Armando Picón <tech.a.picon@gmail.com>
-          branch: auto-update-content
-          delete-branch: true
+          # Rama única por ejecución: el ruleset del repo bloquea force-push y borrado de ramas,
+          # así que reutilizar una rama fija hace fallar las ejecuciones siguientes.
+          branch: auto-update-content-${{ github.run_id }}
+          base: master
           title: "🤖 Auto-update: Latest content from YouTube, Dev.to, and Medium"
           body: |
             ## 📊 Automated Content Update
