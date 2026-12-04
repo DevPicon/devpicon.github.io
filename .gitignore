@@ -43,3 +43,11 @@ Gemfile.lock
 
 # Temporary files
 tmp_init/
+
+# Local AI assistant instructions and session notes
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+SESSION_SUMMARY_*.md
+.github/copilot-instructions.md
+.github/instructions/*.instructions.md
