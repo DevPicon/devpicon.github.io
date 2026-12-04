@@ -86,13 +86,13 @@ export default function AppsPage({ params }: PageProps) {
   const labels = copy[locale];
 
   return (
-    <main className="min-h-screen bg-white dark:bg-[#0b0f19]" lang={locale}>
-      <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+    <main className="apps-page" lang={locale}>
+      <div className="apps-index">
         <header className="mb-10">
-          <h1 className="mb-4 text-4xl font-bold text-gray-900 dark:text-gray-100 md:text-5xl">
+          <h1 className="mb-4 text-4xl font-bold md:text-5xl">
             {labels.title}
           </h1>
-          <p className="text-lg text-gray-700 dark:text-gray-300">{labels.description}</p>
+          <p className="text-lg text-[var(--site-muted)]">{labels.description}</p>
         </header>
         <div className="grid gap-6 sm:grid-cols-2">
           {labels.apps.map((app) => (
@@ -100,13 +100,13 @@ export default function AppsPage({ params }: PageProps) {
               key={app.id}
               id={app.id}
               aria-labelledby={`app-${app.id}`}
-              className="scroll-mt-24 rounded-2xl border border-gray-200 p-6 dark:border-gray-800"
+              className="scroll-mt-24 rounded-2xl border border-[var(--site-line)] bg-[var(--site-panel)] p-6"
             >
-              <p className="mb-2 text-sm font-medium text-gray-600 dark:text-gray-400">{app.platforms}</p>
-              <h2 id={`app-${app.id}`} className="mb-3 text-2xl font-bold text-gray-900 dark:text-gray-100">
+              <p className="mb-2 text-sm font-medium text-[var(--site-muted)]">{app.platforms}</p>
+              <h2 id={`app-${app.id}`} className="mb-3 text-2xl font-bold">
                 {app.name}
               </h2>
-              <p className="mb-5 text-gray-700 dark:text-gray-300">{app.description}</p>
+              <p className="mb-5 text-[var(--site-muted)]">{app.description}</p>
               <div className="mb-5 grid grid-cols-2 items-start gap-2">
                 {app.screenshots.map(({ file, alt }) => (
                   <a key={file} href={`/images/apps/${file}.webp`}>
@@ -115,29 +115,29 @@ export default function AppsPage({ params }: PageProps) {
                   </a>
                 ))}
               </div>
-              <h3 className="mb-2 font-semibold text-gray-900 dark:text-gray-100">{labels.notes}</h3>
-              <ul className="mb-5 list-disc space-y-2 pl-5 text-gray-700 dark:text-gray-300">
+              <h3 className="mb-2 font-semibold">{labels.notes}</h3>
+              <ul className="mb-5 list-disc space-y-2 pl-5 text-[var(--site-muted)]">
                 {app.notes.map((note) => <li key={note}>{note}</li>)}
               </ul>
               <a
                 href={`/${locale}/privacy/${app.id}/`}
                 aria-label={`${labels.privacy} · ${app.name}`}
-                className="font-semibold text-indigo-700 underline underline-offset-4 dark:text-indigo-300"
+                className="font-semibold text-[var(--site-accent-soft)] underline underline-offset-4"
               >
                 {labels.privacy}
               </a>
             </article>
           ))}
         </div>
-        <article className="mt-6 rounded-2xl border border-gray-200 p-6 dark:border-gray-800">
-          <p className="mb-2 text-sm text-gray-600 dark:text-gray-400">macOS</p>
+        <article className="mt-6 rounded-2xl border border-[var(--site-line)] bg-[var(--site-panel)] p-6">
+          <p className="mb-2 text-sm text-[var(--site-muted)]">macOS</p>
           <h2 className="mb-3 text-2xl font-bold">Emulator Hub for Android</h2>
           <p className="mb-5">{locale === 'es'
             ? 'Crea, inicia y administra emuladores Android desde tu Mac.'
             : 'Create, launch and manage Android emulators on your Mac.'}</p>
           <Image src="/android-emulator-hub/assets/hub-foldable.webp" width={2400} height={1600}
             className="mb-4 h-auto w-full rounded-lg" alt={locale === 'es' ? 'Emulator Hub con un emulador plegable' : 'Emulator Hub with a foldable emulator'} />
-          <a className="font-semibold text-indigo-700 underline underline-offset-4 dark:text-indigo-300"
+          <a className="font-semibold text-[var(--site-accent-soft)] underline underline-offset-4"
             href={locale === 'es' ? '/android-emulator-hub/' : '/android-emulator-hub/en/'}>
             {locale === 'es' ? 'Ver versión en desarrollo' : 'View preview'}
           </a>

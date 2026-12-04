@@ -8,9 +8,13 @@ import AnimatedText from '@/components/AnimatedText';
 
 const brandPhrases = ['Developer', 'Mobile', 'Applied AI'];
 
+function applyTheme(dark: boolean) {
+  document.documentElement.classList.toggle('dark', dark);
+  document.documentElement.classList.toggle('light', !dark);
+}
+
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(true);
   const t = useTranslations('nav');
   const locale = useLocale();
   const router = useRouter();
@@ -31,19 +35,27 @@ export default function Navbar() {
   const navLinks = [homeLink, ...sectionLinks, contactLink];
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme');
-    const shouldBeDark = savedTheme !== 'light';
-    setIsDarkMode(shouldBeDark);
-    document.documentElement.classList.toggle('dark', shouldBeDark);
-    document.documentElement.classList.toggle('light', !shouldBeDark);
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    function syncTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem('theme'); } catch { return; }
+      applyTheme(saved === 'light' || saved === 'dark' ? saved === 'dark' : system.matches);
+    }
+    function onStorage(event: StorageEvent) {
+      if (event.key === 'theme' || event.key === null) syncTheme();
+    }
+    system.addEventListener('change', syncTheme);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      system.removeEventListener('change', syncTheme);
+      window.removeEventListener('storage', onStorage);
+    };
   }, []);
 
   const toggleTheme = () => {
-    const newMode = !isDarkMode;
-    setIsDarkMode(newMode);
-    document.documentElement.classList.toggle('dark', newMode);
-    document.documentElement.classList.toggle('light', !newMode);
-    localStorage.setItem('theme', newMode ? 'dark' : 'light');
+    const dark = !document.documentElement.classList.contains('dark');
+    applyTheme(dark);
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch { /* Session-only choice. */ }
   };
 
   const toggleLanguage = () => {
@@ -101,9 +113,9 @@ export default function Navbar() {
           <button
             onClick={toggleTheme}
             className="nav-icon-button theme-button"
-            aria-label={isDarkMode ? t('switchToLight') : t('switchToDark')}
           >
-            {isDarkMode ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
+            <span className="hidden dark:block"><Sun size={17} aria-hidden="true" /><span className="sr-only">{t('switchToLight')}</span></span>
+            <span className="block dark:hidden"><Moon size={17} aria-hidden="true" /><span className="sr-only">{t('switchToDark')}</span></span>
           </button>
         </div>
 
