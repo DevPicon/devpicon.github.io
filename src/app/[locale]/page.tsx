@@ -1,3 +1,5 @@
+import type { Locale } from '@/i18n';
+import { siteMetadata } from '@/lib/site-metadata';
 import HeroSection from "@/components/HeroSection";
 import LatestContentSection from "@/components/LatestContentSection";
 import contentData from "@/data/content.json";
@@ -9,14 +11,11 @@ interface FocusCard {
   href?: string;
 }
 
-export async function generateMetadata({ params }: { params: { locale: string } }) {
+export async function generateMetadata({ params }: { params: { locale: Locale } }) {
   const { locale } = params;
   const t = await getTranslations({ locale, namespace: 'metadata.home' });
 
-  return {
-    title: t('title'),
-    description: t('description'),
-  };
+  return siteMetadata(locale, '', t('title'), t('description'));
 }
 
 export default async function Home({ params }: { params: { locale: string } }) {
@@ -44,6 +43,12 @@ export default async function Home({ params }: { params: { locale: string } }) {
 
   return (
     <main className="home-page">
+      <noscript>
+        <a className="block px-6 py-3 underline" href={locale === 'es' ? '/en/' : '/es/'}
+          lang={locale === 'es' ? 'en' : 'es'}>
+          {locale === 'es' ? 'English' : 'Español'}
+        </a>
+      </noscript>
       <HeroSection />
       <LatestContentSection contentData={contentData.latestContent} />
       <section id="focus" className="work-section">

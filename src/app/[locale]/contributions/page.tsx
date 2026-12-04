@@ -1,6 +1,8 @@
 import { unstable_setRequestLocale } from 'next-intl/server';
 
-export const metadata = { robots: { index: false } };
+export function generateMetadata({ params: { locale } }: { params: { locale: string } }) {
+  return { robots: { index: false }, alternates: { canonical: `https://picon.dev/${locale}/talks/` } };
+}
 
 export default function ContributionsPage({ params: { locale } }: { params: { locale: string } }) {
   unstable_setRequestLocale(locale);

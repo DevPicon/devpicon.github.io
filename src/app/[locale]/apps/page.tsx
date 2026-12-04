@@ -1,3 +1,4 @@
+import { siteMetadata } from '@/lib/site-metadata';
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -76,17 +77,7 @@ function getLocale(locale: string): Locale {
 
 export function generateMetadata({ params }: PageProps): Metadata {
   const locale = getLocale(params.locale);
-  return {
-    title: 'Apps | Armando Picón',
-    description: copy[locale].description,
-    alternates: {
-      canonical: `https://picon.dev/${locale}/apps/`,
-      languages: {
-        es: 'https://picon.dev/es/apps/',
-        en: 'https://picon.dev/en/apps/',
-      },
-    },
-  };
+  return siteMetadata(locale, 'apps/', 'Apps | Armando Picón', copy[locale].description);
 }
 
 export default function AppsPage({ params }: PageProps) {

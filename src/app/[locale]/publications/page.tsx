@@ -1,8 +1,9 @@
+import { siteMetadata } from '@/lib/site-metadata';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { unstable_setRequestLocale } from 'next-intl/server';
 import { locales, Locale } from '@/i18n';
-import { publications, publicationLabels, publicationDate, publicationUrl } from '@/lib/publications';
+import { publications, publicationLabels, publicationDate } from '@/lib/publications';
 
 interface PageProps { params: { locale: string } }
 
@@ -10,14 +11,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
   if (!locales.includes(params.locale as Locale)) notFound();
   const locale = params.locale as Locale;
   const labels = publicationLabels[locale];
-  return {
-    title: `${labels.title} | Armando Picón`,
-    description: labels.description,
-    alternates: {
-      canonical: publicationUrl(locale),
-      languages: { es: publicationUrl('es'), en: publicationUrl('en') },
-    },
-  };
+  return siteMetadata(locale, 'publications/', `${labels.title} | Armando Picón`, labels.description);
 }
 
 export default function PublicationsPage({ params }: PageProps) {
