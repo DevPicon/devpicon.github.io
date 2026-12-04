@@ -9,7 +9,7 @@ Built with Next.js 14, TypeScript and Tailwind CSS, exported as a static site an
 - **Framework**: Next.js 14 (App Router, static export)
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS and CSS custom properties
-- **i18n**: next-intl, Spanish (default) and English
+- **i18n**: next-intl, Spanish and English. The root URL selects Spanish when the browser language starts with `es` and English otherwise.
 - **Animations**: Framer Motion
 - **Icons**: Lucide React
 - **Tests**: Jest and Testing Library
