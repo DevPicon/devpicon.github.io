@@ -12,6 +12,7 @@ export default function RootPage() {
       <nav className="flex gap-6 underline" aria-label="Idioma / Language">
         <a href="/es/" lang="es" hrefLang="es">Español</a>
         <a href="/en/" lang="en" hrefLang="en">English</a>
+        <a href="/pt/" lang="pt" hrefLang="pt">Português</a>
       </nav>
       <PreferredLanguageRedirect />
       <noscript><meta httpEquiv="refresh" content="0;url=/es/" /></noscript>

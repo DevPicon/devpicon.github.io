@@ -15,6 +15,17 @@ export const contentDocumentPaths: Record<ContentDocument, string> = {
 };
 
 export const contentLabels = {
+  pt: {
+    "updated": "Versão de 24 de novembro de 2026",
+    "overview": "Sobre a integração",
+    "privacy": "Política de privacidade",
+    "terms": "Termos de serviço",
+    "contact": "Contato",
+    "contactBody": "Operador: Armando Picón (DevPicon). Para perguntas, revogação de acesso ou pedidos de dados:",
+    "sources": "Serviços e documentação relacionados",
+    "websitePrivacy": "Privacidade do picon.dev",
+    "navigation": "Documentos do DevPicon Content"
+  },
   es: {
     updated: 'Versión del 24 de noviembre de 2026',
     overview: 'Sobre la integración',
@@ -40,6 +51,166 @@ export const contentLabels = {
 } satisfies Record<Locale, Record<string, string>>;
 
 export const contentDocuments: Record<Locale, Record<ContentDocument, DocumentCopy>> = {
+  pt: {
+    "overview": {
+      "title": "DevPicon Content",
+      "description": "Informações sobre a integração experimental do TikTok e o fluxo de trabalho editorial interno da DevPicon.",
+      "sections": [
+        {
+          "title": "Finalidade e operador",
+          "paragraphs": [
+            "DevPicon Content é a integração com o TikTok que Armando Picón está preparando para seu fluxo editorial. Ela permite consultar dados de contas autorizadas e preparar o envio de conteúdo original com o Composio e ferramentas de IA.",
+            "É uma ferramenta interna sendo configurada. Este site publica suas informações e documentos; não oferece registro público, conexão de conta ou um painel editorial."
+          ]
+        },
+        {
+          "title": "Estado de integração",
+          "paragraphs": [
+            "O sandbox está configurado e a conexão @devpicon através do Composio foi validada pela leitura de informações de perfil e estatísticas. O Direct Post está habilitado apenas no sandbox; não foram realizados uploads ou publicações durante a validação. Esta integração não tem aprovação de produção ou capacidade de publicação pública verificada.",
+            "As conexões independentes do operador com Instagram, YouTube e LinkedIn não constituem autorização do TikTok. Estes documentos abrangem o DevPicon Content e sua integração com o TikTok."
+          ]
+        },
+        {
+          "title": "Fluxo de trabalho previsto",
+          "paragraphs": [
+            "O titular da conta autoriza o acesso no TikTok; Composio gerencia a conexão e executa solicitações permitidas. O fluxo de trabalho pode recuperar detalhes do perfil, estatísticas e vídeos públicos para relatórios, ou enviar material selecionado pelo operador como um rascunho quando essa função estiver habilitada e autorizada.",
+            "Conectar uma conta não autoriza a publicação de uma peça. O operador analisa o conteúdo, seus direitos e destino antes de solicitar a publicação."
+          ]
+        },
+        {
+          "title": "Limitações do TikTok",
+          "paragraphs": [
+            "O uso do sandbox não equivale à aprovação para produção. As regras de revisão de aplicativos do TikTok excluem aplicativos privados ou de uso pessoal, e suas regras de Direct Post excluem utilitários destinados apenas a publicar em contas gerenciadas pelo desenvolvedor ou sua equipe. Este fluxo de trabalho interno não é apresentado como um produto público para contornar esses limites.",
+            "Essas páginas legais documentam o uso pretendido; elas não garantem acesso, aprovação, cotas ou disponibilidade de API."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Política de privacidade do DevPicon Content",
+      "description": "Dados, provedores, retenção e opções de controle na integração do DevPicon Content com o TikTok.",
+      "sections": [
+        {
+          "title": "1. Operador e âmbito de aplicação",
+          "paragraphs": [
+            "Armando Picón (DevPicon) opera esta integração experimental com o TikTok. Esta política descreve o processamento de dados dentro desse fluxo de trabalho. Não substitui a política geral de privacidade do picon.dev ou as políticas de outras conexões que o operador usa separadamente.",
+            "A integração é interna e não oferece cadastro público. A leitura do perfil e das estatísticas de @devpicon foi validada no sandbox. Não há aprovação para produção."
+          ]
+        },
+        {
+          "title": "2. Dados e permissões",
+          "paragraphs": [
+            "Sujeito a permissões concedidas pelo titular da conta e disponibilidade do TikTok, o fluxo de trabalho pode receber identificadores de conta, nome de exibição, avatar, link de perfil, biografia e status de verificação; contagens de seguidores, contas seguidas, curtidas e vídeos; e dados de vídeo públicos, como identificadores, títulos, links e métricas disponíveis.",
+            "A submissão de conteúdo usa o arquivo ou URL, texto e opções selecionadas pelo operador. Perfil básico, perfil estendido, estatísticas, lista de vídeo, rascunho de upload e permissões de publicação são solicitadas apenas para essas funções. Uma autorização disponível não significa que tenha sido exercida.",
+            "A autorização tem lugar no TikTok. Composio gerencia credenciais de conexão e renovação; o picon.dev não solicita sua senha do TikTok."
+          ]
+        },
+        {
+          "title": "3. Finalidades e autorização",
+          "paragraphs": [
+            "Os dados são usados para identificar a conta correta, preparar o conteúdo original, executar submissões expressamente solicitadas, verificar seu status, analisar o desempenho editorial e solucionar erros de integração. A conexão depende da autorização do titular da conta, que pode ser revogada.",
+            "Este fluxo de trabalho não se destina a vender dados, construir perfis publicitários de audiência, coletar mensagens privadas ou gerenciar contas sem autorização."
+          ]
+        },
+        {
+          "title": "4. Fornecedores e ferramentas de IA",
+          "paragraphs": [
+            "TikTok recebe solicitações de API e qualquer conteúdo submetido à sua plataforma. O Composio atua como intermediário técnico de autenticação e execução e pode reter dados e registros de conexão sob seus próprios termos e configuração da conta.",
+            "Quando o operador solicitar um relatório ou análise no Codex/ChatGPT ou em outra ferramenta de IA, os dados incluídos nas solicitações e respostas da ferramenta também podem ser processados e retidos por esse serviço. O fluxo de trabalho usa serviços na nuvem e não é descrito como processamento somente local.",
+            "Estes prestadores podem processar dados fora do país do operador ou do titular da conta. Suas próprias políticas e controles de conta governam seu processamento. Links de referência aparecem no final desta página."
+          ]
+        },
+        {
+          "title": "5. Retenção e cópias",
+          "paragraphs": [
+            "O fluxo de trabalho não tem mecanismo de exclusão automático próprio para relatórios ou conversas. Credenciais e logs do Composio, conversas com ferramentas de IA e publicações TikTok têm ciclos de retenção separados. A eliminação imediata ou um único período de retenção em todos os fornecedores não é prometida.",
+            "Relatórios ou arquivos exportados para armazenamento local ou outros serviços permanecem até que o operador os remova. O conteúdo deve se limitar ao necessário, e a retenção deve ser revisada. A revogação do acesso impede futuras solicitações autorizadas, mas não remove automaticamente relatórios históricos, exportações ou publicações existentes."
+          ]
+        },
+        {
+          "title": "6. Revogação, acesso e eliminação",
+          "paragraphs": [
+            "Você pode revogar o acesso através do aplicativo conectado ou configurações de permissão do TikTok e desconectar a conta no Composio. Para solicitar informações, correção ou remoção de cópias controladas pelo operador, use o contato abaixo e identifique a conta ou conteúdo afetado; não envie senhas ou tokens.",
+            "O operador verificará se o pedido provém do titular da conta e analisará cópias controladas, obrigações aplicáveis e limitações do prestador. Os dados retidos diretamente por TikTok, Composio ou pela ferramenta IA também podem exigir o uso de seus próprios controles ou canais de solicitação."
+          ]
+        },
+        {
+          "title": "7. Segurança e visitantes do site",
+          "paragraphs": [
+            "As credenciais não devem ser incluídas em repositórios, páginas públicas ou relatórios. Composio documenta criptografia das credenciais e gerenciamento OAuth dentro de sua infraestrutura; isso não garante segurança absoluta de todo o fluxo de trabalho.",
+            "Ler estas páginas não conecta contas de redes sociais. A política geral do site descreve a hospedagem do picon.dev, as preferências e os dados de análise."
+          ]
+        },
+        {
+          "title": "8. Alterações e menores",
+          "paragraphs": [
+            "A integração não é dirigida a menores e não oferece registro público. Alterações nas funções, permissões ou provedores serão refletidas nesta política com uma data atualizada antes de essas alterações serem usadas."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Termos de serviço do DevPicon Content",
+      "description": "Condições de acesso e uso para a integração experimental com o TikTok da DevPicon.",
+      "sections": [
+        {
+          "title": "1. Operador e serviço",
+          "paragraphs": [
+            "DevPicon Content é uma integração experimental operada por Armando Picón para seu fluxo de trabalho editorial interno. A integração é configurada com o TikTok for Developers, o Composio e ferramentas de IA. Estas páginas são informativas: não oferecem um serviço de assinatura, cadastro público ou um painel editorial.",
+            "Estes termos cobrem esta integração TikTok; eles não modificam os termos de outros serviços ou conexões independentes."
+          ]
+        },
+        {
+          "title": "2. Acesso autorizado",
+          "paragraphs": [
+            "Apenas um titular de conta ou uma pessoa suficientemente autorizada pode conectar uma conta e solicitar operações sobre ela. O uso deve respeitar estes termos, os termos TikTok e Composio e as regras aplicáveis. Nenhuma permissão da API autoriza ações fora do pedido do titular da conta.",
+            "Senhas e segredos não devem ser compartilhados em relatórios. Contas, conteúdo ou dados não devem ser usados sem autorização."
+          ]
+        },
+        {
+          "title": "3. Revisão e publicação",
+          "paragraphs": [
+            "O operador deve revisar cada conteúdo, seu texto, conta de destino e opções de visibilidade antes de solicitar submissão ou publicação. Conectar uma conta ou gerar um rascunho não aprova a publicação.",
+            "A IA pode produzir erros e as métricas podem apresentar atraso ou ter alcance limitado. O operador deve verificar os resultados antes de tomar decisões ou compartilhá-los. Entrega, programação exata, alcance e desempenho da publicação não são garantidos."
+          ]
+        },
+        {
+          "title": "4. Direitos e utilizações proibidas",
+          "paragraphs": [
+            "O titular da conta mantém os seus direitos no seu conteúdo. A submissão requer os direitos necessários para vídeo, imagens, voz, música e outros materiais, incluindo as permissões necessárias de outras pessoas.",
+            "Permissão para processar conteúdo é limitada às operações solicitadas e processamento técnico necessário pelos fornecedores. O fluxo de trabalho não deve ser usado para spam, personificação, extração de dados privados, evasão de permissão ou republicação de material sem direitos."
+          ]
+        },
+        {
+          "title": "5. Sandbox e serviços externos",
+          "paragraphs": [
+            "A conexão com o sandbox do TikTok foi validada pela leitura do perfil e das estatísticas. Não foram testados uploads nem publicações. O sandbox é um ambiente restrito de testes. Seu uso não equivale à aprovação para produção nem habilita, por si só, a publicação pública.",
+            "TikTok impõe requisitos de elegibilidade, revisão e uso que podem impedir este caso de uso interno. A publicação destes documentos não elimina esses requisitos. APIs e Composio podem alterar, suspender operações ou aplicar cotas ou retornar erros."
+          ]
+        },
+        {
+          "title": "6. Dados e desconexão",
+          "paragraphs": [
+            "O processamento de dados está descrito na política de privacidade do DevPicon Content. A autorização pode ser revogada no TikTok e a conexão pode ser desconectada no Composio.",
+            "A desconexão não remove conteúdo já publicado ou todas as cópias de relatórios e conversas. Use o contato nesta página para solicitar revisão ou remoção de cópias controladas pelo operador."
+          ]
+        },
+        {
+          "title": "7. Disponibilidade e responsabilidade",
+          "paragraphs": [
+            "A integração é experimental, sem compromisso com suporte contínuo, disponibilidade ou compatibilidade futura. O operador pode suspendê-la para corrigir erros, honrar uma revogação ou respeitar as restrições do provedor.",
+            "Estes termos não excluem direitos irrenunciáveis nem responsabilidades que não possam ser limitadas pela lei aplicável. Eles não estabelecem jurisdição exclusiva ou uma renúncia geral de direitos."
+          ]
+        },
+        {
+          "title": "8. Alterações e perguntas",
+          "paragraphs": [
+            "Alterações no escopo ou termos aparecerão nesta página com uma data atualizada antes da funcionalidade afetada ser usada. Você pode entrar em contato com o operador antes de autorizar uma operação ou solicitar a interrupção do uso da sua conta."
+          ]
+        }
+      ]
+    }
+  },
   es: {
     overview: {
       title: 'DevPicon Content',
@@ -111,7 +282,7 @@ export const contentDocuments: Record<Locale, Record<ContentDocument, DocumentCo
         },
         {
           title: '2. Acceso autorizado',
-          paragraphs: ['Solo el titular de una cuenta o una persona con autorización suficiente puede conectarla y solicitar operaciones sobre ella. El uso debe respetar estos términos, las condiciones de TikTok y Composio y las normas aplicables. Ningún permiso de la API autoriza actuaciones ajenas a la solicitud del titular.', 'No se debe compartir contraseñas o secretos en informes ni utilizar cuentas, contenido o datos sin autorización.'],
+          paragraphs: ['Solo el titular de una cuenta o una persona con autorización suficiente puede conectarla y solicitar operaciones sobre ella. El uso debe respetar estos términos, las condiciones de TikTok y Composio y las normas aplicables. Ningún permiso de la da API autoriza actuaciones ajenas a la solicitud del titular.', 'No se debe compartir contraseñas o secretos en informes ni utilizar cuentas, contenido o datos sin autorización.'],
         },
         {
           title: '3. Revisión y publicación',

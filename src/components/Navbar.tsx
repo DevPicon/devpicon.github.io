@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Languages, Menu, Moon, Sun, X } from 'lucide-react';
+import { locales, languageNames } from '@/locales';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { usePathname, useRouter } from 'next/navigation';
 
@@ -55,9 +56,8 @@ export default function Navbar() {
     try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch { /* Session-only choice. */ }
   };
 
-  const toggleLanguage = () => {
-    const newLocale = locale === 'es' ? 'en' : 'es';
-    router.push(pathname.replace('/' + locale, '/' + newLocale));
+  const changeLanguage = (language: string) => {
+    router.push(pathname.replace(/^\/[^/]+/, '/' + language) + window.location.search + window.location.hash);
   };
 
   return (
@@ -96,15 +96,10 @@ export default function Navbar() {
             {t('contact')}
             <span aria-hidden="true">↗</span>
           </a>
-          <button
-            onClick={toggleLanguage}
-            className="nav-icon-button language-button"
-            aria-label={locale === 'es' ? t('switchToEnglish') : t('switchToSpanish')}
-            title={locale === 'es' ? t('switchToEnglish') : t('switchToSpanish')}
-          >
-            <Languages size={17} aria-hidden="true" />
-            <span>{locale === 'es' ? 'EN' : 'ES'}</span>
-          </button>
+          <select className="language-select" aria-label={t('language')} value={locale}
+            onChange={(event) => changeLanguage(event.target.value)}>
+            {locales.map((code) => <option key={code} value={code} lang={code} aria-label={languageNames[code]}>{code.toUpperCase()}</option>)}
+          </select>
           <button
             onClick={toggleTheme}
             className="nav-icon-button theme-button"

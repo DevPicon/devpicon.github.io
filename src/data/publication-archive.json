@@ -1,0 +1,363 @@
+[
+  {
+    "title": "The conversation around software development is regressing with AI",
+    "language": "en",
+    "date": "2026-08-28",
+    "links": {
+      "DEV": "https://dev.to/devpicon/the-conversation-around-software-development-is-regressing-with-ai-4ook",
+      "Medium": "https://devpicon.medium.com/the-conversation-around-software-development-is-regressing-with-ai-b8ee8ded8ddc"
+    }
+  },
+  {
+    "title": "La conversación sobre desarrollo de software está involucionando con la IA",
+    "language": "es",
+    "date": "2026-08-28",
+    "links": {
+      "DEV": "https://dev.to/devpicon/la-conversacion-sobre-desarrollo-de-software-esta-involucionando-con-la-ia-1im9",
+      "Medium": "https://devpicon.medium.com/la-conversaci%C3%B3n-sobre-desarrollo-de-software-est%C3%A1-involucionando-con-la-ia-5ecab5712399"
+    }
+  },
+  {
+    "title": "🔐 Beyond SSL Pinning: mTLS, Backend Security & Real-World Mobile Architecture (Part 3)",
+    "language": "en",
+    "date": "2026-05-04",
+    "links": {
+      "DEV": "https://dev.to/devpicon/beyond-ssl-pinning-mtls-backend-security-real-world-mobile-architecture-part-3-oeb"
+    }
+  },
+  {
+    "title": "🔐 SSL Pinning in Mobile Apps: Android & iOS (Practical Guide + Trade-offs) - Part 2",
+    "language": "en",
+    "date": "2026-05-04",
+    "links": {
+      "DEV": "https://dev.to/devpicon/ssl-pinning-in-mobile-apps-android-ios-practical-guide-trade-offs-part-2-3p4m"
+    }
+  },
+  {
+    "title": "🔐 SSL Pinning in Mobile Apps: Android & iOS (Practical Guide + Trade-offs) - Part 1",
+    "language": "en",
+    "date": "2026-05-04",
+    "links": {
+      "DEV": "https://dev.to/devpicon/ssl-pinning-in-mobile-apps-android-ios-practical-guide-trade-offs-2pk2"
+    }
+  },
+  {
+    "title": "Gemma 4 E2B on Mobile: Android vs iOS Reality (1)",
+    "language": "en",
+    "date": "2026-05-04",
+    "links": {
+      "DEV": "https://dev.to/devpicon/gemma-4-e2b-on-mobile-android-vs-ios-reality-1-38lm"
+    }
+  },
+  {
+    "title": "[iOS] CocoaPods cheatsheet",
+    "language": "en",
+    "date": "2026-02-06",
+    "links": {
+      "DEV": "https://dev.to/devpicon/ios-cocoapods-cheatsheet-3j5b"
+    }
+  },
+  {
+    "title": "Delegation Pattern in Kotlin",
+    "language": "en",
+    "date": "2025-01-27",
+    "links": {
+      "Medium": "https://devpicon.medium.com/delegation-pattern-in-kotlin-c08b976995ca"
+    }
+  },
+  {
+    "title": "Android — Basics of Drawing in Compose (1)",
+    "language": "en",
+    "date": "2024-07-23",
+    "links": {
+      "Medium": "https://devpicon.medium.com/android-basics-of-drawing-in-compose-1-3f706e588cfa"
+    }
+  },
+  {
+    "title": "My honest opinion about Gemini in Android Studio",
+    "language": "en",
+    "date": "2024-05-20",
+    "links": {
+      "Medium": "https://devpicon.medium.com/gemini-in-android-studio-absolutely-better-than-the-former-studio-bot-f1f6a32f0718"
+    }
+  },
+  {
+    "title": "Gemini and Gemini in Android Studio: AI Powerhouses for Code",
+    "language": "en",
+    "date": "2024-05-20",
+    "links": {
+      "Medium": "https://devpicon.medium.com/gemini-and-gemini-in-android-studio-ai-powerhouses-for-code-861543610142"
+    }
+  },
+  {
+    "title": "Kotlin — Sealed classes vs Sealed interface",
+    "language": "en",
+    "date": "2024-03-19",
+    "links": {
+      "Medium": "https://devpicon.medium.com/kotlin-sealed-classes-vs-sealed-interface-68681f577b06"
+    }
+  },
+  {
+    "title": "Android - Scalable dependency management with version catalogs",
+    "language": "en",
+    "date": "2023-12-13",
+    "links": {
+      "DEV": "https://dev.to/devpicon/scalable-dependency-management-with-version-catalog-47lj",
+      "Medium": "https://devpicon.medium.com/scalable-dependency-management-with-version-catalog-4a0cbf5d5859"
+    }
+  },
+  {
+    "title": "Android — A consideration about Transitioning from Views to Compose",
+    "language": "en",
+    "date": "2022-03-12",
+    "links": {
+      "Medium": "https://devpicon.medium.com/android-a-consideration-about-transitioning-from-views-to-compose-2c03c6eeedd9"
+    }
+  },
+  {
+    "title": "Demystifying Clean Architecture",
+    "language": "en",
+    "date": "2022-02-01",
+    "links": {
+      "Medium": "https://devpicon.medium.com/demystifying-clean-architecture-1cf744a3692e"
+    }
+  },
+  {
+    "title": "Android - Desmitificando Clean Architecture",
+    "language": "es",
+    "date": "2021-12-30",
+    "links": {
+      "DEV": "https://dev.to/devpicon/android-desmitificando-clean-architecture-33m6",
+      "Medium": "https://medium.com/kotlin-dev-reactor/android-desmitificando-clean-architecture-2d0ed6aa2de6"
+    }
+  },
+  {
+    "title": "Kotlin - Scope Functions (let, with, run, apply & also)",
+    "language": "es",
+    "date": "2021-02-22",
+    "links": {
+      "DEV": "https://dev.to/devpicon/kotlin-scoped-functions-let-with-run-apply-also-dhp"
+    }
+  },
+  {
+    "title": "¿Qué nos dejó el 2020 y que nos traerá el 2021?",
+    "language": "es",
+    "date": "2021-01-01",
+    "links": {
+      "DEV": "https://dev.to/devpicon/que-nos-dejo-el-2020-y-que-nos-traera-el-2021-2kgp",
+      "Medium": "https://devpicon.medium.com/qué-nos-dejó-el-2020-y-que-nos-traerá-el-2021-a357a6e3151a"
+    }
+  },
+  {
+    "title": "Kotlin Coroutines 101 — Deferred",
+    "language": "es",
+    "date": "2020-05-18",
+    "links": {
+      "Medium": "https://medium.com/kotlin-dev-reactor/kotlin-coroutines-101-deferred-86e93b4dfbb8"
+    }
+  },
+  {
+    "title": "Kotlin Coroutines 101 — Jobs",
+    "language": "es",
+    "date": "2020-05-17",
+    "links": {
+      "DEV": "https://dev.to/devpicon/kotlin-coroutines-101-jobs-1d33",
+      "Medium": "https://medium.com/kotlin-dev-reactor/kotlin-coroutines-101-jobs-c4dea9e8200b"
+    }
+  },
+  {
+    "title": "Kotlin Coroutines on Android 101",
+    "language": "es",
+    "date": "2020-04-27",
+    "links": {
+      "DEV": "https://dev.to/devpicon/kotlin-coroutines-on-android-101-1ij"
+    }
+  },
+  {
+    "title": "Android — ¿Cómo evitar que los logs de tu app desaparezcan?",
+    "language": "es",
+    "date": "2019-09-30",
+    "links": {
+      "DEV": "https://dev.to/devpicon/android-como-evitar-que-los-logs-de-tu-app-desaparezcan-1p18",
+      "Medium": "https://medium.com/kotlin-dev-reactor/android-c%C3%B3mo-evitar-que-los-logs-de-tu-app-desaparezcan-c357aeface49"
+    }
+  },
+  {
+    "title": "Android — ¿Por qué no estás escribiendo tests? (1)",
+    "language": "es",
+    "date": "2019-08-19",
+    "links": {
+      "DEV": "https://dev.to/devpicon/android-por-que-no-estas-escribiendo-tests-1-4cll",
+      "Medium": "https://medium.com/kotlin-dev-reactor/android-por-qu%C3%A9-no-est%C3%A1s-escribiendo-tests-1-3d4548a5558a"
+    }
+  },
+  {
+    "title": "¿Qué nos dejó el Google I/O 2019?",
+    "language": "es",
+    "date": "2019-05-13",
+    "links": {
+      "DEV": "https://dev.to/devpicon/que-nos-dejo-el-google-i-o-2019-3k8i",
+      "Medium": "https://medium.com/kotlin-dev-reactor/qu%C3%A9-nos-dej%C3%B3-el-google-i-o-2019-df6ba34f082"
+    }
+  },
+  {
+    "title": "Android — Explorando ConstraintLayout (2)",
+    "language": "es",
+    "date": "2019-04-20",
+    "links": {
+      "DEV": "https://dev.to/devpicon/android-explorando-constraintlayout-2-526m",
+      "Medium": "https://medium.com/droid-latam/android-explorando-constraintlayout-2-986fa5fee49a"
+    }
+  },
+  {
+    "title": "Android — Explorando ConstraintLayout (1)",
+    "language": "es",
+    "date": "2019-02-10",
+    "links": {
+      "DEV": "https://dev.to/devpicon/android-explorando-constraintlayout-1-4hng",
+      "Medium": "https://medium.com/droid-latam/android-explorando-constraintlayout-1-4f39beef9f82"
+    }
+  },
+  {
+    "title": "Desde nuestras clases hasta nuestro APK",
+    "language": "es",
+    "date": "2018-07-18",
+    "links": {
+      "DEV": "https://dev.to/devpicon/desde-nuestras-clases-hasta-nuestro-apk-2g9",
+      "Medium": "https://medium.com/kotlin-dev-reactor/desde-nuestras-clases-hasta-nuestro-apk-e1b38f142f5c"
+    }
+  },
+  {
+    "title": "Room — Un Vistazo a los ‘Android Architecture Components’",
+    "language": "es",
+    "date": "2017-10-16",
+    "links": {
+      "DEV": "https://dev.to/devpicon/room-un-vistazo-a-los-android-architecture-components-3jk0",
+      "Medium": "https://medium.com/kotlin-dev-reactor/room-un-vistazo-a-los-android-architecture-components-fa8a64c19cd4"
+    }
+  },
+  {
+    "title": "Operadores de desplazamiento",
+    "language": "es",
+    "date": "2017-10-10",
+    "links": {
+      "Medium": "https://devpicon.medium.com/operadores-de-desplazamiento-209400d9a15d"
+    }
+  },
+  {
+    "title": "Kotlin - ¿Funciones como operadores aritméticos? Sí, con Infix functions",
+    "language": "es",
+    "date": "2017-05-26",
+    "links": {
+      "DEV": "https://dev.to/devpicon/kotlin-funciones-como-operadores-aritmeticos-si-con-infix-functions-2h7",
+      "Medium": "https://medium.com/kotlin-dev-reactor/kotlin-funciones-como-operadores-aritm%C3%A9ticos-s%C3%AD-con-infix-functions-b00d4ca9817"
+    }
+  },
+  {
+    "title": "Kotlin —Aprovechando mejor @Kotlin",
+    "language": "es",
+    "date": "2017-05-20",
+    "links": {
+      "DEV": "https://dev.to/devpicon/kotlin-aprovechando-mejor-kotlin-l3g",
+      "Medium": "https://medium.com/kotlin-dev-reactor/kotlin-aprovechando-mejor-kotlin-ace9c141287e"
+    }
+  },
+  {
+    "title": "Kotlin @ Google I/O: Soporte Oficial!",
+    "language": "es",
+    "date": "2017-05-17",
+    "links": {
+      "Medium": "https://medium.com/kotlin-dev-reactor/kotlin-google-i-o-soporte-oficial-a6894b42cd0"
+    }
+  },
+  {
+    "title": "Android/Kotlin — ¿Cómo instalar el plugin de Kotlin en Android Studio?",
+    "language": "es",
+    "date": "2017-05-13",
+    "links": {
+      "Medium": "https://medium.com/kotlin-dev-reactor/android-kotlin-c%C3%B3mo-instalar-el-plugin-de-kotlin-en-android-studio-94804248776"
+    }
+  },
+  {
+    "title": "GoogleProvider: Error logging in with Google. 12501 null",
+    "language": "es",
+    "date": "2017-02-10",
+    "links": {
+      "Medium": "https://devpicon.medium.com/googleprovider-error-logging-in-with-google-12501-null-713fde1651b5"
+    }
+  },
+  {
+    "title": "Algunas notas sobre Material Design para Android Devs",
+    "language": "es",
+    "date": "2016-07-25",
+    "links": {
+      "Medium": "https://medium.com/devacademy-stories/algunas-notas-sobre-material-design-para-android-devs-462d2ef16f79"
+    }
+  },
+  {
+    "title": "Android — Firebase Storage (1)",
+    "language": "es",
+    "date": "2016-07-22",
+    "links": {
+      "Medium": "https://medium.com/devacademy-stories/android-firebase-storage-1-c6f6a302b586"
+    }
+  },
+  {
+    "title": "Android — Firebase Authentication (1)",
+    "language": "es",
+    "date": "2016-06-30",
+    "links": {
+      "Medium": "https://medium.com/devacademy-stories/android-firebase-authentication-1-f9bddc02ad9d"
+    }
+  },
+  {
+    "title": "Android — Firebase Realtime Database (2)",
+    "language": "es",
+    "date": "2016-06-25",
+    "links": {
+      "Medium": "https://medium.com/devacademy-stories/android-firebase-realtime-database-2-346190816478"
+    }
+  },
+  {
+    "title": "Android — Firebase Realtime Database 101 (1)",
+    "language": "es",
+    "date": "2016-06-17",
+    "links": {
+      "Medium": "https://medium.com/devacademy-stories/android-firebase-realtime-database-101-1-5c48602172b0"
+    }
+  },
+  {
+    "title": "Android — Creando una lista simple con Kotlin",
+    "language": "es",
+    "date": "2016-04-25",
+    "links": {
+      "DEV": "https://dev.to/devpicon/android-creando-una-lista-simple-con-kotlin-22kg",
+      "Medium": "https://medium.com/kotlin-dev-reactor/android-creando-una-lista-simple-con-kotlin-71ceb4178513"
+    }
+  },
+  {
+    "title": "Android — Primeros Pasos con Kotlin (aka. Hola Mundo)",
+    "language": "es",
+    "date": "2016-04-20",
+    "links": {
+      "Medium": "https://medium.com/kotlin-dev-reactor/android-primeros-pasos-con-kotlin-aka-hola-mundo-a0273d9caa6e"
+    }
+  },
+  {
+    "title": "Android — Aprendiendo Kotlin para desarrollar Android apps",
+    "language": "es",
+    "date": "2016-04-10",
+    "links": {
+      "DEV": "https://dev.to/devpicon/android-aprendiendo-kotlin-para-desarrollar-android-apps-17e6",
+      "Medium": "https://medium.com/kotlin-dev-reactor/android-aprendiendo-a-desarrollar-usando-kotlin-283fe9956788"
+    }
+  },
+  {
+    "title": "Versionando aplicaciones Android",
+    "language": "es",
+    "date": "2016-03-11",
+    "links": {
+      "Medium": "https://devpicon.medium.com/versionando-aplicaciones-android-4a414106f2df"
+    }
+  }
+]

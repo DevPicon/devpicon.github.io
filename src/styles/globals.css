@@ -1776,3 +1776,25 @@ footer {
 
 .talk-practice a:hover { color: var(--site-ink); }
 .talk-resource-meta { display: block; margin-top: 0.2rem; color: var(--site-muted); font-size: 0.8125rem; line-height: 1.5; }
+
+.language-select {
+  background: var(--site-bg);
+  color: inherit;
+  border: 1px solid var(--site-line);
+  border-radius: 6px;
+  padding: 5px 2px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.publication-archive { margin-top: 3rem; }
+.publication-archive h2 { font: 2rem Georgia, serif; }
+.archive-years, .archive-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.archive-years { margin: 1rem 0 2rem; }
+.publication-archive a { color: var(--site-accent-soft); text-decoration: underline; text-underline-offset: .2em; }
+.publication-archive h3 { scroll-margin-top: 6rem; color: var(--site-accent-soft); font-size: 1.5rem; }
+.publication-archive li { padding: 1rem 0; border-bottom: 1px solid var(--site-line); }
+.publication-archive ul { margin-bottom: 2rem; }
+.publication-archive h4 { margin: .4rem 0; font: 1.35rem/1.35 Georgia, serif; }
+.publication-toolbar { flex-wrap: wrap; }

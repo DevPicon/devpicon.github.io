@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="es"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="64x64" href="/devpicon-black.png" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/png" sizes="64x64" href="/devpicon-white.png" media="(prefers-color-scheme: dark)">
@@ -10,6 +10,7 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden}
 body{background:var(--bg);color:var(--fg);font-family:Arial,"Helvetica Neue",Helvetica,sans-serif}
+#screen{position:fixed;inset:0;overflow:hidden;touch-action:pan-y pinch-zoom}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;overflow:hidden;background:var(--bg);color:var(--fg)}
 #stage.lt{--bg:#f7f4ee;--card:#ffffff;--card2:#ebe5d6;--ln:#d9d6cc;--fg:#14251f;--mu:#55635b;--ac:#14251f}
 .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
@@ -38,6 +39,7 @@ b{font-weight:700}
 .nav{position:fixed;right:12px;top:14px;display:flex;gap:6px;z-index:9;opacity:.35;transition:opacity .2s}.nav:hover{opacity:1}
 .nav button{background:#163027;color:#f4f1e8;border:1px solid #2b4a3f;border-radius:8px;padding:5px 11px;cursor:pointer;font-size:14px}
 .nav button:focus-visible,a:focus-visible{outline:3px solid #bfea7b;outline-offset:2px}
+@media (pointer:coarse){.nav{opacity:1}.nav button{min-width:44px;min-height:44px}}
 /* portada */
 .cover{justify-content:center;gap:26px}
 .cover h1{max-width:1100px;font-size:108px}
@@ -195,7 +197,7 @@ a{color:inherit}
 .chk b{font-size:25px}.chk span{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:20px;color:var(--mu)}
 </style>
 
-<div id="stage">
+<div id="screen"><div id="stage">
 <div id="pg"></div>
 <section class="s cover">
 <div class="motif" id="motif" aria-hidden="true"></div>
@@ -702,6 +704,7 @@ a{color:inherit}
 <div id="ft"><span id="ftc"></span><span id="ftr"></span></div>
 </div>
 
+</div>
 <div class="nav"><button id="p" aria-label="Anterior">◀</button><button id="n" aria-label="Siguiente">▶</button><button id="fs" aria-label="Pantalla completa">⛶</button></div>
 <script>
 var S=[].slice.call(document.querySelectorAll('.s')),N=S.length,i=0,t=0;
@@ -711,7 +714,7 @@ var MAIN=23;
 CH.forEach(function(c){var e=document.createElement('i');e.style.flex=(c[2]-c[1]);e.innerHTML='<b></b>';pg.appendChild(e)});
 var segs=[].slice.call(pg.querySelectorAll('b'));
 function mx(s){var m=0;[].forEach.call(s.querySelectorAll('[data-s],[data-x]'),function(e){m=Math.max(m,parseInt(e.dataset.s)||0,parseInt(e.dataset.x)||0)});return m}
-function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='translate(-50%,-50%) scale('+k+')'}
+function fit(){var k=Math.min(st.parentElement.clientWidth/1920,st.parentElement.clientHeight/1080);st.style.transform='translate(-50%,-50%) scale('+k+')'}
 function render(){
  S.forEach(function(s,k){s.classList.toggle('a',k===i)});
  var s=S[i],m=mx(s);
@@ -735,8 +738,20 @@ document.getElementById('p').onclick=function(e){e.stopPropagation();prev()};
 document.getElementById('fs').onclick=function(e){e.stopPropagation();try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}};
 document.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();next()}else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev()}else if(k==='Home'){i=0;t=0;render()}else if(k==='End'){i=MAIN-1;t=mx(S[i]);render()}else if(k==='f'||k==='F'){document.getElementById('fs').click()}else if(k==='b'||k==='B'){go('respaldo')}else if(k==='g'||k==='G'){go('gracias')}});
 document.addEventListener('click',function(e){if(!e.target.closest('a,button'))next()});
-var x0=null;document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
-document.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>60){d<0?next():prev()}},{passive:true});
+var screenArea=st.parentElement, startTouch=null;
+screenArea.addEventListener('touchstart',function(e){
+ startTouch=e.touches.length===1 ? e.touches[0] : null;
+},{passive:true});
+screenArea.addEventListener('touchcancel',function(){startTouch=null});
+screenArea.addEventListener('touchend',function(e){
+ if(!startTouch)return;
+ var dx=e.changedTouches[0].clientX-startTouch.clientX,dy=e.changedTouches[0].clientY-startTouch.clientY;
+ startTouch=null;
+ if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)){
+  e.preventDefault();
+  dx<0?next():prev();
+ }
+},{passive:false});
 addEventListener('resize',fit);
 /* motivo de la portada: pocas celdas se encienden, como la evidencia que se elige */
 var mo=document.getElementById('motif'),cells=[];

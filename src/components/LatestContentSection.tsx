@@ -47,9 +47,9 @@ export default function LatestContentSection({ contentData, children }: LatestCo
         </div>
 
         <a href={`/${locale}/publications/`} className="work-card-link mb-6 inline-flex">
-          {locale === 'es' ? 'Ver publicaciones' : 'Browse publications'} →
+          {locale === 'es' ? 'Ver publicaciones' : locale === 'pt' ? 'Ver publicações' : 'Browse publications'} →
         </a>
-        {locale === 'en' && (
+        {locale !== 'es' && (
           <p className="latest-note">{t('home.latestContent.note')}</p>
         )}
 
