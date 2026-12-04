@@ -1,27 +1,32 @@
-# Armando Picón - Portfolio Website
+# Armando Picón - Personal Website
 
-Personal portfolio website built with Next.js 14, TypeScript, and Tailwind CSS. Showcasing work as a Mobile Developer, Android Engineer, and Content Creator.
+Source of [picon.dev](https://picon.dev), the personal website of Armando Picón: Android, Kotlin Multiplatform and on-device AI, plus talks, publications and the Codalot podcast.
+
+Built with Next.js 14, TypeScript and Tailwind CSS, exported as a static site and hosted on GitHub Pages.
 
 ## 🚀 Tech Stack
 
-- **Framework**: Next.js 14 (App Router)
+- **Framework**: Next.js 14 (App Router, static export)
 - **Language**: TypeScript
-- **Styling**: Tailwind CSS
+- **Styling**: Tailwind CSS and CSS custom properties
+- **i18n**: next-intl, Spanish and English. The root URL selects Spanish when the browser language starts with `es` and English otherwise.
 - **Animations**: Framer Motion
 - **Icons**: Lucide React
-- **i18n**: next-intl (ES/EN support - in progress)
-- **Deployment**: GitHub Pages
+- **Tests**: Jest and Testing Library
+- **Analytics**: Google Analytics 4 with Consent Mode v2
+- **Deployment**: GitHub Pages via GitHub Actions
 
 ## 🎨 Features
 
-- ✨ Modern and minimalist design
-- 🌗 Dark mode (default)
-- 📱 Fully responsive layout
-- ⚡ Optimized performance (Static Site Generation)
-- 🎭 Smooth animations and transitions
-- 🔤 Animated typing text effect
-- 🎯 SEO optimized
-- ♿ Accessibility compliant (WCAG)
+- 🌍 Bilingual site (ES/EN) with a language switch and browser language detection
+- 🌗 Dark theme by default, with a light/dark toggle
+- 📝 Publications written in Markdown, one file per language
+- 🎤 Talks page grouped by month, with slides, recordings and event links
+- 📺 Latest YouTube video, podcast episode and blog posts, refreshed by a manual GitHub Action
+- ✉️ Contact page with Mailchimp newsletter signup
+- 🍪 GDPR cookie banner and privacy policies for the site and its apps
+- 📱 Responsive layout with a mobile menu
+- ♿ Accessible markup (ARIA labels, alt text, keyboard navigation)
 
 ## 🛠️ Development
 
@@ -30,80 +35,58 @@ Personal portfolio website built with Next.js 14, TypeScript, and Tailwind CSS. 
 - Node.js 20+
 - npm
 
-### Installation
+### Commands
 
 ```bash
-# Install dependencies
-npm install
-
-# Run development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Start production server
-npm start
-
-# Run linter
-npm run lint
+npm install            # Install dependencies
+npm run dev            # Development server at http://localhost:3000
+npm run build          # Static export to ./out
+npm run lint           # ESLint
+npm test               # Jest tests
+npm run update:content # Refresh latest content (needs API keys, see .env.local.example)
 ```
-
-The development server will be available at [http://localhost:3000](http://localhost:3000)
 
 ## 📂 Project Structure
 
 ```
 ├── src/
-│   ├── app/                 # Next.js App Router pages
-│   │   ├── layout.tsx      # Root layout
-│   │   └── page.tsx        # Home page
-│   ├── components/         # React components
-│   │   ├── Navbar.tsx
-│   │   ├── HeroSection.tsx
-│   │   ├── AnimatedText.tsx
-│   │   ├── ContentCard.tsx
-│   │   └── Footer.tsx
-│   ├── styles/             # Global styles
-│   │   └── globals.css
-│   └── locales/            # i18n translations (planned)
-│       ├── es/
-│       └── en/
-├── public/                 # Static assets
-├── .github/workflows/      # GitHub Actions
-└── tailwind.config.ts      # Tailwind CSS configuration
+│   ├── app/
+│   │   ├── page.tsx            # Redirects to /es or /en
+│   │   ├── sitemap.ts
+│   │   └── [locale]/           # Home, publications, talks, contact, apps, privacy, terms
+│   ├── components/             # Navbar, Footer, HeroSection, ContentCard, CookieConsent, ...
+│   ├── content/publications/   # Markdown articles (<slug>.es.md / <slug>.en.md)
+│   ├── data/                   # content.json, talks.json, timeline.json
+│   ├── lib/                    # Publications, talks and app document helpers
+│   └── styles/globals.css      # Design tokens and component styles
+├── messages/                   # es.json and en.json translations
+├── public/                     # Images, CNAME and standalone static pages
+├── scripts/                    # Content update and image optimization scripts
+├── docs/                       # User stories and editorial records
+└── .github/workflows/          # deploy.yml and update-content.yml
 ```
 
 ## 🎯 Design System
 
-### Colors
+Colors are CSS variables defined in `src/styles/globals.css`.
 
-- **Background Dark**: `#0b0f19`
-- **Text Primary**: `#e5e5e5`
-- **Accent Blue**: `#3b82f6`
-- **Accent Yellow**: `#facc15`
+| Token | Dark (default) | Light |
+| --- | --- | --- |
+| Background | `#10090b` | `#f2eeeb` |
+| Text | `#f3eeeb` | `#20191a` |
+| Accent | `#e76655` | `#a6382e` |
 
-### Typography
-
-- **Font Family**: Inter (Google Fonts)
-- **Responsive scaling**: Using CSS `clamp()`
+Typography uses Inter, with Georgia for the wordmark.
 
 ## 🚢 Deployment
 
-The site is automatically deployed to GitHub Pages when changes are pushed to the `main` branch.
+Every push to `master` runs `.github/workflows/deploy.yml`, which installs dependencies, runs the tests, builds the static export and publishes `./out` to GitHub Pages.
 
-### Manual Deployment
-
-```bash
-# Build the project
-npm run build
-
-# The output will be in the ./out directory
-```
+The latest content is refreshed with the **Update Latest Content** workflow, which runs on demand and opens a pull request. See `API_SETUP.md` and `GITHUB_SECRETS_SETUP.md` for the required secrets.
 
 ## 🌐 Custom Domain
 
-Configured with custom domain: [picon.dev](https://picon.dev)
+Served at [picon.dev](https://picon.dev), configured through `public/CNAME`.
 
 ## 📝 License
 
