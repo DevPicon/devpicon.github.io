@@ -45,20 +45,11 @@ export default async function Home({ params }: { params: { locale: string } }) {
   return (
     <main className="home-page">
       <HeroSection />
-      <section id="about" aria-labelledby="about-title" className="work-section scroll-mt-20">
-        <div className="work-section-inner">
-          <h2 id="about-title" className="section-eyebrow">{about('title')}</h2>
-          <p className="section-title max-w-3xl">{about('role')}</p>
-          <div className="mt-6 max-w-prose space-y-4 text-lg leading-relaxed">
-            <p>{about('description')}</p>
-            <p>{about('current')}</p>
-          </div>
-        </div>
-      </section>
+      <LatestContentSection contentData={contentData.latestContent} />
       <section id="focus" className="work-section">
         <div className="work-section-inner">
           <div className="section-heading-row">
-            <p className="section-eyebrow">01 / {focusT('sectionLabel')}</p>
+            <p className="section-eyebrow">02 / {focusT('sectionLabel')}</p>
             <h2 className="section-title">{focusT('title')}</h2>
           </div>
           <div className="work-grid">
@@ -101,7 +92,16 @@ export default async function Home({ params }: { params: { locale: string } }) {
           </div>
         </div>
       </section>
-      <LatestContentSection contentData={contentData.latestContent} />
+      <section id="about" aria-labelledby="about-title" className="work-section scroll-mt-20">
+        <div className="work-section-inner">
+          <h2 id="about-title" className="section-eyebrow">{about('title')}</h2>
+          <p className="section-title max-w-3xl">{about('role')}</p>
+          <div className="mt-6 max-w-prose space-y-4 text-lg leading-relaxed">
+            <p>{about('description')}</p>
+            <p>{about('current')}</p>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

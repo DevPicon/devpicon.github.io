@@ -11,9 +11,8 @@
     "switchToSpanish": "Switch to Spanish",
     "home": "Home",
     "publications": "Publications",
-    "talks": "Talks",
+    "talks": "Talks and Workshops",
     "contact": "Contact",
-    "contributions": "Contributions",
     "apps": "Apps"
   },
   "hero": {
@@ -150,7 +149,7 @@
     "code": "code",
     "privacy": "Privacy Policy",
     "explore": "Explore",
-    "contributions": "Contributions",
+    "talks": "Talks and Workshops",
     "apps": "Apps"
   },
   "contributions": {

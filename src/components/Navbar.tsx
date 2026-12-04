@@ -21,11 +21,10 @@ export default function Navbar() {
   const homeLink = { label: t('home'), href: '/' + locale };
   const contactLink = { label: t('contact'), href: '/' + locale + '/contact' };
   const sectionLinks = [
-    { label: t('about'), href: '/' + locale + '/#about' },
     { label: t('publications'), href: '/' + locale + '/publications' },
     { label: t('talks'), href: '/' + locale + '/talks' },
-    { label: t('contributions'), href: '/' + locale + '/contributions' },
     { label: t('apps'), href: '/' + locale + '/apps' },
+    { label: t('about'), href: '/' + locale + '/#about' },
   ];
   // The wordmark and the Contact button already cover Home and Contact on wide screens,
   // so the desktop row lists only the sections; the mobile panel keeps every link.

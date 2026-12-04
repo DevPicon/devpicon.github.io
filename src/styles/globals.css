@@ -9,9 +9,11 @@
   --site-panel-raised: #211518;
   --site-ink: #f3eeeb;
   --site-muted: #b2a6a3;
-  --site-subtle: #817477;
+  --site-subtle: #a09295;
   --site-line: rgba(238, 220, 213, 0.15);
   --site-accent: #e76655;
+  --site-on-accent: #190d10;
+  --site-accent-hover: #f07b69;
   --site-accent-soft: #f3b09c;
 }
 
@@ -22,9 +24,11 @@
   --site-panel-raised: #fffdfa;
   --site-ink: #20191a;
   --site-muted: #62595a;
-  --site-subtle: #766b6b;
+  --site-subtle: #685d5e;
   --site-line: rgba(35, 23, 24, 0.17);
   --site-accent: #a6382e;
+  --site-on-accent: #fff8f4;
+  --site-accent-hover: #902d25;
   --site-accent-soft: #77352e;
 }
 
@@ -325,12 +329,12 @@ button:focus-visible {
 .hero-action-primary {
   border-color: var(--site-accent);
   background: var(--site-accent);
-  color: #fff8f4;
+  color: var(--site-on-accent);
 }
 
 .hero-action-primary:hover {
-  border-color: #f07b69;
-  background: #f07b69;
+  border-color: var(--site-accent-hover);
+  background: var(--site-accent-hover);
 }
 
 .hero-action-secondary:hover {
@@ -746,12 +750,12 @@ a.work-card:hover {
 .cookie-button-primary {
   border-color: var(--site-accent);
   background: var(--site-accent);
-  color: #fff8f4;
+  color: var(--site-on-accent);
 }
 
 .cookie-button-primary:hover {
-  border-color: #f07b69;
-  background: #f07b69;
+  border-color: var(--site-accent-hover);
+  background: var(--site-accent-hover);
 }
 
 footer {
@@ -1484,12 +1488,12 @@ footer {
 .contact-copy-button,
 .contact-newsletter-button {
   background: var(--site-accent);
-  color: #fff8f4;
+  color: var(--site-on-accent);
 }
 
 .contact-copy-button:hover,
 .contact-newsletter-button:hover {
-  background: color-mix(in srgb, var(--site-accent) 78%, #8b2727);
+  background: var(--site-accent-hover);
 }
 
 .contact-specialty-card,

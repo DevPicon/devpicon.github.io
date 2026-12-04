@@ -11,9 +11,8 @@
     "switchToSpanish": "Ver en español",
     "home": "Inicio",
     "publications": "Publicaciones",
-    "talks": "Charlas",
+    "talks": "Charlas y Talleres",
     "contact": "Contacto",
-    "contributions": "Contribuciones",
     "apps": "Apps"
   },
   "hero": {
@@ -150,7 +149,7 @@
     "code": "código",
     "privacy": "Política de Privacidad",
     "explore": "Explorar",
-    "contributions": "Contribuciones",
+    "talks": "Charlas y Talleres",
     "apps": "Apps"
   },
   "contributions": {

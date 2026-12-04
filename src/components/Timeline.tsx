@@ -49,7 +49,7 @@ export default function Timeline() {
       
       {/* Tag Cloud Filter */}
       <div className="mb-16">
-        <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4 text-center">
+        <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wider mb-4 text-center">
           {t('filterByTopic')}
         </h3>
         <div className="flex flex-wrap justify-center gap-2">
@@ -148,7 +148,7 @@ export default function Timeline() {
 
                         <div className="flex flex-wrap gap-2 mb-6">
                           {item.tags.map(tag => (
-                            <span key={tag} className="text-xs font-medium text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded-full border border-gray-200 dark:border-gray-700">
+                            <span key={tag} className="text-xs font-medium text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded-full border border-gray-200 dark:border-gray-700">
                               #{tag}
                             </span>
                           ))}

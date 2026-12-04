@@ -17,13 +17,15 @@ export const metadata: Metadata = {
   description: "Android Engineer, Technical Leader, Speaker, Designer, and Content Creator",
 };
 
-export default function RootLayout({
+export default function SiteDocument({
+  locale,
   children,
 }: Readonly<{
+  locale: 'es' | 'en';
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className="dark">
+    <html lang={locale} className="dark">
       <body className={inter.className}>
         <GoogleAnalytics />
         {children}
