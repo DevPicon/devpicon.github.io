@@ -30,7 +30,7 @@ export default function ContentCard({
 
   return (
     <a
-      href={url}
+      href={url} data-ga-event="content_click" data-ga-label={type}
       target="_blank"
       rel="noopener noreferrer"
       className={'content-card content-card-' + type}

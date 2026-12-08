@@ -46,7 +46,7 @@ export default function LatestContentSection({ contentData, children }: LatestCo
           </h2>
         </div>
 
-        <a href={`/${locale}/publications/`} className="work-card-link mb-6 inline-flex">
+        <a href={`/${locale}/publications/`} data-ga-event="cta_click" data-ga-label="latest_all_publications" className="work-card-link mb-6 inline-flex">
           {locale === 'es' ? 'Ver publicaciones' : locale === 'pt' ? 'Ver publicações' : 'Browse publications'} →
         </a>
         {locale !== 'es' && (

@@ -126,7 +126,7 @@ export default function SocialLinks() {
             {socialLinks.map((social, index) => (
               <motion.a
                 key={social.name}
-                href={social.url}
+                href={social.url} data-ga-event="outbound_click" data-ga-label={social.name.toLowerCase()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`contact-social-card bg-white dark:bg-gray-800 rounded-xl p-6 border-2 border-gray-200 dark:border-gray-700 ${social.hoverColor} transition-all hover:shadow-lg group`}

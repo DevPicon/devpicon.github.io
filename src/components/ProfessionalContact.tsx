@@ -1,5 +1,7 @@
 'use client';
 
+import { trackEvent } from '@/lib/analytics';
+
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
@@ -15,8 +17,13 @@ export default function ProfessionalContact() {
 
   const email = 'hello.devpicon@gmail.com';
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText(email);
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      return;
+    }
+    trackEvent('email_copy', { link_label: 'contact_copy', page_locale: window.location.pathname.split('/')[1] });
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };

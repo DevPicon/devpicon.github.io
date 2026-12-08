@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { locales, Locale } from '@/i18n';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import AnalyticsEvents from '@/components/AnalyticsEvents';
 import CookieConsent from '@/components/CookieConsent';
 
 export { metadata } from '@/components/SiteDocument';
@@ -45,6 +46,7 @@ export default async function LocaleLayout({
         </div>
         <Footer />
         <CookieConsent />
+        <AnalyticsEvents />
       </NextIntlClientProvider>
     </SiteDocument>
   );

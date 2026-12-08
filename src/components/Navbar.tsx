@@ -1,5 +1,7 @@
 'use client';
 
+import { trackEvent } from '@/lib/analytics';
+
 import { useEffect, useState } from 'react';
 import { locales, languageNames } from '@/locales';
 import { Menu, Moon, Sun, X } from 'lucide-react';
@@ -53,10 +55,12 @@ export default function Navbar() {
   const toggleTheme = () => {
     const dark = !document.documentElement.classList.contains('dark');
     applyTheme(dark);
+    trackEvent('theme_toggle', { theme: dark ? 'dark' : 'light' });
     try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch { /* Session-only choice. */ }
   };
 
   const changeLanguage = (language: string) => {
+    trackEvent('language_switch', { from_locale: locale, to_locale: language });
     router.push(pathname.replace(/^\/[^/]+/, '/' + language) + window.location.search + window.location.hash);
   };
 
@@ -92,7 +96,7 @@ export default function Navbar() {
         </a>
 
         <div className="site-nav-right">
-          <a className="site-nav-cta" href={'/' + locale + '/contact'}>
+          <a className="site-nav-cta" data-ga-event="cta_click" data-ga-label="nav_contact" href={'/' + locale + '/contact'}>
             {t('contact')}
             <span aria-hidden="true">↗</span>
           </a>
@@ -116,6 +120,8 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={currentPath === link.href ? 'page' : undefined}
+                data-ga-event={link === contactLink ? 'cta_click' : undefined}
+                data-ga-label={link === contactLink ? 'nav_contact' : undefined}
                 onClick={() => setIsMenuOpen(false)}
                 className="mobile-nav-link"
               >

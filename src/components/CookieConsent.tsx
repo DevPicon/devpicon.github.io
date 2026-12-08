@@ -3,14 +3,6 @@
 import { useState, useEffect } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 
-// Declare gtag for TypeScript
-declare global {
-  interface Window {
-    gtag?: (...args: unknown[]) => void;
-    dataLayer?: unknown[];
-  }
-}
-
 export default function CookieConsent() {
   const [showBanner, setShowBanner] = useState(false);
   const locale = useLocale();
