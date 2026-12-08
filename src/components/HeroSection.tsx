@@ -26,11 +26,11 @@ export default function HeroSection() {
             <p className="hero-description">{t('description')}</p>
 
             <div className="hero-actions">
-              <a className="hero-action hero-action-primary" href="#focus">
+              <a className="hero-action hero-action-primary" href="#focus" data-ga-event="cta_click" data-ga-label="hero_projects">
                 {t('projectsCta')}
                 <ArrowDownRight size={18} aria-hidden="true" />
               </a>
-              <a className="hero-action hero-action-secondary" href={'/' + locale + '/contact'}>
+              <a className="hero-action hero-action-secondary" href={'/' + locale + '/contact'} data-ga-event="cta_click" data-ga-label="hero_contact">
                 {t('contactCta')}
                 <ArrowUpRight size={17} aria-hidden="true" />
               </a>

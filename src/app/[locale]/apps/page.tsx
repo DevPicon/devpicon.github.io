@@ -156,7 +156,7 @@ export default function AppsPage({ params }: PageProps) {
               <p className="mb-5 text-[var(--site-muted)]">{app.description}</p>
               <div className="mb-5 grid grid-cols-2 items-start gap-2">
                 {app.screenshots.map(({ file, alt }) => (
-                  <a key={file} href={`/images/apps/${file}.webp`}>
+                  <a key={file} href={`/images/apps/${file}.webp`} data-ga-event="app_click" data-ga-label="screenshot" data-ga-type={app.id}>
                     <Image src={`/images/apps/${file}.webp`} alt={alt} width={540} height={1200}
                       className="h-auto w-full rounded-lg" />
                   </a>
@@ -167,7 +167,7 @@ export default function AppsPage({ params }: PageProps) {
                 {app.notes.map((note) => <li key={note}>{note}</li>)}
               </ul>
               <a
-                href={`/${locale}/privacy/${app.id}/`}
+                href={`/${locale}/privacy/${app.id}/`} data-ga-event="app_click" data-ga-label="privacy" data-ga-type={app.id}
                 aria-label={`${labels.privacy} · ${app.name}`}
                 className="font-semibold text-[var(--site-accent-soft)] underline underline-offset-4"
               >

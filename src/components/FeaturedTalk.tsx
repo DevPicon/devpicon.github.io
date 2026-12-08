@@ -6,7 +6,7 @@ export default function FeaturedTalk({ locale }: { locale: Locale }) {
   if (!talk) return null;
   const href = talk.links.slides ?? `/${locale}/talks/#${talk.id}`;
   return (
-    <a className="content-card featured-talk" href={href}>
+    <a className="content-card featured-talk" href={href} data-ga-event="talk_click" data-ga-label="featured_talk" data-ga-type={talk.links.slides ? 'slides' : 'talk'}>
       <div className="content-card-meta">
         <span className="content-card-type">{locale === 'es' ? 'Última charla' : locale === 'pt' ? 'Última palestra' : 'Latest talk'}</span>
         <time dateTime={talk.date}>{talkDate(talk.date, locale)}</time>

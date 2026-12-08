@@ -27,8 +27,8 @@ export default function TalksPage({ params }: PageProps) {
         <h1>{labels.title}<span aria-hidden="true">.</span></h1>
         <p>{labels.description}</p>
         <nav className="talk-profile-links" aria-label={labels.profiles}>
-          <a href="https://speakerdeck.com/devpicon" target="_blank" rel="noopener noreferrer">Speaker Deck <span aria-hidden="true">↗</span></a>
-          <a href="https://sessionize.com/devpicon" target="_blank" rel="noopener noreferrer">{labels.speakerProfile} <span aria-hidden="true">↗</span></a>
+          <a href="https://speakerdeck.com/devpicon" data-ga-event="outbound_click" data-ga-label="speakerdeck" target="_blank" rel="noopener noreferrer">Speaker Deck <span aria-hidden="true">↗</span></a>
+          <a href="https://sessionize.com/devpicon" data-ga-event="outbound_click" data-ga-label="sessionize" target="_blank" rel="noopener noreferrer">{labels.speakerProfile} <span aria-hidden="true">↗</span></a>
         </nav>
       </header>
       <nav className="talk-year-nav" aria-label={labels.years}>
@@ -54,7 +54,7 @@ export default function TalksPage({ params }: PageProps) {
                         {talk.mode && <span>{labels.modes[talk.mode]}</span>}
                       </div>
                       <div className="talk-materials">
-                        {(Object.entries(talk.links) as [keyof TalkAppearance['links'], string][]).map(([kind, href]) => <a key={kind} href={href} target="_blank" rel="noopener noreferrer">
+                        {(Object.entries(talk.links) as [keyof TalkAppearance['links'], string][]).map(([kind, href]) => <a key={kind} href={href} data-ga-event="talk_resource_click" data-ga-label={kind} data-ga-type="talk" target="_blank" rel="noopener noreferrer">
                           {labels.links[kind]} <span aria-hidden="true">↗</span>
                         </a>)}
                       </div>
@@ -62,7 +62,7 @@ export default function TalksPage({ params }: PageProps) {
                         <h5 id={`practice-${talk.id}`}>{labels.practice}</h5>
                         <ul>
                           {relatedResourcesFor(talk).map((resource) => <li key={resource.id}>
-                            <a href={resource.url} target="_blank" rel="noopener noreferrer" lang={resource.titleLanguage}>
+                            <a href={resource.url} data-ga-event="talk_resource_click" data-ga-label="resource" data-ga-type="talk" target="_blank" rel="noopener noreferrer" lang={resource.titleLanguage}>
                               {resource.title} <span aria-hidden="true">↗</span>
                             </a>
                             <span className="talk-resource-meta">{labels.resourceKinds[resource.kind]} · {labels.languages[resource.language]}</span>

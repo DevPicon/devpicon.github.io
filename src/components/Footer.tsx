@@ -25,7 +25,7 @@ export default function Footer() {
             return (
               <a
                 key={link.name}
-                href={link.url}
+                href={link.url} data-ga-event="outbound_click" data-ga-label={link.name.toLowerCase()}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={link.name}
