@@ -1,6 +1,6 @@
 'use client';
 
-import { Github, Linkedin, Instagram, Twitter, Youtube } from 'lucide-react';
+import { Github, Heart, Linkedin, Instagram, Twitter, Youtube } from 'lucide-react';
 import { useTranslations, useLocale } from 'next-intl';
 import Link from 'next/link';
 
@@ -45,6 +45,10 @@ export default function Footer() {
             </Link>
             <Link href={'/' + locale + '/apps'} className="footer-privacy">
               {t('apps')}
+            </Link>
+            <Link href={'/' + locale + '/support/'} className="footer-privacy footer-support" data-ga-event="support_click" data-ga-label="footer">
+              <Heart size={13} aria-hidden="true" />
+              {t('support')}
             </Link>
             <Link href={'/' + locale + '/privacy'} className="footer-privacy">
               {t('privacy')}

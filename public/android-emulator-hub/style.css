@@ -77,3 +77,4 @@ footer { flex-wrap: wrap; }
   font-size: clamp(2rem, 12cqi, 4.1rem);
   text-wrap: balance;
 }
+.support-link span{color:#b3443a}

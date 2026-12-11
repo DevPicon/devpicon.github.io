@@ -6,7 +6,7 @@ describe('sitemap', () => {
   const urls = sitemap().map((entry) => entry.url);
 
   it.each(['es', 'en', 'pt'])('lists the %s app, contribution and privacy pages', (locale) => {
-    for (const route of ['apps/', 'talks/', 'privacy/velo/', 'privacy/devpicon-content/', 'apps/devpicon-content/']) {
+    for (const route of ['apps/', 'talks/', 'support/', 'privacy/velo/', 'privacy/devpicon-content/', 'apps/devpicon-content/']) {
       expect(urls).toContain(`https://picon.dev/${locale}/${route}`);
     }
   });

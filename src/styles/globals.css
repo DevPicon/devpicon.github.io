@@ -1803,3 +1803,71 @@ footer {
 .publication-filter select { max-width: 100%; padding: .6rem; font: inherit; color: var(--site-ink); background: var(--site-panel); border: 1px solid var(--site-line); border-radius: .4rem; }
 .publication-tags, .publication-archive .publication-tags { display: flex; flex-wrap: wrap; gap: .35rem .65rem; margin: .65rem 0; }
 .publication-tags li, .publication-archive .publication-tags li { padding: .12rem .5rem; border: 1px solid var(--site-line); border-radius: .4rem; color: var(--site-muted); font-size: .85rem; }
+
+/* Support / donations page */
+.support-options {
+  padding-top: clamp(2.4rem, 5vw, 4rem);
+}
+
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.support-card {
+  display: grid;
+  height: 100%;
+  gap: 0.55rem;
+  padding: 1.6rem;
+  border: 1px solid var(--site-line);
+  border-radius: 1rem;
+  background: var(--site-panel);
+  color: var(--site-ink);
+  text-decoration: none;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.support-card:hover {
+  border-color: var(--site-accent-soft);
+  background: var(--site-panel-raised);
+}
+
+.support-card-icon {
+  margin-bottom: 0.4rem;
+  color: var(--site-accent-soft);
+}
+
+.support-card-name {
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+.support-card-text {
+  color: var(--site-muted);
+}
+
+.support-card-cta {
+  margin-top: 0.6rem;
+  color: var(--site-accent-soft);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.support-note {
+  max-width: 620px;
+  margin: 2rem 0 0;
+  color: var(--site-subtle);
+  font-size: 0.9375rem;
+}
+
+.footer-support {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
