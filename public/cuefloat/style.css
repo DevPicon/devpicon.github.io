@@ -21,3 +21,18 @@
 .hero .brew { text-align: center; margin-top: clamp(28px, 4vw, 44px); }
 .hero .brew .brew-label { margin: 0 0 .5rem; }
 .hero .stage picture { display: block; }
+
+.languages a,
+.release a,
+footer a {
+  display: inline-block;
+  padding-block: .3rem;
+  margin-block: -.3rem;
+}
+
+@media (max-width: 700px) {
+  .hero h1 { text-wrap: balance; }
+  .hero { padding-bottom: 1.5rem; }
+  .release { padding-top: 1.5rem; row-gap: 2.5rem; }
+  .release a { margin-block: 0; }
+}
