@@ -36,3 +36,15 @@ footer a {
   .release { padding-top: 1.5rem; row-gap: 2.5rem; }
   .release a { margin-block: 0; }
 }
+
+.consent {
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.consent a { text-decoration: underline; }
+.consent button {
+  margin: .5rem .5rem 0 0;
+  padding: .4rem .8rem;
+  font: inherit;
+  cursor: pointer;
+}
