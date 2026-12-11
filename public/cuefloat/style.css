@@ -1,7 +1,6 @@
 :root { --accent: #a9deff; --ink: #172632; --muted: #465768; }
 .button:hover { background: #8dd2ff; }
-.hero .stage { background: #eff6fa; }
-.hero .stage a { width: min(100%, 920px); }
+
 .hero .lede { max-width: 56ch; }
 .hero .actions { display: flex; gap: 1.3rem; align-items: baseline; justify-content: center; flex-wrap: wrap; }
 .actions a + a, .release a, footer a { text-decoration: underline; text-underline-offset: .2em; }
@@ -11,3 +10,11 @@
 .brew-command { display: inline-block; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; padding: .8em 1em; background: var(--ink); color: white; border-radius: .5rem; }
 .hero .actions { margin-top: 1rem; }
 .actions a { text-decoration: underline; }
+
+/* Hero comparison (2026-12) */
+.hero h1 em { color: #0b5f8f; }
+.hero .stage { padding: 0; overflow: hidden; background: #0b1322; border-color: #0b1322; }
+.hero .stage img { border-radius: 0; box-shadow: none; }
+.hero .stage a { width: 100%; }
+.hero .button { margin-top: 0; text-decoration: none; }
+.hero .note { margin-top: 1rem; }
