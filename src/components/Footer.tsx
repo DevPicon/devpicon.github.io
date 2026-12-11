@@ -49,6 +49,9 @@ export default function Footer() {
             <Link href={'/' + locale + '/privacy'} className="footer-privacy">
               {t('privacy')}
             </Link>
+            <a href="https://paypal.me/devpicon" className="footer-privacy">
+              <span aria-hidden="true">♡</span> {t('support')}
+            </a>
           </nav>
         </div>
       </div>
