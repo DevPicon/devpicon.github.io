@@ -5,6 +5,9 @@ import { contentDocumentPaths } from '@/lib/devpicon-content';
 
 /** Static pages served from `public/` that live outside the locale routes. */
 const staticPages = [
+  '/cuefloat/',
+  '/cuefloat/en/',
+  '/cuefloat/pt/',
   '/android-emulator-hub/',
   '/android-emulator-hub/en/',
   '/android-emulator-hub/pt/',

@@ -1,0 +1,9 @@
+:root { --accent: #a9deff; --ink: #172632; --muted: #465768; }
+.button:hover { background: #8dd2ff; }
+.hero .stage { background: #eff6fa; }
+.hero .stage a { width: min(100%, 920px); }
+.hero .lede { max-width: 56ch; }
+.hero .actions { display: flex; gap: 1.3rem; align-items: baseline; justify-content: center; flex-wrap: wrap; }
+.actions a + a, .release a, footer a { text-decoration: underline; text-underline-offset: .2em; }
+.release h2 { font-size: clamp(2.1rem, 4vw, 3.5rem); }
+.release p { margin: 1rem 0; }

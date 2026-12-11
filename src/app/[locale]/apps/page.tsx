@@ -189,6 +189,15 @@ export default function AppsPage({ params }: PageProps) {
             {locale === 'es' ? 'Ver versión en desarrollo' : locale === 'pt' ? 'Ver versão em desenvolvimento' : 'View preview'}
           </a>
         </article>
+        <article className="mt-6 rounded-2xl border border-[var(--site-line)] bg-[var(--site-panel)] p-6">
+          <p className="mb-2 text-sm text-[var(--site-muted)]">macOS · Apple Silicon</p>
+          <h2 className="mb-3 text-2xl font-bold">CueFloat</h2>
+          <p className="mb-4">{locale === 'es' ? 'Lee tu guion cerca de la cámara mientras presentas.' : locale === 'pt' ? 'Leia seu roteiro perto da câmera durante a apresentação.' : 'Keep your script near the camera while presenting.'}</p>
+          <a className="font-semibold text-[var(--site-accent-soft)] underline underline-offset-4"
+            href={locale === 'es' ? '/cuefloat/' : `/cuefloat/${locale}/`}>
+            {locale === 'es' ? 'Ver CueFloat' : locale === 'pt' ? 'Conheça o CueFloat' : 'Explore CueFloat'}
+          </a>
+        </article>
       </div>
     </main>
   );
