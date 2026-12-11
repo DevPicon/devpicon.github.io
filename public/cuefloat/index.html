@@ -3,16 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CueFloat · Teleprompter para macOS</title>
-<meta name="description" content="CueFloat mantiene tus notas sobre la presentación. Pega el guion, acerca el lector a la cámara y ajusta el ritmo mientras hablas.">
+<title>CueFloat · Teleprompter para macOS que no aparece al compartir pantalla</title>
+<meta name="description" content="CueFloat es un teleprompter flotante para macOS que no aparece cuando compartes pantalla. Pega el guion, acerca el lector a la cámara y ajusta el ritmo mientras hablas.">
 <link rel="canonical" href="https://picon.dev/cuefloat/">
 <link rel="alternate" hreflang="es" href="https://picon.dev/cuefloat/">
 <link rel="alternate" hreflang="en" href="https://picon.dev/cuefloat/en/">
 <link rel="alternate" hreflang="pt-BR" href="https://picon.dev/cuefloat/pt/">
 <link rel="alternate" hreflang="x-default" href="https://picon.dev/cuefloat/">
-<meta property="og:title" content="CueFloat · Teleprompter para macOS">
-<meta property="og:description" content="CueFloat mantiene tus notas sobre la presentación. Pega el guion, acerca el lector a la cámara y ajusta el ritmo mientras hablas.">
-<meta property="og:image" content="https://picon.dev/cuefloat/images/presenter.webp">
+<meta property="og:title" content="CueFloat · Teleprompter para macOS que no aparece al compartir pantalla">
+<meta property="og:description" content="CueFloat es un teleprompter flotante para macOS que no aparece cuando compartes pantalla. Pega el guion, acerca el lector a la cámara y ajusta el ritmo mientras hablas.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://picon.dev/cuefloat/">
+<meta property="og:site_name" content="picon.dev">
+<meta property="og:locale" content="es_LA">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:image" content="https://picon.dev/cuefloat/images/og-es.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tú ves tu guion. Ellos no. Comparación entre la pantalla del presentador y lo que ve la audiencia en Google Meet.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/cuefloat/images/icon.png">
 <link rel="stylesheet" href="/android-emulator-hub/style.css">
 <link rel="stylesheet" href="/cuefloat/style.css">
@@ -24,15 +34,15 @@
 <main id="main">
 <section class="hero wrap"><div class="intro">
 <p class="status">CueFloat 0.1.0 · macOS · Apple Silicon</p>
-<h1>Lee tu guion cerca de la cámara.</h1><p class="lede">CueFloat mantiene tus notas sobre la presentación. Pega el guion, acerca el lector a la cámara y ajusta el ritmo mientras hablas.</p>
+<h1>Tú ves tu guion. <em>Ellos no.</em></h1><p class="lede">CueFloat es un teleprompter flotante para macOS que no aparece cuando compartes pantalla. Pega el guion, acerca el lector a la cámara y ajusta el ritmo mientras hablas.</p>
 <p class="brew-label">Instalar con Homebrew en un Mac con Apple Silicon</p>
 <code class="brew-command">brew install --cask devpicon/tools/cuefloat</code>
-<div class="actions"><a href="https://github.com/DevPicon/cuefloat/releases/download/v0.1.0/CueFloat-0.1.0-macOS-arm64.zip">Descarga el ZIP (0.1.0)</a><a href="https://github.com/DevPicon/cuefloat/blob/main/docs/guide-es.md">Guía de uso</a></div></div>
-<figure class="herofig"><div class="stage"><a href="/cuefloat/images/presenter.webp"><img src="/cuefloat/images/presenter.webp" width="1617" height="972" fetchpriority="high" alt="Vista del presentador con las notas de CueFloat sobre el escritorio del Mac"></a></div><figcaption>Fotografía retocada del presentador</figcaption></figure>
+<div class="actions"><a class="button" href="https://github.com/DevPicon/cuefloat/releases/download/v0.1.0/CueFloat-0.1.0-macOS-arm64.zip">Descargar CueFloat 0.1.0 (ZIP)</a><a href="https://github.com/DevPicon/cuefloat/blob/main/docs/guide-es.md">Guía de uso</a></div><p class="note">Firmada con Developer ID y notarizada por Apple · Requiere un Mac con Apple Silicon</p></div>
+<figure class="herofig"><div class="stage"><a href="/cuefloat/images/hero-es-2400.webp"><img src="/cuefloat/images/hero-es-1200.webp" srcset="/cuefloat/images/hero-es-1200.webp 1200w, /cuefloat/images/hero-es-2400.webp 2400w" sizes="(max-width: 700px) calc(100vw - 64px), min(1000px, calc(100vw - 184px))" width="2400" height="860" fetchpriority="high" alt="Comparación lado a lado: a la izquierda, el Mac del presentador muestra las notas de CueFloat sobre el escritorio; a la derecha, lo que recibe la audiencia en Google Meet, sin las notas."></a></div><figcaption>Composición a partir de nuestra prueba en Google Meet (macOS 26.5.2). La zona marcada indica dónde está CueFloat.</figcaption></figure>
 </section>
 <section class="wrap release">
 <div><h2>Tu primera lectura</h2><p>Descomprime el ZIP, mueve CueFloat a Aplicaciones y abre la app. Pega tu guion con ⌘V y pulsa ▶. El engranaje ajusta la velocidad y la letra. La flecha superior reduce el lector a una línea.</p><a href="https://github.com/DevPicon/cuefloat/releases/tag/v0.1.0">Versión y suma SHA-256</a></div>
-<div><h2>Compartir en Google Meet</h2><p>En nuestra prueba con la protección activa, el participante vio el escritorio o la ventana de TextEdit que se compartía. Las notas y los controles quedaron fuera de la imagen recibida.</p><a href="https://github.com/DevPicon/cuefloat/blob/main/docs/guide-es.md#presentar-en-google-meet">Ver las capturas de la prueba</a></div>
+<div><h2>Compartir en Google Meet</h2><p>En nuestra prueba con macOS 26.5.2 y la protección activa, el participante vio el escritorio o la ventana de TextEdit que se compartía. Las notas y los controles quedaron fuera de la imagen recibida. Teams, OBS y Riverside aún están por verificar.</p><a href="https://github.com/DevPicon/cuefloat/blob/main/docs/guide-es.md#presentar-en-google-meet">Ver las capturas de la prueba</a></div>
 </section>
 </main>
 <footer class="wrap"><a href="https://picon.dev/">Desarrollado por DevPicon</a><a href="https://github.com/DevPicon/cuefloat">Código fuente</a></footer>
