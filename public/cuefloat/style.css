@@ -7,3 +7,7 @@
 .actions a + a, .release a, footer a { text-decoration: underline; text-underline-offset: .2em; }
 .release h2 { font-size: clamp(2.1rem, 4vw, 3.5rem); }
 .release p { margin: 1rem 0; }
+.hero .brew-label { margin: 1.5rem 0 .5rem; font-weight: 600; }
+.brew-command { display: inline-block; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; padding: .8em 1em; background: var(--ink); color: white; border-radius: .5rem; }
+.hero .actions { margin-top: 1rem; }
+.actions a { text-decoration: underline; }
