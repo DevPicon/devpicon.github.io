@@ -53,11 +53,11 @@ describe('Event-linked talks archive', () => {
     render(<TalksPage params={{ locale: 'en' }} />);
     const filters = screen.getByRole('group', { name: 'Browse by topic' });
     expect(within(filters).getAllByRole('button').map((button) => button.textContent?.trim()))
-      .toEqual(['All', 'Android', 'Kotlin', 'iOS', 'AI', 'UX/UI', 'Software Engineering']);
+      .toEqual(['All', 'Android', 'Kotlin', 'Compose', 'iOS', 'AI', 'UX/UI', 'Software Engineering']);
     const entry = screen.getByRole('heading', { name: /^Compose Multiplatform/ }).closest('article')!;
     const chips = within(within(entry).getByRole('list', { name: 'Topics' })).getAllByRole('listitem');
-    expect(chips.map((chip) => chip.textContent)).toEqual(['Android', 'Kotlin', 'iOS', 'UX/UI']);
-    expect(chips.map((chip) => chip.getAttribute('data-topic'))).toEqual(['android', 'kotlin', 'ios', 'ux-ui']);
+    expect(chips.map((chip) => chip.textContent)).toEqual(['Android', 'Kotlin', 'Compose', 'iOS', 'UX/UI']);
+    expect(chips.map((chip) => chip.getAttribute('data-topic'))).toEqual(['android', 'kotlin', 'compose', 'ios', 'ux-ui']);
     for (const talk of talks) {
       expect(talk.topics.length).toBeGreaterThan(0);
       expect(talk.topics.length).toBeLessThanOrEqual(maxTopicsPerTalk);
@@ -84,6 +84,17 @@ describe('Event-linked talks archive', () => {
     expect(entry).toContainElement(document.getElementById('devfest-santiago-2026-prototipos-ia'));
     fireEvent.click(all);
     expect(screen.getByRole('heading', { name: /^Compose Multiplatform/ })).toBeInTheDocument();
+  });
+
+  it.each(['Android', 'Kotlin', 'Compose', 'AI'])('finds both DevFest prototyping sessions under %s', (topic) => {
+    render(<TalksPage params={{ locale: 'en' }} />);
+    const filters = screen.getByRole('group', { name: 'Browse by topic' });
+    fireEvent.click(within(filters).getByRole('button', { name: topic, exact: true }));
+    const entry = screen.getByRole('heading', { name: /^De la idea al prototipo móvil/ }).closest('article')!;
+    expect(entry).toContainElement(document.getElementById('devfest-sureste-mexico-2026-prototipos-ia'));
+    expect(entry).toContainElement(document.getElementById('devfest-santiago-2026-prototipos-ia'));
+    expect(within(within(entry).getByRole('list', { name: 'Topics' })).getAllByRole('listitem').map((chip) => chip.textContent))
+      .toEqual(['Android', 'Kotlin', 'Compose', 'AI']);
   });
 
   it.each([['es', 'IA', 'Ingeniería de software'], ['pt', 'IA', 'Engenharia de software']])(

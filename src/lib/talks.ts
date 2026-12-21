@@ -2,7 +2,7 @@ import archive from '@/data/talks.json';
 import resourceCatalog from '@/data/talk-resources.json';
 import type { Locale } from '@/i18n';
 
-export const talkTopics = ['android', 'kotlin', 'ios', 'swift', 'rust', 'ai', 'ux-ui', 'engineering'] as const;
+export const talkTopics = ['android', 'kotlin', 'compose', 'ios', 'swift', 'rust', 'ai', 'ux-ui', 'engineering'] as const;
 export type TalkTopic = typeof talkTopics[number];
 export const maxTopicsPerTalk = 5;
 
@@ -75,7 +75,7 @@ export const talkLabels = {
     topics: 'Explorar por tema',
     topicTags: 'Temas',
     allTopics: 'Todos',
-    topicNames: { android: 'Android', kotlin: 'Kotlin', ios: 'iOS', swift: 'Swift', rust: 'Rust', ai: 'IA', 'ux-ui': 'UX/UI', engineering: 'Ingeniería de software' },
+    topicNames: { android: 'Android', kotlin: 'Kotlin', compose: 'Compose', ios: 'iOS', swift: 'Swift', rust: 'Rust', ai: 'IA', 'ux-ui': 'UX/UI', engineering: 'Ingeniería de software' },
     title: 'Charlas y Talleres',
     description: 'Charlas y talleres sobre desarrollo móvil, Kotlin, ingeniería y comunidad. De lo más reciente a los primeros encuentros.',
     years: 'Explorar por año',
@@ -92,7 +92,7 @@ export const talkLabels = {
     topics: 'Explorar por tema',
     topicTags: 'Temas',
     allTopics: 'Todos',
-    topicNames: { android: 'Android', kotlin: 'Kotlin', ios: 'iOS', swift: 'Swift', rust: 'Rust', ai: 'IA', 'ux-ui': 'UX/UI', engineering: 'Engenharia de software' },
+    topicNames: { android: 'Android', kotlin: 'Kotlin', compose: 'Compose', ios: 'iOS', swift: 'Swift', rust: 'Rust', ai: 'IA', 'ux-ui': 'UX/UI', engineering: 'Engenharia de software' },
     title: 'Palestras e oficinas',
     description: 'Palestras e oficinas sobre desenvolvimento móvel, Kotlin, engenharia e comunidade, das mais recentes aos primeiros encontros.',
     years: 'Explorar por ano', language: 'Idioma do material',
@@ -106,7 +106,7 @@ export const talkLabels = {
     topics: 'Browse by topic',
     topicTags: 'Topics',
     allTopics: 'All',
-    topicNames: { android: 'Android', kotlin: 'Kotlin', ios: 'iOS', swift: 'Swift', rust: 'Rust', ai: 'AI', 'ux-ui': 'UX/UI', engineering: 'Software Engineering' },
+    topicNames: { android: 'Android', kotlin: 'Kotlin', compose: 'Compose', ios: 'iOS', swift: 'Swift', rust: 'Rust', ai: 'AI', 'ux-ui': 'UX/UI', engineering: 'Software Engineering' },
     title: 'Talks and Workshops',
     description: 'Talks and workshops on mobile development, Kotlin, engineering and community. From recent sessions to the first meetups.',
     years: 'Browse by year',
