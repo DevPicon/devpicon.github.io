@@ -48,4 +48,4 @@ Additional candidates retained for review:
 
 ## Topic tags
 
-Use at most five topic chips per talk. Android and Kotlin sort first; Compose Multiplatform belongs under Kotlin, with Android and/or iOS when the material covers those platforms. Use UX/UI for material that teaches interface design or implementation. Choose tags supported by the content rather than the venue, organizer, or speaker credentials. Keep editions of the same talk consistent across all languages. Swift and Rust have palette entries but do not enter the filter until a matching talk is added.
+Use at most five topic chips per talk. Android and Kotlin sort first; Use the Compose chip when the presentation covers Jetpack Compose or Compose Multiplatform alongside Kotlin and the platforms covered. Use UX/UI for material that teaches interface design or implementation. Choose tags supported by the content rather than the venue, organizer, or speaker credentials. Keep editions of the same talk consistent across all languages. Swift and Rust have palette entries but do not enter the filter until a matching talk is added.

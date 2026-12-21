@@ -1678,6 +1678,7 @@ footer {
 
 .talk-topic-chip[data-topic="android"] { --talk-chip-ink: #87e7a9; }
 .talk-topic-chip[data-topic="kotlin"] { --talk-chip-ink: #d5b8ff; }
+.talk-topic-chip[data-topic="compose"] { --talk-chip-ink: #78dfc6; }
 .talk-topic-chip[data-topic="ios"] { --talk-chip-ink: #d1d9e0; }
 .talk-topic-chip[data-topic="swift"] { --talk-chip-ink: #ffb077; }
 .talk-topic-chip[data-topic="rust"] { --talk-chip-ink: #ffaeaa; }
@@ -1685,6 +1686,7 @@ footer {
 .talk-topic-chip[data-topic="ux-ui"] { --talk-chip-ink: #83deef; }
 :root.light .talk-topic-chip[data-topic="android"] { --talk-chip-ink: #145c33; }
 :root.light .talk-topic-chip[data-topic="kotlin"] { --talk-chip-ink: #57218d; }
+:root.light .talk-topic-chip[data-topic="compose"] { --talk-chip-ink: #005e50; }
 :root.light .talk-topic-chip[data-topic="ios"] { --talk-chip-ink: #424c57; }
 :root.light .talk-topic-chip[data-topic="swift"] { --talk-chip-ink: #8d3705; }
 :root.light .talk-topic-chip[data-topic="rust"] { --talk-chip-ink: #8b2027; }

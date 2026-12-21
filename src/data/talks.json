@@ -24,7 +24,7 @@
   },
   {
     "id": "devfest-sureste-mexico-2026-prototipos-ia",
-    "topics": ["ai"],
+    "topics": ["android", "kotlin", "compose", "ai"],
     "groupId": "de-la-idea-al-prototipo-movil",
     "title": "De la idea al prototipo móvil: Construyendo apps con ayuda de la IA",
     "titleLanguage": "es",
@@ -50,7 +50,7 @@
   },
   {
     "id": "devfest-santiago-2026-prototipos-ia",
-    "topics": ["ai"],
+    "topics": ["android", "kotlin", "compose", "ai"],
     "groupId": "de-la-idea-al-prototipo-movil",
     "title": "De la idea al prototipo móvil: Construyendo apps con ayuda de la IA",
     "titleLanguage": "es",
@@ -93,7 +93,7 @@
   },
   {
     "id": "mdevconf-2024-compose",
-    "topics": ["android", "kotlin", "ios", "ux-ui"],
+    "topics": ["android", "kotlin", "compose", "ios", "ux-ui"],
     "title": "Compose Multiplatform: Dibujando gráficos para Android y iOS",
     "titleLanguage": "es",
     "language": "es",
@@ -379,7 +379,7 @@
   },
   {
     "id": "droides-chile-2024-compose",
-    "topics": ["android", "kotlin", "ux-ui"],
+    "topics": ["android", "kotlin", "compose", "ux-ui"],
     "title": "Dibujando en Compose",
     "titleLanguage": "es",
     "language": "es",
