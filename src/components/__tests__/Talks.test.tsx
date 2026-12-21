@@ -1,6 +1,6 @@
-import { render, screen, within, cleanup } from '@testing-library/react';
+import { render, screen, within, cleanup, fireEvent } from '@testing-library/react';
 import TalksPage, { generateMetadata } from '@/app/[locale]/talks/page';
-import { talks, sortTalks, talkDate, talkResources, relatedResourcesFor } from '@/lib/talks';
+import { talks, sortTalks, talkDate, talkResources, relatedResourcesFor, talkTopics, maxTopicsPerTalk } from '@/lib/talks';
 import sitemap from '@/app/sitemap';
 
 jest.mock('@/i18n', () => ({ locales: ['es', 'en', 'pt'] }));
@@ -48,6 +48,54 @@ describe('Event-linked talks archive', () => {
     expect(screen.queryByText(/Leading Communities by Teaching/)).not.toBeInTheDocument();
     expect(screen.queryByText(/Gemini Nano/)).not.toBeInTheDocument();
   });
+
+  it('shows only represented topics and keeps at most five ordered chips per talk', () => {
+    render(<TalksPage params={{ locale: 'en' }} />);
+    const filters = screen.getByRole('group', { name: 'Browse by topic' });
+    expect(within(filters).getAllByRole('button').map((button) => button.textContent?.trim()))
+      .toEqual(['All', 'Android', 'Kotlin', 'iOS', 'AI', 'UX/UI', 'Software Engineering']);
+    const entry = screen.getByRole('heading', { name: /^Compose Multiplatform/ }).closest('article')!;
+    const chips = within(within(entry).getByRole('list', { name: 'Topics' })).getAllByRole('listitem');
+    expect(chips.map((chip) => chip.textContent)).toEqual(['Android', 'Kotlin', 'iOS', 'UX/UI']);
+    expect(chips.map((chip) => chip.getAttribute('data-topic'))).toEqual(['android', 'kotlin', 'ios', 'ux-ui']);
+    for (const talk of talks) {
+      expect(talk.topics.length).toBeGreaterThan(0);
+      expect(talk.topics.length).toBeLessThanOrEqual(maxTopicsPerTalk);
+      if (talk.groupId) {
+        for (const other of talks.filter((entry) => entry.groupId === talk.groupId)) expect(other.topics).toEqual(talk.topics);
+      }
+      expect(new Set(talk.topics).size).toBe(talk.topics.length);
+      expect(talkTopics).toEqual(expect.arrayContaining(talk.topics));
+    }
+  });
+
+  it('filters by topic without splitting grouped appearances, and restores the full archive', () => {
+    render(<TalksPage params={{ locale: 'en' }} />);
+    const filters = screen.getByRole('group', { name: 'Browse by topic' });
+    const all = within(filters).getByRole('button', { name: 'All' });
+    const ai = within(filters).getByRole('button', { name: 'AI' });
+    expect(all).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(ai);
+    expect(ai).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.queryByRole('heading', { name: /^Compose Multiplatform/ })).not.toBeInTheDocument();
+    expect(within(screen.getByRole('navigation', { name: 'Browse by year' })).queryByText('2024')).not.toBeInTheDocument();
+    const entry = screen.getByRole('heading', { name: /^De la idea al prototipo móvil/ }).closest('article')!;
+    expect(entry).toContainElement(document.getElementById('devfest-sureste-mexico-2026-prototipos-ia'));
+    expect(entry).toContainElement(document.getElementById('devfest-santiago-2026-prototipos-ia'));
+    fireEvent.click(all);
+    expect(screen.getByRole('heading', { name: /^Compose Multiplatform/ })).toBeInTheDocument();
+  });
+
+  it.each([['es', 'IA', 'Ingeniería de software'], ['pt', 'IA', 'Engenharia de software']])(
+    'localizes the filters in %s without translating talk titles',
+    (locale, ai, engineering) => {
+      render(<TalksPage params={{ locale }} />);
+      const filters = screen.getByRole('group', { name: 'Explorar por tema' });
+      expect(within(filters).getByRole('button', { name: engineering })).toBeInTheDocument();
+      fireEvent.click(within(filters).getByRole('button', { name: ai }));
+      expect(screen.getByRole('heading', { name: /^Ingeniería de contexto por 20 lucas/ })).toBeInTheDocument();
+    },
+  );
 
   it('sorts unsorted appearances without changing input and preserves repeated talks at different events', () => {
     const ordered = [talks[0], talks.find((talk) => talk.date === '2024-11-16')!, talks.at(-1)!];

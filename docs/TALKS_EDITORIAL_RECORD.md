@@ -45,3 +45,7 @@ Additional candidates retained for review:
 - Mi Camino hacia Kotlin (2017) - GDG Android Santiago: channel metadata suggests a mapping, but individual metadata extraction encountered an age sign-in requirement. No cookies/sign-in bypass was used; leave as a candidate for manual review.
 - Gemini Nano/on-device videos are standalone channel content; Armando's confirmation that the remaining proposals have not been delivered at events still applies. Do not turn a video upload into an event appearance.
 - Compose Camp videos provide further event candidates; verify the exact session and date before adding more appearances.
+
+## Topic tags
+
+Use at most five topic chips per talk. Android and Kotlin sort first; Compose Multiplatform belongs under Kotlin, with Android and/or iOS when the material covers those platforms. Use UX/UI for material that teaches interface design or implementation. Choose tags supported by the content rather than the venue, organizer, or speaker credentials. Keep editions of the same talk consistent across all languages. Swift and Rust have palette entries but do not enter the filter until a matching talk is added.

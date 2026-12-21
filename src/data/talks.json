@@ -1,6 +1,7 @@
 [
   {
     "id": "contexto-por-20-lucas",
+    "topics": ["ai", "engineering"],
     "title": "Ingeniería de contexto por 20 lucas, haciendo rendir el presupuesto en la era de la IA",
     "titleLanguage": "es",
     "language": "es",
@@ -23,6 +24,7 @@
   },
   {
     "id": "devfest-sureste-mexico-2026-prototipos-ia",
+    "topics": ["ai"],
     "groupId": "de-la-idea-al-prototipo-movil",
     "title": "De la idea al prototipo móvil: Construyendo apps con ayuda de la IA",
     "titleLanguage": "es",
@@ -48,6 +50,7 @@
   },
   {
     "id": "devfest-santiago-2026-prototipos-ia",
+    "topics": ["ai"],
     "groupId": "de-la-idea-al-prototipo-movil",
     "title": "De la idea al prototipo móvil: Construyendo apps con ayuda de la IA",
     "titleLanguage": "es",
@@ -71,6 +74,7 @@
   },
   {
     "id": "nerdearla-argentina-2025",
+    "topics": ["ai", "engineering"],
     "title": "¿Un futuro sin juniors? Replanteando el desarrollo de software en tiempos de IA",
     "titleLanguage": "es",
     "language": "es",
@@ -89,6 +93,7 @@
   },
   {
     "id": "mdevconf-2024-compose",
+    "topics": ["android", "kotlin", "ios", "ux-ui"],
     "title": "Compose Multiplatform: Dibujando gráficos para Android y iOS",
     "titleLanguage": "es",
     "language": "es",
@@ -111,6 +116,7 @@
   },
   {
     "id": "mdevconf-2023-version-catalogs",
+    "topics": ["android", "engineering"],
     "title": "Scalable dependency management with version catalogs",
     "titleLanguage": "en",
     "language": "es",
@@ -128,6 +134,7 @@
   },
   {
     "id": "kotlin-sao-paulo-2020-flow",
+    "topics": ["kotlin"],
     "title": "Introdução ao Kotlin Flow",
     "titleLanguage": "pt",
     "language": "pt",
@@ -149,6 +156,7 @@
   },
   {
     "id": "android-devs-buenos-aires-2020-flow",
+    "topics": ["android", "kotlin"],
     "title": "Introducción a Kotlin Flow",
     "titleLanguage": "es",
     "language": "es",
@@ -170,6 +178,7 @@
   },
   {
     "id": "devfest-santiago-2019-coroutines",
+    "topics": ["android", "kotlin"],
     "title": "Coroutines on the way!",
     "titleLanguage": "en",
     "language": "en",
@@ -192,6 +201,7 @@
   },
   {
     "id": "launchpad-santiago-2019",
+    "topics": ["android", "ux-ui", "engineering"],
     "title": "The Journey to reach a good architecture",
     "titleLanguage": "en",
     "language": "en",
@@ -210,6 +220,7 @@
   },
   {
     "id": "devfest-lima-2018-builds",
+    "topics": ["android", "engineering"],
     "title": "Uncovering the magic behind Android Builds",
     "titleLanguage": "en",
     "language": "es",
@@ -228,6 +239,7 @@
   },
   {
     "id": "droidfestival-2018-builds",
+    "topics": ["android", "engineering"],
     "title": "Uncovering the magic behind Android Builds",
     "titleLanguage": "en",
     "language": "en",
@@ -245,6 +257,7 @@
   },
   {
     "id": "devhack-2017-kotlin",
+    "topics": ["android", "kotlin"],
     "title": "Kotlin for Android Developers",
     "titleLanguage": "en",
     "language": "es",
@@ -265,6 +278,7 @@
   },
   {
     "id": "droidcondo-2017-kotlin",
+    "topics": ["android", "kotlin"],
     "title": "Kotlin para Desarrolladores Android",
     "titleLanguage": "es",
     "language": "es",
@@ -285,6 +299,7 @@
   },
   {
     "id": "androidtitlan-2017-workshop",
+    "topics": ["android", "kotlin"],
     "title": "Kotlin Workshop",
     "titleLanguage": "en",
     "language": "es",
@@ -307,6 +322,7 @@
   },
   {
     "id": "devfest-cochabamba-2016-kotlin",
+    "topics": ["android", "kotlin"],
     "title": "Kotlin para Android Developers",
     "titleLanguage": "es",
     "language": "es",
@@ -325,6 +341,7 @@
   },
   {
     "id": "agile-day-tacna-2016",
+    "topics": ["android"],
     "title": "Desarrollo Móvil con Android (...y Firebase!)",
     "titleLanguage": "es",
     "language": "es",
@@ -343,6 +360,7 @@
   },
   {
     "id": "agiles-medellin-2014",
+    "topics": ["engineering"],
     "title": "En el Cielo y en el Infierno, aplicando el agilismo en todo terreno",
     "titleLanguage": "es",
     "language": "es",
@@ -361,6 +379,7 @@
   },
   {
     "id": "droides-chile-2024-compose",
+    "topics": ["android", "kotlin", "ux-ui"],
     "title": "Dibujando en Compose",
     "titleLanguage": "es",
     "language": "es",

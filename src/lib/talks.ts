@@ -2,9 +2,14 @@ import archive from '@/data/talks.json';
 import resourceCatalog from '@/data/talk-resources.json';
 import type { Locale } from '@/i18n';
 
+export const talkTopics = ['android', 'kotlin', 'ios', 'swift', 'rust', 'ai', 'ux-ui', 'engineering'] as const;
+export type TalkTopic = typeof talkTopics[number];
+export const maxTopicsPerTalk = 5;
+
 export interface TalkAppearance {
   groupId?: string;
   id: string;
+  topics: TalkTopic[];
   title: string;
   titleLanguage: 'es' | 'en' | 'pt';
   language: 'es' | 'en' | 'pt';
@@ -48,9 +53,9 @@ export function sortTalks(appearances: readonly TalkAppearance[]): TalkAppearanc
 export const talks = sortTalks(archive as TalkAppearance[]);
 export const talkYears = Array.from(new Set(talks.map((talk) => talk.date.slice(0, 4))));
 
-export function talkGroupsForMonth(month: string): TalkAppearance[][] {
+export function talkGroupsForMonth(month: string, appearances: readonly TalkAppearance[] = talks): TalkAppearance[][] {
   const groups = new Map<string, TalkAppearance[]>();
-  for (const talk of talks.filter((appearance) => appearance.date.slice(0, 7) === month)) {
+  for (const talk of appearances.filter((appearance) => appearance.date.slice(0, 7) === month)) {
     const key = talk.groupId ?? talk.id;
     const group = groups.get(key);
     if (group) group.push(talk);
@@ -67,6 +72,10 @@ export function talksUrl(locale: Locale): string {
 
 export const talkLabels = {
   es: {
+    topics: 'Explorar por tema',
+    topicTags: 'Temas',
+    allTopics: 'Todos',
+    topicNames: { android: 'Android', kotlin: 'Kotlin', ios: 'iOS', swift: 'Swift', rust: 'Rust', ai: 'IA', 'ux-ui': 'UX/UI', engineering: 'Ingeniería de software' },
     title: 'Charlas y Talleres',
     description: 'Charlas y talleres sobre desarrollo móvil, Kotlin, ingeniería y comunidad. De lo más reciente a los primeros encuentros.',
     years: 'Explorar por año',
@@ -80,6 +89,10 @@ export const talkLabels = {
     resourceKinds: { video: 'Video', series: 'Serie' },
   },
   pt: {
+    topics: 'Explorar por tema',
+    topicTags: 'Temas',
+    allTopics: 'Todos',
+    topicNames: { android: 'Android', kotlin: 'Kotlin', ios: 'iOS', swift: 'Swift', rust: 'Rust', ai: 'IA', 'ux-ui': 'UX/UI', engineering: 'Engenharia de software' },
     title: 'Palestras e oficinas',
     description: 'Palestras e oficinas sobre desenvolvimento móvel, Kotlin, engenharia e comunidade, das mais recentes aos primeiros encontros.',
     years: 'Explorar por ano', language: 'Idioma do material',
@@ -90,6 +103,10 @@ export const talkLabels = {
     practice: 'Pratique este tema', resourceKinds: { video: 'Vídeo', series: 'Série' },
   },
   en: {
+    topics: 'Browse by topic',
+    topicTags: 'Topics',
+    allTopics: 'All',
+    topicNames: { android: 'Android', kotlin: 'Kotlin', ios: 'iOS', swift: 'Swift', rust: 'Rust', ai: 'AI', 'ux-ui': 'UX/UI', engineering: 'Software Engineering' },
     title: 'Talks and Workshops',
     description: 'Talks and workshops on mobile development, Kotlin, engineering and community. From recent sessions to the first meetups.',
     years: 'Browse by year',
